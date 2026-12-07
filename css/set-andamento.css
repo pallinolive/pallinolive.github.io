@@ -1,4 +1,4 @@
-/* Tabellone Live · set-andamento.css — Set, tastierino dei punti, grafico dell'andamento, barra di regia su telefono */
+/* Pallino Live · set-andamento.css — Set, tastierino dei punti, grafico dell'andamento, barra di regia su telefono */
 /* set: conteggio in testata, etichetta del set mostrato, caselle dei set sotto l'incontro */
 .setc{margin-left:auto;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
 .setc b{color:var(--ink);font-size:16px;letter-spacing:.04em}

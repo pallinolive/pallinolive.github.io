@@ -1,4 +1,4 @@
-/* Tabellone Live · interazioni.js — Comandi: punteggi e tastierino, andamento, finestre dei tornei, nuova gara, logo
+/* Pallino Live · interazioni.js — Comandi: punteggi e tastierino, andamento, finestre dei tornei, nuova gara, logo
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= interazioni ================= */

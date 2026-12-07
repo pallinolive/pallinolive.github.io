@@ -1,4 +1,4 @@
-/* Tabellone Live · controllo-nomi.js — Controllo nomi: collegamento all'anagrafica dei nomi delle gare
+/* Pallino Live · controllo-nomi.js — Controllo nomi: collegamento all'anagrafica dei nomi delle gare
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= controllo nomi: collega all'anagrafica i nomi scritti nelle gare =================

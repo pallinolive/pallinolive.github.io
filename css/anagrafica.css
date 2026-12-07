@@ -1,4 +1,4 @@
-/* Tabellone Live · anagrafica.css — Anagrafica giocatori e squadre, suggerimenti dei nomi, controllo nomi, pagine dei giocatori */
+/* Pallino Live · anagrafica.css — Anagrafica giocatori e squadre, suggerimenti dei nomi, controllo nomi, pagine dei giocatori */
 /* anagrafica giocatori e squadre */
 .anf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:system-ui,"Segoe UI",sans-serif;font-size:14px}
 .anf select,.anf input{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #3b4a63;background:#1b2536;color:var(--ink);min-width:0}

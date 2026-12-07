@@ -1,4 +1,4 @@
-/* Tabellone Live · nomi.js — Nomi nelle gare: riconoscimento, categoria, suggerimenti
+/* Pallino Live · nomi.js — Nomi nelle gare: riconoscimento, categoria, suggerimenti
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= nomi dei giocatori nelle gare: riconoscimento, categoria, suggerimenti =================
@@ -24,7 +24,7 @@ function resolveName(t, sq, y){
   return "";
 }
 /* squadra di un lato nei campionati a squadre (codice in squadre/): la nostra è st.home.sq (gare vecchie: la squadra del circolo) */
-const homeSq = st => (st && st.home && st.home.sq) || CLUBSQ;
+const homeSq = st => (st && st.home && st.home.sq) || CLUBCSB;   /* gare vecchie senza home.sq: squadra con il codice del circolo */
 const awaySq = st => (st && st.away && (st.away.sq || findSq(st.away.name, campOf(st.formula)))) || "";
 const sideSq = sd => !S || isTorneo() ? "" : sd==="h" ? homeSq(S) : awaySq(S);
 const gYear = () => stagione(S && S.data);

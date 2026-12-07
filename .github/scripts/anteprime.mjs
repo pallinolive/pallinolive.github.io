@@ -9,7 +9,8 @@ import path from "node:path";
 const DB = "https://eg-biliardo-live-default-rtdb.europe-west1.firebasedatabase.app";
 const SITO = "https://enricogalli76.github.io/eg_billiards_regia/";
 const IMG = SITO + "img/icona-512.png";
-const NOME_SITO = "Tabellone Live · Biliardo Seconda Passione";
+const PRODOTTO = "Pallino Live";
+let NOME_SITO = PRODOTTO;   /* "Pallino Live · <circolo di riferimento>" se in regia è scelto un circolo (nodo org) */
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); if(i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -74,7 +75,7 @@ function pagina(id, g){
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="../../img/logo.png">
+<link rel="icon" href="../../img/favicon.png">
 <script>location.replace(${JSON.stringify(dest)} + location.hash);</script>
 <style>body{background:#070d18;color:#e8eef7;font:18px system-ui,sans-serif;text-align:center;padding:40px 16px}a{color:#f2c14e}</style>
 </head>
@@ -93,6 +94,17 @@ async function leggiIndice(){
   return r.json();
 }
 
+/* circolo di riferimento: nodo org → circoli/<csb>/nome (solo il nome; se non si legge, resta il nome del prodotto) */
+async function leggiNomeSito(){
+  if(FILE) return PRODOTTO;
+  try{
+    const o = await (await fetch(`${DB}/org.json`, {signal: AbortSignal.timeout(15000)})).json();
+    if(!o || !o.csb) return PRODOTTO;
+    const n = await (await fetch(`${DB}/circoli/${encodeURIComponent(o.csb)}/nome.json`, {signal: AbortSignal.timeout(15000)})).json();
+    return typeof n === "string" && n.trim() ? `${PRODOTTO} · ${n.trim()}` : PRODOTTO;
+  }catch(e){ return PRODOTTO; }
+}
+NOME_SITO = await leggiNomeSito();
 const indice = await leggiIndice();
 /* per sicurezza: con una risposta vuota o strana non si cancella nulla */
 if(!indice || typeof indice !== "object" || !Object.keys(indice).length) throw new Error("indice vuoto o non valido: nessuna modifica");

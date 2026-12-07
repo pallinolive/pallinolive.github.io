@@ -1,4 +1,4 @@
-/* Tabellone Live · render.js — Regia (accesso, nuova gara, duplica, elimina), disegno della pagina, barra di regia
+/* Pallino Live · render.js — Regia (accesso, nuova gara, duplica, elimina), disegno della pagina, barra di regia
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= regia: accesso e nuova gara ================= */
@@ -102,7 +102,7 @@ async function delGara(id){
     try{ await dbWrite(Object.assign({["storia/"+id]: null}, base)); }
     catch(e){ if(!/PERMISSION/i.test(String(e && e.code))) throw e; await dbWrite(base); }   /* regole senza "storia" */
     try{ await dbWrite({["visite/"+id]: null}); }catch(e){}                                  /* contatore: facoltativo */
-    try{ localStorage.removeItem("b2p_live_bozza_" + id); }catch(e){}
+    try{ localStorage.removeItem("pallino_bozza_" + id); }catch(e){}
     delErr = false; delMsg = "Gara eliminata: " + tit;
   }catch(e){
     delErr = true; delMsg = /PERMISSION/i.test(String(e && e.code)) ? "Eliminazione rifiutata: utente non autorizzato o regole del database da controllare"
@@ -153,7 +153,7 @@ function render(){
         e.textContent = a[k]; setTimeout(()=>{ if(e.isConnected){ e.textContent = b[k]; e.classList.add("bump"); } }, 2600); }); }
     prev = clone(S);
   }
-  else if(mode==="list") app.innerHTML = `<main class="wrap"><div class="top"><div><div class="comp">Biliardo Seconda Passione</div><div class="sub">Risultati in diretta</div></div><a class="lk" href="?giocatori">👥 Giocatori</a></div>${liveBtnHTML(INDEX)}${listHTML(INDEX,false)}<div class="foot">Biliardo Seconda Passione · Bologna · <a href="manuale.html">Manuale</a></div></main>`;
+  else if(mode==="list") app.innerHTML = `<main class="wrap"><div class="top"><div><div class="comp">${esc(siteName())}</div><div class="sub">Risultati in diretta</div></div><a class="lk" href="?giocatori">👥 Giocatori</a></div>${liveBtnHTML(INDEX)}${listHTML(INDEX,false)}${footHTML(' · <a href="manuale.html">Manuale</a>')}</main>`;
   else if(mode==="overlay"){ ovRender(); return; }
   else if(mode==="gioc") app.innerHTML = giocHTML();
   else if(mode==="giocs") app.innerHTML = giocsHTML();

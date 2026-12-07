@@ -1,4 +1,4 @@
-/* Tabellone Live · avvio.js — Avvio: spettatori, lettura della gara, scelta della pagina da mostrare
+/* Pallino Live · avvio.js — Avvio: spettatori, lettura della gara, scelta della pagina da mostrare
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= avvio ================= */
@@ -20,8 +20,8 @@ function trackPresence(){
       if(s.val()) me.onDisconnect().remove().then(()=>{ diag("onDisconnect ok"); return me.set(firebase.database.ServerValue.TIMESTAMP); }).then(()=>diag("segnalino scritto ✓ (" + me.key + ")"))
         .catch(e=>{ diag("ERRORE: " + ((e && (e.code || e.message)) || e)); console.warn("Spettatori: segnalino non scritto", GARA.length, e && e.code); });
     });
-    let seen = false; try{ seen = sessionStorage.getItem("b2p_visto_" + GARA)==="1"; }catch(e){}
-    if(!seen){ db.ref("visite/" + GARA).transaction(v=>(v||0)+1).catch(e=>console.warn("Visite: contatore non aggiornato", e && e.code)); try{ sessionStorage.setItem("b2p_visto_" + GARA, "1"); }catch(e){} }
+    let seen = false; try{ seen = sessionStorage.getItem("pallino_visto_" + GARA)==="1"; }catch(e){}
+    if(!seen){ db.ref("visite/" + GARA).transaction(v=>(v||0)+1).catch(e=>console.warn("Visite: contatore non aggiornato", e && e.code)); try{ sessionStorage.setItem("pallino_visto_" + GARA, "1"); }catch(e){} }
   }
   list.on("value", s=>{ viewers = s.numChildren(); diag("spettatori letti: " + viewers); paintViewers(); }, e=>diag("ERRORE lettura: " + (e && (e.code || e.message))));
   if(REGIA) db.ref("visite/" + GARA).on("value", s=>{ visits = +s.val()||0; paintViewers(); }, ()=>{});
@@ -63,7 +63,7 @@ function openLive(){
 }
 function watchIndex(){ db.ref("indice").on("value", snap=>{ INDEX = snap.val() || {}; render(); if(mode==="regiahome") chiudiScadute(INDEX); }, ()=>{ mode = "error"; render(); }); }
 /* regia: le gare con la data di fine passata e non ancora terminate vengono segnate "finita" anche nel database
-   (sito e overlay le considerano già terminate; così è coerente anche per chi legge i dati, es. l'app B2P Camera) */
+   (sito e overlay le considerano già terminate; così è coerente anche per chi legge i dati, es. l'app Pallino Cam) */
 const chiuse = new Set();
 function chiudiScadute(idx){
   if(!session) return;
@@ -76,15 +76,16 @@ function chiudiScadute(idx){
 /* partenza (in una funzione: le uscite anticipate usano return) */
 (() => {
 if(!initFirebase()){ mode = "error"; render(); return; }
+watchOrg();   /* circolo di riferimento (js/org.js): nome, città e logo arrivano dal database */
 db.ref(".info/connected").on("value", s=>{ const was = online; online = !!s.val(); if(was!==online && mode==="board") render(); });
 if(OVERLAY){ ovStart(); return; }
 if(REGIA){
-  document.title = "Regia · Tabellone Live";
+  document.title = "Regia · " + PRODOTTO.nome;
   startRegia();
 } else if(GARA){ watchGara(); }
 else if(P.has("live")){ openLive(); }
 else if(PCODE){ mode = "gioc"; render(); watchAnag(); loadAllGare(); }
-else if(P.has("giocatori")){ document.title = "Giocatori · Biliardo Seconda Passione"; mode = "giocs"; render(); watchAnag(); }
+else if(P.has("giocatori")){ document.title = "Giocatori · " + siteName(); mode = "giocs"; render(); watchAnag(); }
 else { mode = "list"; render(); watchIndex(); }
 })();
 

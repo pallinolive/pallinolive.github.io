@@ -1,4 +1,4 @@
-/* Tabellone Live · overlay.js — Vista per OBS: ?overlay&live (segue la gara in diretta) oppure ?overlay&gara=<id>.
+/* Pallino Live · overlay.js — Vista per OBS: ?overlay&live (segue la gara in diretta) oppure ?overlay&gara=<id>.
    Sorgente Browser di OBS a 1280×720. Legge la gara pubblicata (gare/<id>) e i comandi di presentazione (onda/<id>):
    v = "tab" (tabellone) | "fascia" (incontro in primo piano) | "off" (nascosto); bga = opacità dello sfondo;
    primo = indice dell'incontro in primo piano (-1 = automatico); pag = pagina del tabellone dei tornei; ciclo = secondi di rotazione delle pagine.
@@ -20,7 +20,7 @@ function ovView(o){ if(o.v==="off") return "off";
   if(OVRIEP) return o.v==="tab" ? "board" : "off";
   return o.v==="fascia" ? "fascia" : "board"; }
 function ovStart(){
-  mode = "overlay"; document.body.classList.add("ovm"); document.title = "Overlay · Tabellone Live";
+  mode = "overlay"; document.body.classList.add("ovm"); document.title = "Overlay · " + PRODOTTO.nome;
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>{ const h = l.getAttribute("href") || ""; if(/^css\//.test(h) && !/overlay\.css/.test(h)) l.disabled = true; });
   watchAnag();
   if(GARA) ovFollow(GARA); else ovAuto();
@@ -73,7 +73,7 @@ function ovNamesTxt(t){ /* tornei: "Galli / Tamburini" con categoria */
 }
 /* logo del circolo già ridotto per l'overlay: nella WebView del telefono (disegno software) il logo grande (186 px)
    ridotto a 28 px veniva seghettato. logo-56 per il chip (28 px), logo-96 per l'intestazione (46 px). Dal 11/11/2026. */
-const LOGO_56 = "img/logo-56.png", LOGO_96 = "img/logo-96.png";
+/* LOGO_56 e LOGO_96 (logo del circolo già ridotto) stanno in js/config.js e li calcola js/org.js dal logo del circolo di riferimento (dal 07/12/2026). */
 function ovHdr(logo){
   const lv = S.stato==="live" ? `<span class="live"><i></i>LIVE</span>` : S.stato==="finita" ? `<span class="live fin">FINALE</span>` : "";
   return `<div class="hdr">${logo ? `<img class="lg" src="${LOGO_96}" alt="">` : ""}<div class="t1">${esc(S.title)}</div>${S.subtitle ? `<i class="sep"></i><div class="t2">${esc(S.subtitle)}</div>` : ""}${lv}</div>`;
@@ -328,7 +328,7 @@ function ondaPaint(){
     lnk: `<div class="og lk"><span>Sorgente Browser in OBS (1280×720)</span>
       <div class="two"><code>${esc(pub)}?overlay&amp;live</code><button data-o="copy:live">Copia</button></div>
       <div class="two"><code>${esc(pub)}?overlay&amp;gara=${esc(GARA)}</code><button data-o="copy:gara">Copia</button></div>
-      <span>Dirette con telecamera (PRISM, B2P Camera)</span>
+      <span>Dirette con telecamera (PRISM, Pallino Cam)</span>
       <div class="two"><code>${esc(pub)}?overlay&amp;mini&amp;live</code><button data-o="copy:mini">Copia</button></div>
       <div class="two"><code>${esc(pub)}?overlay&amp;riepilogo&amp;live</code><button data-o="copy:riep">Copia</button></div>
       <small>La fascia con l'incontro in primo piano (tasto F per cambiarlo) e il riepilogo a tutto schermo che compare al posto della fascia quando è in onda il Tabellone (tasto V).</small></div>`
@@ -386,7 +386,7 @@ function ondaToggle(){
   }
   ondaPaint();
 }
-/* ================= regia: telefono con l'app B2P Camera (nodo camera, uno solo per tutte le gare) =================
+/* ================= regia: telefono con l'app Pallino Cam (nodo camera, uno solo per tutte le gare) =================
    Comandi: l'app ascolta il nodo camera e applica solo la voce k (con t nuovo): all'avvio non riprende comandi vecchi.
    camera = {mic, cam, ov, af, ael (esposizione bloccata), prova (overlay sulle gare di prova): true/false, avvia/ferma: contatori con lv (vedi camAvvia), zoom, fuoco: 0-100, rot: gradi -10..10, ev: -2..+2, q: "540"/"720"/"1080", gira e bolla: contatori, k, t, guarda}.
    Ritorno (dal 09/11/2026, app 0.6 con account in ⚙): il telefono scrive telefono/stato (ogni 3 s) e telefono/foto
@@ -459,7 +459,7 @@ function camTitolo(){ const m = metaOf(S), pz = [];
   if(m.casa && m.ospite) pz.push(m.trasferta ? `${m.ospite} – ${m.casa}` : `${m.casa} – ${m.ospite}`);
   if(m.titolo) pz.push(m.titolo); if(m.sottotitolo) pz.push(m.sottotitolo);
   const d = String(S.data || "").split("-"); if(d.length===3) pz.push(`${d[2]}/${d[1]}/${d[0]}`);
-  return pz.join(" · ") || "Biliardo Seconda Passione"; }
+  return pz.join(" · ") || siteName(); }
 function camLiveInit(){ if(camLive && camLive.gara===GARA) return;
   const st = TEL && TEL.stato || {};
   camLive = {gara: GARA, titolo: camTitolo(), pub: !!st.fbPub, dest: st.fb===false && st.srv ? "srv" : "fb"}; }

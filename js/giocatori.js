@@ -1,4 +1,4 @@
-/* Tabellone Live · giocatori.js — Pagine pubbliche dei giocatori e statistiche
+/* Pallino Live · giocatori.js — Pagine pubbliche dei giocatori e statistiche
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= pagine pubbliche dei giocatori (?giocatori, ?giocatore=<codice>) =================
@@ -52,7 +52,7 @@ function giocHTML(){
   if(!p) return `<main class="wrap">${back}<p class="empty">Giocatore non trovato.</p></main>`;
   const y0 = stagione(), r = rowAt(p, y0), c = csbOf(r), ys0 = anniOf(p).includes(y0) ? y0 : anniOf(p).at(-1);
   const full = [p.nome, p.cognome].filter(Boolean).join(" ") || tabName(p);
-  document.title = full + " · Biliardo Seconda Passione";
+  document.title = full + " · " + siteName();
   let h = `<main class="wrap">${back}<section class="phead">${csbLogo(c)}<div><div class="comp">${esc(full)}</div>
     ${p.sopr ? `<div class="sub">“${esc(p.sopr)}”</div>` : ""}
     <div class="pinfo">${esc(csbName(c))} · ${esc(catLabel(r.cat) || "categoria non indicata")} · ${stagLabel(ys0)}</div>
@@ -65,7 +65,7 @@ function giocHTML(){
   if(gSt && !ys.includes(+gSt)) gSt = "";
   const L = gSt ? all.filter(e=>e.y===+gSt) : all, done = L.filter(e=>e.res), v = done.filter(e=>e.res==="V").length;
   if(ys.length>1) h += `<div class="pills">${["", ...ys].map(y=>`<button class="pill${String(y)===gSt ? " on" : ""}" data-gst="${y}">${y ? stagLabel(y) : "Tutte"}</button>`).join("")}</div>`;
-  if(!all.length) return h + `<p class="empty">Nessuna partita registrata finora.</p><div class="foot">Biliardo Seconda Passione · Bologna</div></main>`;
+  if(!all.length) return h + `<p class="empty">Nessuna partita registrata finora.</p>${footHTML()}</main>`;
   h += `<section class="pstat"><div><b>${done.length}</b><span>giocate</span></div><div><b>${v}</b><span>vinte</span></div><div><b>${done.length - v}</b><span>perse</span></div><div><b>${done.length ? Math.round(v/done.length*100) : 0}%</b><span>vittorie</span></div></section>`;
   const by = new Map(); done.forEach(e=>{ const key = e.kind + (e.spec ? " · " + e.spec : ""); const x = by.get(key) || {g:0, v:0}; x.g++; if(e.res==="V") x.v++; by.set(key, x); });
   if(by.size) h += `<section class="panel ptab"><h2>Per specialità</h2><table><thead><tr><th></th><th>Giocate</th><th>Vinte</th><th>%</th></tr></thead><tbody>` +
@@ -76,7 +76,7 @@ function giocHTML(){
       <div class="pmt">${esc(e.tit)}${e.sub ? ` · ${esc(e.sub)}` : ""}</div>
       <div class="pmk">${esc([e.lab, e.kind, e.spec].filter(Boolean).join(" · "))}${e.extra ? ` · ${esc(e.extra)}` : ""}</div>
       <div class="pmv">${e.mate.length ? `con ${e.mate.map(x=>esc(x.t)).join(" / ")} ` : ""}contro <b>${e.opp.length ? e.opp.map(x=>esc(x.t)).join(" / ") : "—"}</b>${e.vs ? ` <span>(${esc(e.vs)})</span>` : ""}${e.score ? `<em>${esc(e.score)}</em>` : ""}</div></a>`).join("") + `</div>`;
-  return h + `<div class="foot">Biliardo Seconda Passione · Bologna</div></main>`;
+  return h + `${footHTML()}</main>`;
 }
 function giocsHTML(){
   let h = `<main class="wrap"><a class="back" href="?">← Tutte le gare</a><div class="top"><div><div class="comp">Giocatori</div><div class="sub">Schede e statistiche</div></div></div>`;
@@ -84,7 +84,7 @@ function giocsHTML(){
   if(gsSt===null) gsSt = stagione();
   const ys = anYears(); if(!ys.includes(gsSt)) gsSt = ys[0];
   h += `<div class="anf"><select id="gs-st" aria-label="Anno sportivo">${ys.map(y=>`<option value="${y}"${y===gsSt ? " selected" : ""}>${stagLabel(y)}</option>`).join("")}</select><input id="gs-q" type="search" placeholder="Cerca…" value="${esc(gsQ)}" autocomplete="off"></div><div id="gs-list">${giocsList()}</div>`;
-  return h + `<div class="foot">Biliardo Seconda Passione · Bologna</div></main>`;
+  return h + `${footHTML()}</main>`;
 }
 function giocsList(){
   const q = gsQ.trim().toLowerCase();

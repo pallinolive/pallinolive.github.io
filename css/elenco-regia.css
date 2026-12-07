@@ -1,4 +1,4 @@
-/* Tabellone Live · elenco-regia.css — Barra di regia, elenco delle gare, Duplica/Elimina, moduli (accesso, nuova gara), pulsanti */
+/* Pallino Live · elenco-regia.css — Barra di regia, elenco delle gare, Duplica/Elimina, moduli (accesso, nuova gara), pulsanti */
 /* barra di regia: solo per chi può pubblicare */
 #rbar{display:none}
 body.ed #rbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;flex-wrap:wrap;align-items:center;gap:8px 10px;

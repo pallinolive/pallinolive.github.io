@@ -1,0 +1,63 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "gare":     { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "indice":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "storia":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "giocatori":{ ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "squadre":  { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "circoli":  { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "onda":     { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "camera":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "org": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'",
+      ".validate": "newData.hasChild('csb')",
+      "csb":   { ".validate": "newData.isString() && newData.val().length < 60" },
+      "sigla": { ".validate": "newData.isString() && newData.val().length < 60" },
+      "$altro": { ".validate": false }
+    },
+
+    "foto": {
+      ".read": true,
+      "$giocatore": {
+        ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 400000"
+      }
+    },
+
+    "telefono": {
+      ".read": "auth != null",
+      "stato": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChild('t')"
+      },
+      "foto": {
+        ".write": "auth != null",
+        ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg') && newData.val().length < 200000"
+      },
+      "$altro": { ".validate": false }
+    },
+
+    "presenza": {
+      ".read": true,
+      "$gara": {
+        ".validate": "$gara.length < 200",
+        "$id": {
+          ".write": true,
+          ".validate": "newData.isNumber()"
+        }
+      }
+    },
+
+    "visite": {
+      ".read": true,
+      "$gara": {
+        ".write": true,
+        ".validate": "$gara.length < 200 && newData.isNumber() && (!data.exists() || newData.val() === data.val() + 1 || (auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'))"
+      }
+    }
+  }
+}

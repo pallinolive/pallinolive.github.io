@@ -1,4 +1,4 @@
-/* Tabellone Live · anagrafica.js — Anagrafica: giocatori, circoli, squadre, import/export
+/* Pallino Live · anagrafica.js — Anagrafica: giocatori, circoli, squadre, import/export
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= anagrafica: giocatori, circoli e squadre =================
@@ -24,8 +24,8 @@ function rowAt(p, y){ const ys = anniOf(p); if(!ys.length) return {}; const k = 
 function tabName(p){ if(!p) return ""; if(p.tab) return p.tab; const n = String(p.nome||"").trim(); return String(p.cognome||"").trim() + (n ? " " + n.charAt(0).toUpperCase() + "." : ""); }
 const low = t => String(t||"").trim().toLowerCase();
 /* ---- circoli ---- */
-const CLUBCSB = slug(CLUB.name);   /* il nostro circolo */
-const CLUBSQ = CLUBCSB;            /* squadra di casa delle gare create prima che le squadre del circolo fossero più d'una */
+/* CLUBCSB = codice del circolo di riferimento (js/config.js, scelto in Impostazioni: nodo org). Per le gare create prima che le
+   squadre del circolo fossero più d'una la squadra di casa è la squadra con lo stesso codice del circolo (homeSq in js/nomi.js). */
 const isClub = k => !!k && k===CLUBCSB;   /* k = codice di un circolo */
 const csbOf = r => (r && (r.csb || (typeof r.sq==="string" ? r.sq : ""))) || "";   /* circolo di una riga anni (dati vecchi: anni.sq) */
 /* squadre di prima della separazione: senza il campo csb (erano i circoli). Finché ce ne sono valgono anche come circoli */
@@ -55,8 +55,8 @@ const findSq = (nome, camp) => { nome = low(nome); if(!nome) return ""; const xs
 const clubTeams = () => sqSorted().filter(([k])=>isClubSq(k));
 /* ---- loghi ---- */
 const logoImg = (src, nome) => src ? `<img src="${esc(src)}" alt="">` : `<i class="sb">${esc(String(nome||"?").charAt(0).toUpperCase())}</i>`;
-const csbLogo = k => isClub(k) ? `<img src="${LOGO_HOME}" alt="">` : logoImg((csbObj(k) || {}).logo, csbName(k));
-const sqLogo = k => isClubSq(k) ? `<img src="${LOGO_HOME}" alt="">` : logoImg(sqLogoSrc(k), sqName(k));
+const csbLogo = k => logoImg((csbObj(k) || {}).logo || (isClub(k) ? LOGO_HOME : ""), csbName(k));
+const sqLogo = k => logoImg(sqLogoSrc(k) || (isClubSq(k) ? LOGO_HOME : ""), sqName(k));
 function parseCat(t){ t = String(t||"").trim().toUpperCase().replace(/^CAT(EGORIA)?\.?\s*/, "");
   if(/^(NP|PRO|NAZ\w*\.?\s*PRO)/.test(t)) return "NP"; if(/^(N|NAZ)/.test(t)) return "N"; if(/^M/.test(t)) return "M"; const n = t.match(/^[1-3]/); return n ? n[0] : ""; }
 function parseAnno(t){ const m = String(t||"").match(/(20\d\d)/); return m ? +m[1] : null; }
@@ -132,10 +132,10 @@ function anagHTML(){
   if(anErr) h += `<p class="err">${esc(anErr)}</p>`;
   if(ANAG===null || SQUADRE===null || CIRCOLI===null) return h + `<p class="empty">Caricamento…</p></main>`;
   if(needMig()) return h + anMigHTML() + `</main>`;
-  h += `<div class="pills">${[["g","Giocatori"],["o","Circoli"],["s","Squadre"],["i","Importa / esporta"],["c","Controllo nomi"]].map(([k,t])=>`<button class="pill${anTab===k ? " on" : ""}" data-antab="${k}">${t}</button>`).join("")}</div>`;
+  h += `<div class="pills">${[["g","Giocatori"],["o","Circoli"],["s","Squadre"],["i","Importa / esporta"],["c","Controllo nomi"],["x","⚙ Impostazioni"]].map(([k,t])=>`<button class="pill${anTab===k ? " on" : ""}" data-antab="${k}">${t}</button>`).join("")}</div>`;
   if(anMigMsg) h += `<p class="hint ok">${esc(anMigMsg)}</p>`;
   if(anTab==="c" && !CK && !ckBusy) setTimeout(ckLoad);
-  return h + (anTab==="g" ? anGiocHTML() : anTab==="o" ? anCsbHTML() : anTab==="s" ? anSqHTML() : anTab==="c" ? ckHTML() : anImpHTML()) + `</main>`;
+  return h + (anTab==="g" ? anGiocHTML() : anTab==="o" ? anCsbHTML() : anTab==="s" ? anSqHTML() : anTab==="c" ? ckHTML() : anTab==="x" ? anOrgHTML() : anImpHTML()) + `</main>`;
 }
 /* ---- separazione di circoli e squadre (una volta sola) ---- */
 function anMigHTML(){
@@ -392,8 +392,8 @@ function paintCsb(){
   const c = anEd.c, club = isClub(anEd.k);
   $("#anm .bx").innerHTML = `<h3>${anEd.k ? esc(c.nome) : "Nuovo circolo"}</h3>
     <div class="row"><label>Nome<input id="ac-n" value="${esc(c.nome||"")}" autocomplete="off"></label><label>Città<input id="ac-c" value="${esc(c.citta||"")}" placeholder="es. Ferrara (FE)" autocomplete="off"></label></div>
-    ${club ? `<p class="hint">Il logo del circolo è già nella pagina.</p>` : `<div class="lgr">${logoImg(c.logo, c.nome)}<button class="addf" data-alg>${c.logo ? "Cambia logo" : "Carica logo"}</button><button class="addf" data-apa title="Incolla un'immagine copiata (anche con Ctrl+V)">📋 Incolla</button>${c.logo ? `<button class="addf" data-alx>Togli logo</button>` : ""}</div>
-      <p class="hint">Logo: da file con Carica, oppure copia l'immagine (da un sito: tasto destro → “Copia immagine”) e premi Ctrl+V o 📋 Incolla. Il logo vale anche per le squadre del circolo che non ne hanno uno proprio; la città compare nelle gare contro quelle squadre.</p>`}
+    ${`<div class="lgr">${logoImg(c.logo, c.nome)}<button class="addf" data-alg>${c.logo ? "Cambia logo" : "Carica logo"}</button><button class="addf" data-apa title="Incolla un'immagine copiata (anche con Ctrl+V)">📋 Incolla</button>${c.logo ? `<button class="addf" data-alx>Togli logo</button>` : ""}</div>
+      <p class="hint">Logo: da file con Carica, oppure copia l'immagine (da un sito: tasto destro → “Copia immagine”) e premi Ctrl+V o 📋 Incolla. Il logo vale anche per le squadre del circolo che non ne hanno uno proprio; la città compare nelle gare contro quelle squadre.${club ? " È il circolo di riferimento: il suo logo compare anche nel sito e nell'overlay." : ""}</p>`}
     <p class="err" id="an-m"></p>
     <div class="btns">${anEd.k && !club ? `<button class="ghost" data-adel>${delLabel()}</button>` : ""}<span class="sp1"></span><button class="ghost" data-ano>Annulla</button><button data-aok>Salva</button></div>`;
 }
@@ -430,7 +430,7 @@ function paintSquad(){
     <div class="row"><label>Nome<input id="as-n" value="${esc(s.nome||"")}" placeholder="es. Minerva 2000" autocomplete="off"></label>
       <label>Campionato<select id="as-cp"><option value="">—</option>${Object.entries(CAMPN).map(([k,t])=>`<option value="${k}"${s.camp===k ? " selected" : ""}>${t}</option>`).join("")}</select></label></div>
     <div class="row"><label>Circolo che rappresenta<select id="as-cs">${csbSorted().map(([k,c])=>`<option value="${esc(k)}"${k===s.csb ? " selected" : ""}>${esc(c.nome)}</option>`).join("")}</select></label></div>
-    ${club ? `<p class="hint">Il logo del circolo è già nella pagina.</p>` : `<div class="lgr">${logoImg(s.logo || (csbObj(s.csb) || {}).logo, s.nome)}<button class="addf" data-alg>${s.logo ? "Cambia logo" : "Carica logo"}</button><button class="addf" data-apa title="Incolla un'immagine copiata (anche con Ctrl+V)">📋 Incolla</button>${s.logo ? `<button class="addf" data-alx>Togli logo</button>` : ""}</div>
+    ${`<div class="lgr">${logoImg(s.logo || (csbObj(s.csb) || {}).logo || (club ? LOGO_HOME : ""), s.nome)}<button class="addf" data-alg>${s.logo ? "Cambia logo" : "Carica logo"}</button><button class="addf" data-apa title="Incolla un'immagine copiata (anche con Ctrl+V)">📋 Incolla</button>${s.logo ? `<button class="addf" data-alx>Togli logo</button>` : ""}</div>
       <p class="hint">Facoltativo: senza un logo proprio si usa quello del circolo. Si può caricare da file o incollare un'immagine copiata (Ctrl+V o 📋 Incolla). Logo e città vengono messi da soli nelle nuove gare contro questa squadra.</p>`}
     <h4>Giocatori della squadra nel ${stagLabel(anStag)}</h4>${rosaHTML()}
     <p class="hint">Spunta = nella squadra; per togliere un giocatore togli la spunta e premi Salva. Servono per i suggerimenti dei nomi nelle gare. Un giocatore può stare in più squadre (per esempio Base ed Eccellenza) e anche in una squadra di un circolo diverso dal suo: aggiungilo dalla tendina.
@@ -518,7 +518,7 @@ $("#anfoto").addEventListener("change", ()=>{ const inp = $("#anfoto"), f = inp.
 /* immagine dagli appunti: Ctrl+V nella scheda aperta oppure il pulsante 📋 Incolla.
    Da un sito: tasto destro sull'immagine → "Copia immagine". Se negli appunti c'è solo l'indirizzo dell'immagine si prova a scaricarla
    (alcuni siti non lo permettono: allora va salvata e caricata con "Carica"). */
-const anCanImg = () => anEd && (anEd.kind==="p" || !isClub(anEd.kind==="c" ? anEd.k : anEd.s.csb));
+const anCanImg = () => !!anEd;
 function anImgIn(f){
   if(!anCanImg()) return;
   anEd.kind==="p" ? anFotoFile(f) : anLogoFile(f);

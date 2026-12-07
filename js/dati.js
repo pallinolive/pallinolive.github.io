@@ -1,10 +1,10 @@
-/* Tabellone Live · dati.js — Stato della pagina, accesso della regia, scrittura nel database, PUBBLICA, cronologia
+/* Pallino Live · dati.js — Stato della pagina, accesso della regia, scrittura nel database, PUBBLICA, cronologia
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= stato della pagina ================= */
 let PUB = null, prev = null, editor = false, flash = "", flashT = null, busy = false, armT = 0, armP = 0, armD = 0, online = true, user = null;
 const hist = [];
-const DKEY = () => "b2p_live_bozza_" + GARA;
+const DKEY = () => "pallino_bozza_" + GARA;
 function loadDraft(){ try{ const d = JSON.parse(localStorage.getItem(DKEY())||"null"); if(d && PUB && d.base===PUB.rev && d.state) return normalize(d.state); }catch(e){} return null; }
 function saveDraft(){ try{ localStorage.setItem(DKEY(), JSON.stringify({base:PUB?PUB.rev:0, state:S})); }catch(e){} }
 function snapshot(){ hist.push(JSON.stringify(S)); if(hist.length>200) hist.shift(); }
@@ -24,7 +24,7 @@ function initFirebase(){
 }
 /* Accesso e scrittura tramite le API web di Firebase: funzionano anche con la pagina aperta dal disco (file://),
    dove la libreria di autenticazione di Firebase si rifiuta di partire. La lettura in tempo reale usa la libreria. */
-const AKEY = "b2p_live_sessione";
+const AKEY = "pallino_sessione";
 let session = null;
 try{ session = JSON.parse(localStorage.getItem(AKEY)||"null"); }catch(e){}
 function saveSession(){ try{ session ? localStorage.setItem(AKEY, JSON.stringify(session)) : localStorage.removeItem(AKEY); }catch(e){} }

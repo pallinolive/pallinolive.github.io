@@ -1,4 +1,4 @@
-/* Tabellone Live · gara.js — Logica di gara: tornei con batterie e finali, formule a set, vincitori, totali
+/* Pallino Live · gara.js — Logica di gara: tornei con batterie e finali, formule a set, vincitori, totali
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= logica di gara ================= */

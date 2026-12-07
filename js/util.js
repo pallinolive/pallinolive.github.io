@@ -1,4 +1,4 @@
-/* Tabellone Live · util.js — Funzioni di servizio, parametri dell'indirizzo, normalizzazione delle gare
+/* Pallino Live · util.js — Funzioni di servizio, parametri dell'indirizzo, normalizzazione delle gare
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= utilità ================= */

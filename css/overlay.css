@@ -1,4 +1,4 @@
-/* Tabellone Live · overlay.css — vista per OBS (?overlay&live, ?overlay&gara=…): 1280×720, sfondo fumé, fascia libera in basso.
+/* Pallino Live · overlay.css — vista per OBS (?overlay&live, ?overlay&gara=…): 1280×720, sfondo fumé, fascia libera in basso.
    In questa vista gli altri fogli di stile sono spenti (js/overlay.js), quindi le classi qui non si scontrano con quelle del sito.
    Grafica ripresa dai tabelloni OBS di Eccellenza, Base ed Eliminazione (ottobre 2026). */
 body.ovm{margin:0;background:transparent;overflow:hidden;width:100vw;height:100vh}

@@ -1,4 +1,4 @@
-/* Tabellone Live · regia-barra.js — Barra di regia: comandi, scorciatoie da tastiera
+/* Pallino Live · regia-barra.js — Barra di regia: comandi, scorciatoie da tastiera
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* lo spazio in fondo alla pagina segue l'altezza reale della barra di regia (su telefono va a capo su più righe) */

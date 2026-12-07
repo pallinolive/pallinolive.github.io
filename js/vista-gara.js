@@ -1,4 +1,4 @@
-/* Tabellone Live · vista-gara.js — Pagina della gara: punteggio, incontri, set, tornei e tabellone
+/* Pallino Live · vista-gara.js — Pagina della gara: punteggio, incontri, set, tornei e tabellone
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= vista tabellone ================= */
@@ -167,7 +167,7 @@ function boardHTML(){
     `}${isTorneo() ? "" : `
     <div class="upd">${updText()}</div>
     ${S.matches.map(matchHTML).join("")}`}
-    <div class="foot">Biliardo Seconda Passione · Bologna</div>
+    ${footHTML()}
   </main>`;
 }
 

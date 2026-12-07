@@ -1,4 +1,4 @@
-/* Tabellone Live · torneo.css — Tornei: vincitore, tabellone di batterie e finali, finestre del torneo, incontro vinto, modulo Partita */
+/* Pallino Live · torneo.css — Tornei: vincitore, tabellone di batterie e finali, finestre del torneo, incontro vinto, modulo Partita */
 /* torneo a eliminazione diretta */
 .turno{font-family:var(--fh);font-weight:600;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:10px 0 -2px;display:flex;align-items:center;gap:10px}
 .turno::after{content:"";flex:1;height:1px;background:rgba(246,200,83,.3)}

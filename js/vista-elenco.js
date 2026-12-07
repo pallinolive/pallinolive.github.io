@@ -1,4 +1,4 @@
-/* Tabellone Live · vista-elenco.js — Elenco delle gare
+/* Pallino Live · vista-elenco.js — Elenco delle gare
    I file js/ si caricano in ordine da index.html e condividono le stesse variabili (script classici, non moduli:
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= vista elenco gare ================= */
