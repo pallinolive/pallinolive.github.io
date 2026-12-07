@@ -3,16 +3,16 @@
    così la regia funziona anche aperta dal disco). L'ordine conta. */
 /* ================= configurazione ================= */
 const FIREBASE = {
-  apiKey: "AIzaSyCLGJwf7iRE2L0JnMGgPZLTQY7T2MKewkA",
-  authDomain: "biliardo-2p.firebaseapp.com",
-  databaseURL: "https://biliardo-2p-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "biliardo-2p",
-  storageBucket: "biliardo-2p.firebasestorage.app",
-  messagingSenderId: "719151443303",
-  appId: "1:719151443303:web:2dbf85a1a4ac862c7653c2"
+  apiKey: "AIzaSyA-dQjwGq_btLA0r5kWGiGyRDFP_5RghRw",
+  authDomain: "eg-biliardo-live.firebaseapp.com",
+  databaseURL: "https://eg-biliardo-live-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "eg-biliardo-live",
+  storageBucket: "eg-biliardo-live.firebasestorage.app",
+  messagingSenderId: "175964490919",
+  appId: "1:175964490919:web:3606b1b4b76c4c4e089f82"
 };
 /* indirizzo pubblico della pagina (serve solo quando la regia è aperta come file dal disco) */
-const PUBLIC_URL = "https://biliardo2p.github.io/";
+const PUBLIC_URL = "https://enricogalli76.github.io/eg_billiards_regia/";
 const LOGO_HOME = "img/logo.png";
 const CLUB = {name:"Biliardo Seconda Passione", short:"Seconda Passione", city:"Bologna · BO"};
 

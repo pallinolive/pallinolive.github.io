@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DB = "https://biliardo-2p-default-rtdb.europe-west1.firebasedatabase.app";
-const SITO = "https://biliardo2p.github.io/";
+const DB = "https://eg-biliardo-live-default-rtdb.europe-west1.firebasedatabase.app";
+const SITO = "https://enricogalli76.github.io/eg_billiards_regia/";
 const IMG = SITO + "img/icona-512.png";
 const NOME_SITO = "Tabellone Live · Biliardo Seconda Passione";
 
@@ -54,7 +54,7 @@ function testi(g){
 }
 
 function pagina(id, g){
-  const {titolo, descr} = testi(g), url = `${SITO}g/${id}/`, dest = `/?gara=${id}`;
+  const {titolo, descr} = testi(g), url = `${SITO}g/${id}/`, dest = `${SITO}?gara=${id}`;
   /* niente meta refresh e niente canonical: i lettori delle anteprime li seguirebbero e tornerebbero ai testi generici */
   return `<!doctype html>
 <html lang="it">
@@ -74,7 +74,7 @@ function pagina(id, g){
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/img/logo.png">
+<link rel="icon" href="../../img/logo.png">
 <script>location.replace(${JSON.stringify(dest)} + location.hash);</script>
 <style>body{background:#070d18;color:#e8eef7;font:18px system-ui,sans-serif;text-align:center;padding:40px 16px}a{color:#f2c14e}</style>
 </head>
