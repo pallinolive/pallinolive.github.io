@@ -43,6 +43,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .team img,.badge{width:clamp(48px,13vw,66px);height:clamp(48px,13vw,66px);flex:none;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
 .badge{border-radius:50%;display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:clamp(26px,7vw,38px);color:#fff;
   background:radial-gradient(circle at 35% 30%,#ffb07a,var(--away) 45%,#b8401a);border:2px solid rgba(255,255,255,.85)}
+.badge.h{background:radial-gradient(circle at 35% 30%,#a8e6ff,var(--home) 45%,#1d6fb8)}   /* iniziale della squadra di casa (sito neutrale) */
 .tn{font-family:var(--fh);font-weight:700;font-size:clamp(15px,4.2vw,23px);text-transform:uppercase;line-height:1.1;text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
 .tc{font-size:14px;font-weight:700;letter-spacing:.14em}
 .team.h .tc{color:var(--home)} .team.a .tc{color:var(--away)}

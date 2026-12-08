@@ -134,7 +134,7 @@ function ovRow(m, i, two){
 function ovSquadreHTML(){
   const t = totals(), [x, y] = SDS(), ix = sd => sd==="h" ? 0 : 1;
   const team = sd => { const o = sd==="h" ? S.home : S.away;
-    const img = sd==="h" ? `<img src="${LOGO_HOME}" alt="">` : S.away.logo ? `<img src="${esc(S.away.logo)}" alt="">` : `<div class="badge">${esc(S.away.badge || "")}</div>`;
+    const img = sd==="h" ? ovHomeImg(LOGO_HOME) : S.away.logo ? `<img src="${esc(S.away.logo)}" alt="">` : `<div class="badge">${esc(S.away.badge || "")}</div>`;
     return `<div class="team ${sd} ${sd===x ? "L" : "R"}">${img}<div class="tn"><div class="n">${esc(o.name)}</div><div class="c">${esc(o.city)}</div></div></div>`; };
   return ovHdr(false) + `<div class="sq"><div class="teams${x==="a" ? " sw" : ""}">${team(x)}<div class="total"><b class="${x}" data-tot="${x}">${t[ix(x)]}</b><span>PUNTI</span><b class="${y}" data-tot="${y}">${t[ix(y)]}</b></div>${team(y)}</div>
     <div class="rows">${S.matches.map((m,i)=>ovRow(m, i, m.h.length>1)).join("")}</div></div>`;
@@ -262,7 +262,9 @@ function ovVsHTML(m, i){
   return `<div class="lt vs${x==="a" ? " sw" : ""}${fresh ? " in" : ""}">${side(x)}<div class="mid">${k ? `<div class="k">${k}</div>` : ""}${ovSpec(m)}</div>${side(y)}</div>`;
 }
 /* logo della squadra agli estremi della fascia (campionati a squadre, dal 15/11/2026): casa = logo del circolo già ridotto, ospite = logo o sigla */
-function ovSqLogo(sd){ const img = sd==="h" ? `<img src="${LOGO_96}" alt="">` : S.away.logo ? `<img src="${esc(S.away.logo)}" alt="">` : S.away.badge ? `<div class="badge">${esc(S.away.badge)}</div>` : "";
+/* squadra di casa: logo della gara (sito neutrale) o iniziale, altrimenti il logo del circolo di riferimento (già ridotto) */
+const ovHomeImg = def => S.home.logo ? `<img src="${esc(S.home.logo)}" alt="">` : S.home.badge ? `<div class="badge h">${esc(S.home.badge)}</div>` : `<img src="${def}" alt="">`;
+function ovSqLogo(sd){ const img = sd==="h" ? ovHomeImg(LOGO_96) : S.away.logo ? `<img src="${esc(S.away.logo)}" alt="">` : S.away.badge ? `<div class="badge">${esc(S.away.badge)}</div>` : "";
   return img ? `<div class="flg">${img}</div>` : ""; }
 /* mini-overlay, campionati a squadre, nessun incontro in corso: squadre e punti */
 function ovTeamBand(){

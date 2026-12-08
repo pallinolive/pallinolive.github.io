@@ -17,6 +17,7 @@ function ngSetOpen(v){
 }
 function regiaHomeHTML(idx){
   const opts = Object.entries(FORMULE).filter(([k,f])=>!f.vecchia).map(([k,f])=>`<option value="${k}">${esc(f.nome)}</option>`).join("");
+  const neu = !CLUBCSB;   /* sito neutrale (nessun circolo di riferimento): squadra di casa e ospite, niente "noi" */
   return `<main class="wrap"><div class="top"><div><div class="comp">Regia tabellone</div><div class="sub">${esc(session && session.email || "")}</div></div>
       <div class="rtop"><a class="ghost" href="manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a><button class="ghost" id="logout">Esci</button></div></div>
     <form id="newgara" class="panel grid${ngOpen ? "" : " chiuso"}">
@@ -26,8 +27,10 @@ function regiaHomeHTML(idx){
       <label for="ng-ora">Ora di inizio <span class="opz">(facoltativa)</span></label><input id="ng-ora" type="time" step="300">
       <label for="ng-fi">Fine dell'evento</label><div class="ngfi"><input id="ng-fi" type="date" value="${today()}" min="${today()}"><span class="hint">Dal giorno dopo la gara risulta terminata da sola. Tornei su più serate: l'ultima. Vuota = mai.</span></div>
       <div class="fs" data-fs="sq"><label for="ng-g">Giornata</label><input id="ng-g" value="Prima giornata">
-        <div class="fs" id="ng-nsw"${clubTeams().length<2 ? " hidden" : ""}><label for="ng-ns">La nostra squadra</label><select id="ng-ns">${ngTeamOpts(Object.entries(FORMULE).find(([k,f])=>!f.vecchia)[0], "")}</select></div>
-        <label for="ng-cp">Campo</label><select id="ng-cp"><option value="casa">In casa (noi a sinistra)</option><option value="trasferta">In trasferta (avversari a sinistra)</option></select></div>
+        ${neu ? `<label for="ng-hc">Squadra di casa</label><input id="ng-hc" required placeholder="es. Soliera" list="sq-dl" autocomplete="off">
+        <label for="ng-hcc">Città di casa</label><input id="ng-hcc" placeholder="es. Soliera · MO"><input type="hidden" id="ng-cp" value="casa">`
+        : `<div class="fs" id="ng-nsw"${clubTeams().length<2 ? " hidden" : ""}><label for="ng-ns">La nostra squadra</label><select id="ng-ns">${ngTeamOpts(Object.entries(FORMULE).find(([k,f])=>!f.vecchia)[0], "")}</select></div>
+        <label for="ng-cp">Campo</label><select id="ng-cp"><option value="casa">In casa (noi a sinistra)</option><option value="trasferta">In trasferta (avversari a sinistra)</option></select>`}</div>
       <div class="fs" data-fs="to" hidden><label for="ng-t" id="ng-tl">Nome del torneo</label><input id="ng-t" required disabled placeholder="es. 1° Memorial Luca Tamburini">
         <label for="ng-fa">Fase / giornata</label><input id="ng-fa" disabled placeholder="es. Batteria 1 (facoltativo)">
         <label for="ng-gi">Gioco</label><select id="ng-gi" disabled><option value="Singolo">Singoli</option><option value="Coppia">Coppie</option></select>
@@ -41,8 +44,8 @@ function regiaHomeHTML(idx){
           <label class="tbnf" style="grid-column:1/-1"><input id="ng-nf" type="checkbox" disabled> Senza finali: premi ai vincitori delle batterie (gironi)</label></div>
         <p class="hint">Vale per tutti gli incontri; per la finale o altri incontri si possono aggiungere altre formule nella finestra degli incontri.</p></div>
       <label for="ng-l">Luogo</label><input id="ng-l" placeholder="es. Modena">
-      <div class="fs" data-fs="sq"><label for="ng-o">Squadra avversaria</label><input id="ng-o" required placeholder="es. Tempio B" list="sq-dl" autocomplete="off">
-        <label for="ng-c">Città avversaria</label><input id="ng-c" placeholder="es. Modena · MO"></div>
+      <div class="fs" data-fs="sq"><label for="ng-o">Squadra ${neu ? "ospite" : "avversaria"}</label><input id="ng-o" required placeholder="es. Tempio B" list="sq-dl" autocomplete="off">
+        <label for="ng-c">Città ${neu ? "ospite" : "avversaria"}</label><input id="ng-c" placeholder="es. Modena · MO"></div>
       <label for="ng-vis">Visibilità</label><select id="ng-vis"><option value="pub">Pubblica: nell'elenco delle gare</option><option value="link">Solo con il link: non compare nell'elenco</option><option value="prova">Prova: solo in regia (per provare regia e OBS)</option></select>
       <button type="submit">Crea gara</button><p class="hint" id="ng-msg"></p>
     </form><datalist id="sq-dl">${SQUADRE ? sqDatalist(campOf(Object.entries(FORMULE).find(([k,f])=>!f.vecchia)[0])) : ""}</datalist><datalist id="pl-dl">${ANAG ? Object.values(ANAG).map(p=>`<option value="${esc(tabName(p))}"></option>`).join("") : ""}</datalist>
@@ -84,12 +87,15 @@ async function dupGara(id){
     if($("#ng-nf") && src.tab) $("#ng-nf").checked = !!src.tab.nofin;
   } else {
     $("#ng-g").value = nextGiornata(parts[0] || ""); $("#ng-l").value = parts.slice(1).join(" · ");
-    $("#ng-o").value = src.away.name || ""; $("#ng-c").value = src.away.city || ""; $("#ng-cp").value = src.trasferta ? "trasferta" : "casa";
+    if($("#ng-hc")){   /* sito neutrale: casa e ospite come nella gara di partenza (a sinistra chi giocava in casa) */
+      const [H, A] = src.trasferta ? [src.away, src.home] : [src.home, src.away];
+      $("#ng-hc").value = H.name || ""; $("#ng-hcc").value = H.city || ""; $("#ng-o").value = A.name || ""; $("#ng-c").value = A.city || "";
+    } else { $("#ng-o").value = src.away.name || ""; $("#ng-c").value = src.away.city || ""; $("#ng-cp").value = src.trasferta ? "trasferta" : "casa"; }
     const ns = $("#ng-ns"); if(ns && src.home.sq && [...ns.options].some(o=>o.value===src.home.sq)){ ns.value = src.home.sq; ns.dataset.manual = "1"; }
   }
   $("#ng-d").value = today(); $("#ng-ora").value = okOra(src.ora) ? src.ora : "";
   $("#ng-fi").min = today(); $("#ng-fi").value = addDays(today(), okData(src.fine) && okData(src.data) ? Math.max(0, dayDiff(src.data, src.fine)) : 0);   /* stessa durata della gara di partenza */
-  $("#ng-msg").textContent = `Dati copiati da "${[src.title, src.subtitle].filter(Boolean).join(" · ")}": controlla ${tor ? "fase, data, ora, fine e luogo" : "giornata, data, ora, fine, campo (casa/trasferta), luogo e avversario"}, poi premi Crea gara.`;
+  $("#ng-msg").textContent = `Dati copiati da "${[src.title, src.subtitle].filter(Boolean).join(" · ")}": controlla ${tor ? "fase, data, ora, fine e luogo" : ($("#ng-hc") ? "giornata, data, ora, fine, luogo e squadre" : "giornata, data, ora, fine, campo (casa/trasferta), luogo e avversario")}, poi premi Crea gara.`;
   f.classList.add("dupl"); f.scrollIntoView({behavior:"smooth", block:"start"});
   setTimeout(()=>{ const x = tor ? $("#ng-fa") : $("#ng-g"); if(x){ x.focus(); x.select && x.select(); } }, 350);
 }

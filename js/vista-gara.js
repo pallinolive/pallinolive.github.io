@@ -11,6 +11,12 @@ const sc = (i, sd) => { const v = S.matches[i].s[sd==="h"?0:1];
   return editor ? `<div class="sc" contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-sc="${i}.${sd}">${v}</div>` : `<div class="sc" data-sc="${i}.${sd}">${v}</div>`; };
 const isAct = i => (S.inCorso||[]).includes(i);
 const teamShort = sd => { const o = sd==="h" ? S.home : S.away; return o.short || o.name; };
+/* squadra di casa: logo salvato nella gara (gare create con il sito neutrale), altrimenti l'iniziale, altrimenti il logo del circolo di riferimento */
+function homeBadge(){
+  if(S.home.logo) return `<img src="${esc(S.home.logo)}" alt="Logo ${esc(S.home.name)}">`;
+  if(S.home.badge) return `<div class="badge h" aria-hidden="true">${esc(S.home.badge)}</div>`;
+  return `<img src="${LOGO_HOME}" alt="Logo ${esc(S.home.name)}">`;
+}
 function awayBadge(){
   if(S.away.logo) return `<img src="${esc(S.away.logo)}" alt="Logo ${esc(S.away.name)}" data-logo="a">`;
   return editor ? `<div class="badge" contenteditable="plaintext-only" spellcheck="false" data-ed="away.badge" data-logo="a" title="Doppio clic: carica un logo">${esc(S.away.badge)}</div>`
@@ -160,10 +166,10 @@ function boardHTML(){
   return `<main class="wrap">
     ${REGIA ? "" : `<a class="back" href="${esc(pageURL("") || "?")}">← Tutte le gare</a>`}
     <div class="top"><div>${ed("title","comp","div")}${ed("subtitle","sub","div")}${whenHTML()}</div><div class="badges">${badge}<span id="viewers" class="viewers">${viewersHTML()}</span></div></div>
-    ${isTorneo() ? (isTab() ? tabBoardHTML() : torneoHTML()) : (()=>{ const tm = {h:`<div class="team h"><img src="${LOGO_HOME}" alt="Logo ${esc(S.home.name)}">${ed("home.name","tn","div")}${ed("home.city","tc","div")}</div>`,
+    ${isTorneo() ? (isTab() ? tabBoardHTML() : torneoHTML()) : (()=>{ const tm = {h:`<div class="team h">${homeBadge()}${ed("home.name","tn","div")}${ed("home.city","tc","div")}</div>`,
         a:`<div class="team a">${awayBadge()}${ed("away.name","tn","div")}${ed("away.city","tc","div")}</div>`}, tt = {h:`<span class="h">${t[0]}</span>`, a:`<span class="a">${t[1]}</span>`}, [x,y] = SDS();
       return `<section class="score${x==="a" ? " sw" : ""}" aria-label="Punteggio squadre">${tm[x]}<div class="tot" aria-label="Punti squadra">${tt[x]}<span class="x">–</span>${tt[y]}</div>${tm[y]}</section>` +
-        (editor ? `<div class="campo"><button class="ghost" data-campo title="Inverte i lati: a sinistra va sempre la squadra che gioca in casa">${S.trasferta ? "In trasferta" : "In casa"} · ⇄ cambia</button></div>` : ""); })() + `
+        (editor && (CLUBCSB || S.trasferta) ? `<div class="campo"><button class="ghost" data-campo title="Inverte i lati: a sinistra va sempre la squadra che gioca in casa">${S.trasferta ? "In trasferta" : "In casa"} · ⇄ cambia</button></div>` : ""); })() + `
     `}${isTorneo() ? "" : `
     <div class="upd">${updText()}</div>
     ${S.matches.map(matchHTML).join("")}`}

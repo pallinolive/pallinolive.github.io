@@ -574,7 +574,9 @@ app.addEventListener("input", e=>{
   if(mode==="anag" && e.target.id==="an-imp"){ anImp = e.target.value; $("#an-prev").innerHTML = impPrevHTML(); }
   if(mode==="regiahome" && e.target.id==="ng-o"){ const k = findSq(e.target.value, campOf(($("#ng-f") || {}).value)), c = $("#ng-c");
     if(k && c && (!c.value || c.dataset.auto==="1")){ c.value = sqCitta(k); c.dataset.auto = "1"; } }
-  if(e.target.id==="ng-c") e.target.dataset.auto = "";
+  if(e.target.id==="ng-c" || e.target.id==="ng-hcc") e.target.dataset.auto = "";
+  if(mode==="regiahome" && e.target.id==="ng-hc"){ const k = findSq(e.target.value, campOf(($("#ng-f") || {}).value)), c = $("#ng-hcc");
+    if(k && c && (!c.value || c.dataset.auto==="1")){ c.value = sqCitta(k); c.dataset.auto = "1"; } }
 });
 app.addEventListener("change", e=>{
   if(mode!=="regiahome") return;
