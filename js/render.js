@@ -19,7 +19,7 @@ function regiaHomeHTML(idx){
   const opts = Object.entries(FORMULE).filter(([k,f])=>!f.vecchia).map(([k,f])=>`<option value="${k}">${esc(f.nome)}</option>`).join("");
   const neu = !CLUBCSB;   /* sito neutrale (nessun circolo di riferimento): squadra di casa e ospite, niente "noi" */
   return `<main class="wrap"><div class="top"><div><div class="comp">Regia tabellone</div><div class="sub">${esc(session && session.email || "")}</div></div>
-      <div class="rtop"><a class="ghost" href="manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a><button class="ghost" id="logout">Esci</button></div></div>
+      <div class="rtop"><a class="ghost" href="manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a>${window.top===window ? `<a class="ghost" href="regia/" title="Apri la regia come app a sé (Pallino Regia): dal menu del browser, Installa app / Aggiungi a schermata Home">📲 App della regia</a>` : ""}<button class="ghost" id="logout">Esci</button></div></div>
     <form id="newgara" class="panel grid${ngOpen ? "" : " chiuso"}">
       <h2><button type="button" class="ngtog" id="ng-tog" aria-expanded="${ngOpen}" aria-controls="newgara">Nuova gara<span class="ngi" aria-hidden="true">${ngOpen ? "−" : "+"}</span></button></h2>
       <label for="ng-f">Competizione</label><select id="ng-f">${opts}</select>
