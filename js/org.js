@@ -78,7 +78,35 @@ function anOrgHTML(){
     si cambiano nella scheda Circoli (il logo anche incollandolo).</p>
     <div class="lgr">${logoImg(cur ? LOGO_HOME : "", cur ? csbName(cur) : PRODOTTO.nome)}<span class="hint">${cur ? (LOGO_HOME===LOGO_NEUTRO ? "Il circolo non ha ancora un logo: si usa quello di " + esc(PRODOTTO.nome) + "." : "Logo del circolo") : ""}</span></div>
     ${orgMsg ? `<p class="hint ok">${esc(orgMsg)}</p>` : ""}
-    <div class="btns"><span class="sp1"></span><button data-orgsave${orgBusy ? " disabled" : ""}>${orgBusy ? "Salvataggio…" : "Salva"}</button></div></section>`;
+    <div class="btns"><span class="sp1"></span><button data-orgsave${orgBusy ? " disabled" : ""}>${orgBusy ? "Salvataggio…" : "Salva"}</button></div></section>
+  <section class="panel"><h2>Gare già salvate</h2>
+    <p class="hint">Le gare a squadre create prima dell'08/12/2026 non hanno il logo della squadra di casa: lo prendevano dal circolo di riferimento
+    (nel sito neutrale compare il logo di ${esc(PRODOTTO.nome)}). Questo pulsante copia in ogni gara il logo della squadra di casa preso dall'anagrafica
+    (della squadra o del suo circolo); se non c'è, mette l'iniziale. Prima conviene caricare i loghi mancanti nelle schede Circoli e Squadre.
+    Le gare con modifiche non pubblicate aperte in regia vanno pubblicate prima.</p>
+    ${fixMsg ? `<p class="hint ok">${esc(fixMsg)}</p>` : ""}
+    <div class="btns"><span class="sp1"></span><button data-orgfix${fixBusy ? " disabled" : ""}>${fixBusy ? "Aggiornamento…" : "Completa la squadra di casa nelle gare"}</button></div></section>`;
+}
+/* gare vecchie: home.logo (o home.badge) e home.sq dalla squadra di casa dell'anagrafica */
+let fixMsg = "", fixBusy = false;
+async function orgFixHome(){
+  fixBusy = true; fixMsg = ""; render();
+  try{
+    const all = (await db.ref("gare").once("value")).val() || {}, up = {}; let n = 0, senza = [];
+    Object.entries(all).forEach(([id, st])=>{
+      const f = FORMULE[st && st.formula]; if(!f || f.torneo || !st.home || st.home.logo) return;
+      const k = st.home.sq || findSq(st.home.name, campOf(st.formula)) || (SQUADRE && SQUADRE[slug(st.home.name)] ? slug(st.home.name) : "");
+      const lg = k ? sqLogoSrc(k) : "";
+      if(k && !st.home.sq) up[`gare/${id}/home/sq`] = k;
+      if(lg) up[`gare/${id}/home/logo`] = lg;
+      else { if(!st.home.badge) up[`gare/${id}/home/badge`] = String(st.home.name || "?").trim().charAt(0).toUpperCase(); senza.push(st.home.name); }
+      n++;
+    });
+    if(!n){ fixMsg = "Niente da fare: tutte le gare a squadre hanno già il logo della squadra di casa."; }
+    else { await dbWrite(up);
+      fixMsg = `Aggiornate ${n} gare.` + (senza.length ? ` Senza logo nell'anagrafica (messa l'iniziale): ${[...new Set(senza)].join(", ")}.` : ""); }
+  }catch(err){ fixMsg = "Aggiornamento non riuscito (" + ((err && (err.code || err.message)) || "?") + ")"; }
+  fixBusy = false; render();
 }
 async function orgSave(){
   const k = ($("#org-csb") || {}).value || "", sg = String(($("#org-sigla") || {}).value || "").trim();
@@ -87,4 +115,6 @@ async function orgSave(){
   catch(err){ orgMsg = err && err.code==="PERMISSION_DENIED" ? "Firebase rifiuta la scrittura: nelle regole del database manca il nodo org (vedi LEGGIMI)" : "Salvataggio non riuscito (" + ((err && (err.code || err.message)) || "?") + ")"; }
   orgBusy = false; render();
 }
-app.addEventListener("click", e=>{ if(mode==="anag" && anTab==="x" && e.target.closest("[data-orgsave]")) orgSave(); });
+app.addEventListener("click", e=>{ if(mode!=="anag" || anTab!=="x") return;
+  if(e.target.closest("[data-orgsave]")) orgSave();
+  if(e.target.closest("[data-orgfix]") && !fixBusy) orgFixHome(); });
