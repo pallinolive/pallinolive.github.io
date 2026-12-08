@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DB = "https://eg-biliardo-live-default-rtdb.europe-west1.firebasedatabase.app";
-const SITO = "https://enricogalli76.github.io/eg_billiards_regia/";
+const SITO = "https://pallinolive.github.io/";
 const IMG = SITO + "img/icona-512.png";
 const PRODOTTO = "Pallino Live";
 let NOME_SITO = PRODOTTO;   /* "Pallino Live · <circolo di riferimento>" se in regia è scelto un circolo (nodo org) */
@@ -75,7 +75,7 @@ function pagina(id, g){
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="../../img/favicon.png">
+<link rel="icon" href="/img/favicon.png">
 <script>location.replace(${JSON.stringify(dest)} + location.hash);</script>
 <style>body{background:#070d18;color:#e8eef7;font:18px system-ui,sans-serif;text-align:center;padding:40px 16px}a{color:#f2c14e}</style>
 </head>

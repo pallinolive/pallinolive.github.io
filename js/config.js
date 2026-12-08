@@ -12,7 +12,7 @@ const FIREBASE = {
   appId: "1:175964490919:web:3606b1b4b76c4c4e089f82"
 };
 /* indirizzo pubblico della pagina (serve solo quando la regia è aperta come file dal disco) */
-const PUBLIC_URL = "https://enricogalli76.github.io/eg_billiards_regia/";
+const PUBLIC_URL = "https://pallinolive.github.io/";
 /* nome del prodotto: compare dove manca il circolo di riferimento (titoli delle pagine, piè di pagina) */
 const PRODOTTO = {nome:"Pallino Live", regia:"Pallino Regia"};
 /* il circolo di riferimento (nome, città, logo) non sta più qui: si sceglie in regia → Giocatori e squadre → Impostazioni

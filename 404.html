@@ -9,7 +9,7 @@
      /g/<codice>/ (anteprima non ancora creata o cancellata) → tabellone della gara ?gara=<codice>; tutto il resto → elenco delle gare. -->
 <script>
 (function(){
-  var BASE = "/eg_billiards_regia/";   /* cartella del sito su GitHub Pages ("/" se il sito sta alla radice del dominio) */
+  var BASE = "/";   /* cartella del sito su GitHub Pages ("/" se il sito sta alla radice del dominio) */
   var m = location.pathname.match(/\/g\/([a-z0-9][a-z0-9-]*)\/?/i);
   location.replace(BASE + (m ? "?gara=" + m[1].toLowerCase() : location.search) + location.hash);
 })();
@@ -17,6 +17,6 @@
 <style>body{background:#070d18;color:#e8eef7;font:18px system-ui,sans-serif;text-align:center;padding:40px 16px}a{color:#f2c14e}</style>
 </head>
 <body>
-<p><a href="/eg_billiards_regia/">Vai a Pallino Live</a></p>
+<p><a href="/">Vai a Pallino Live</a></p>
 </body>
 </html>
