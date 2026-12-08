@@ -396,7 +396,10 @@ function ondaToggle(){
    telefono si legge solo da utenti autenticati: fetch REST con idToken ogni 2 s. Con lo stato fresco (cambiato
    negli ultimi 12 s) i pulsanti mostrano lo stato vero del telefono, altrimenti gli ultimi comandi inviati. */
 let C = null, camOn = false, camErr = "", camLast = 0, camDrag = false;   /* camDrag: cursore in movimento, niente ridisegno del pannello */
-let TEL = null, telVisto = 0, telT = 0, telTimer = 0, telGuarda = 0, telFirma = "";
+let TEL = null, telVisto = 0, telT = 0, telTimer = 0, telGuarda = 0, telFirma = "", telGara = "";
+/* camera/gara (dal 08/12/2026, Pallino Cam 26.16.0): la gara aperta in regia con il pannello Onda. Il telefono carica gli overlay
+   con &gara=<codice> al posto di &live, così segue sempre la gara della regia (anche se non è LIVE o è di prova)
+   e i comandi del pannello (V, N, F…) arrivano alla gara che mostra. Non è un comando (niente k/t): è uno stato. */
 const CAM0 = {mic:true, cam:true, ov:false, af:true, zoom:0, fuoco:0, rot:0, ael:false, ev:0, gira:0, bolla:0};
 const camO = () => Object.assign({}, CAM0, C || {});
 const telFresco = () => TEL && TEL.stato && Date.now() - telVisto < 12000;
@@ -406,7 +409,7 @@ const camV = () => { const c = camO(); if(!telFresco()) return c; const st = TEL
 function camWatch(){ if(camOn || !db) return; camOn = true;
   db.ref("camera").on("value", s=>{ C = s.val() || null; if(!camBusy()) ondaPaint(); }, ()=>{ camErr = "Non riesco a leggere il nodo camera: aggiungilo alle regole del database."; ondaPaint(); }); }
 async function camSet(k, val, paint = true, extra = null){
-  const n = Object.assign(camO(), extra || {}, {[k]: val, k, t: Date.now()}); C = n;
+  const n = Object.assign(camO(), extra || {}, {[k]: val, k, t: Date.now()}); if(GARA) n.gara = GARA; C = n;   /* camera si riscrive tutto: la gara della regia resta */
   try{ await dbWrite({camera: n}); camErr = ""; }
   catch(err){ camErr = err && err.code==="PERMISSION_DENIED" ? "Comando non inviato: Firebase lo rifiuta. Aggiungi il nodo camera alle regole del database (vedi manuale, Dirette video)." : "Comando non inviato: controlla la connessione."; }
   if(paint) ondaPaint(); if(camErr) setFlash(camErr);
@@ -435,6 +438,7 @@ async function telTick(){
   if(!ondaOpen){ telStop(); return; }
   const now = Date.now();
   if(ondaFoto() && now - telGuarda > 15000){ telGuarda = now; try{ await dbWrite({"camera/guarda": now}); }catch(e){} }
+  if(GARA && telGara!==GARA){ telGara = GARA; try{ await dbWrite({"camera/gara": GARA}); }catch(e){ telGara = ""; } }   /* il telefono segue questa gara */
   let j = null;
   const foto = ondaFoto();   /* senza anteprima solo lo stato (pochi byte), non la foto rimasta nel database */
   try{ const r = await fetch(FIREBASE.databaseURL + (foto ? "/telefono.json" : "/telefono/stato.json") + "?auth=" + encodeURIComponent(await idToken())); if(r.ok) j = await r.json(); }catch(e){ return; }
@@ -449,7 +453,8 @@ async function telTick(){
 function telStatoHTML(){
   if(!TEL || !TEL.stato) return "Telefono: nessuna notizia (serve l'app 0.6 con l'account in ⚙ → Regia).";
   const s = TEL.stato, fresco = telFresco();
-  return `${fresco ? "" : "⚠ non risponde da un po' · "}${s.live ? `<b class="rec">● IN DIRETTA</b> ${String(s.mbit ?? "").replace(".", ",")} Mbit/s` : "fuori onda"} · ${esc(s.q || "")} · 🔋 ${+s.batt || 0}%`;
+  const segue = s.gara===undefined ? "" : s.gara===GARA ? " · overlay su questa gara" : ` · <b>overlay su un'altra gara</b>`;
+  return `${fresco ? "" : "⚠ non risponde da un po' · "}${s.live ? `<b class="rec">● IN DIRETTA</b> ${String(s.mbit ?? "").replace(".", ",")} Mbit/s` : "fuori onda"} · ${esc(s.q || "")} · 🔋 ${+s.batt || 0}%${segue}`;
 }
 /* ---- diretta avviata dalla regia (dal 15/11/2026, app 26.11.0) ----
    Comando "avvia" con lv = {dest: "fb" | "srv", titolo, pub (true = Pubblica), prova}: il telefono imposta le gare di prova
