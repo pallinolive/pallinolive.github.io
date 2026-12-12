@@ -15,7 +15,10 @@ let ovRotI = 0, ovRotT = 0, ovLastPrimo = -2;
 let O = null, ovId = "", ovOff = null, ovPrev = null, ovCycT = 0, ovCycOff = 0, ovPage = "";
 const ovO = () => Object.assign({v: OVMINI || OVRIEP ? "fascia" : "tab", bga:.55, primo:-1, pag:"", ciclo:0}, O || {});
 /* cosa mostra questa pagina: "board" (tabellone/riepilogo), "fascia" o "off". Mini: fascia, nascosta col Tabellone. Riepilogo: solo col Tabellone. */
-function ovView(o){ if(o.v==="off") return "off";
+/* &fisso (dal 12/12/2026): pagina usata come widget di Pallino Cam, sempre visibile; cosa mostrare lo decide la scena del telefono */
+const OVFISSO = OVERLAY && P.has("fisso");
+function ovView(o){ if(OVFISSO) return OVMINI ? "fascia" : OVRIEP ? "board" : (o.v==="fascia" ? "fascia" : "board");
+  if(o.v==="off") return "off";
   if(OVMINI) return o.v==="tab" ? "off" : "fascia";
   if(OVRIEP) return o.v==="tab" ? "board" : "off";
   return o.v==="fascia" ? "fascia" : "board"; }
@@ -302,6 +305,8 @@ function ondaWatch(){ if(ondaOn || !db || !GARA) return; ondaOn = true;
   db.ref("onda/" + GARA).on("value", s=>{ O = s.val() || null; if(ovO().v!=="off") ondaLastV = ovO().v; ondaPaint(); }, ()=>{ ondaErr = "Non riesco a leggere i comandi dell'overlay: aggiungi il nodo onda alle regole del database."; ondaPaint(); }); }
 async function ondaSet(patch){
   const n = Object.assign(ovO(), patch); if(n.v!=="off") ondaLastV = n.v; O = n; ondaPaint();
+  /* Pallino Cam 26.17: V e N cambiano anche la scena del telefono (fascia = Scena 1, tabellone = Scena 2, nascosto = spento) */
+  if(patch && "v" in patch) camSet("scena", ({fascia:1, tab:2, off:0})[n.v] ?? 0).catch(()=>{});
   try{ await dbWrite({["onda/" + GARA]: n}); ondaErr = ""; }
   catch(err){ ondaErr = err && err.code==="PERMISSION_DENIED" ? "Comando non inviato: Firebase lo rifiuta. Aggiungi il nodo onda alle regole del database (vedi manuale, Dirette video)." : "Comando non inviato: controlla la connessione."; }
   ondaPaint(); setFlash(ondaErr || ({tab:"In onda: tabellone", fascia:"In onda: fascia dell'incontro", off:"Overlay nascosto"})[n.v] || "Comando inviato");
@@ -454,7 +459,9 @@ function telStatoHTML(){
   if(!TEL || !TEL.stato) return "Telefono: nessuna notizia (serve l'app 0.6 con l'account in ⚙ → Regia).";
   const s = TEL.stato, fresco = telFresco();
   const segue = s.gara===undefined ? "" : s.gara===GARA ? " · overlay su questa gara" : ` · <b>overlay su un'altra gara</b>`;
-  return `${fresco ? "" : "⚠ non risponde da un po' · "}${s.live ? `<b class="rec">● IN DIRETTA</b> ${String(s.mbit ?? "").replace(".", ",")} Mbit/s` : "fuori onda"} · ${esc(s.q || "")} · 🔋 ${+s.batt || 0}%${segue}`;
+  const nomi = Array.isArray(s.sceneNomi) ? s.sceneNomi : null;
+  const scena = s.scena===undefined ? "" : ` · overlay: ${+s.scena ? esc((nomi && nomi[+s.scena - 1]) || ("Scena " + s.scena)) : "spento"}`;
+  return `${fresco ? "" : "⚠ non risponde da un po' · "}${s.live ? `<b class="rec">● IN DIRETTA</b> ${String(s.mbit ?? "").replace(".", ",")} Mbit/s` : "fuori onda"} · ${esc(s.q || "")} · 🔋 ${+s.batt || 0}%${scena}${segue}`;
 }
 /* ---- diretta avviata dalla regia (dal 15/11/2026, app 26.11.0) ----
    Comando "avvia" con lv = {dest: "fb" | "srv", titolo, pub (true = Pubblica), prova}: il telefono imposta le gare di prova
