@@ -91,8 +91,8 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <header class="hero">
   <div class="k"><img src="img/pallino-cam.svg" alt="" width="40" height="40" style="vertical-align:middle;margin-right:8px">Pallino Cam</div>
   <h1>Pallino Cam — Manuale</h1>
-  <p>App Android per trasmettere in diretta dalla fotocamera del telefono su YouTube, Facebook o qualsiasi server RTMP, senza pubblicità né watermark, con una o due pagine web sopra il video (punteggi, loghi, scritte). Funziona da sola; se usi anche <a href="manuale.html">Pallino Live</a>, la regia può comandarla a distanza e i punteggi delle gare finiscono sopra il video da soli.</p>
-  <div class="meta">Aggiornato al 12 dicembre 2026 · versione 26.16 · Android 7 o successivo</div>
+  <p>App Android per trasmettere in diretta dalla fotocamera del telefono su YouTube, Facebook o qualsiasi server RTMP, senza pubblicità né watermark, con pagine web sopra il video (punteggi, loghi, scritte, sponsor) raccolte in due scene. Funziona da sola; se usi anche <a href="manuale.html">Pallino Live</a>, la regia può comandarla a distanza e i punteggi delle gare finiscono sopra il video da soli.</p>
+  <div class="meta">Aggiornato al 12 dicembre 2026 · versione 26.17 · Android 7 o successivo</div>
 </header>
 
 <nav class="toc" aria-label="Indice">
@@ -102,7 +102,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
   <li><a href="#schermata">La schermata di ripresa</a></li>
   <li><a href="#trasmettere">Andare in diretta</a></li>
   <li><a href="#video">Qualità del video</a></li>
-  <li><a href="#overlay">Overlay: pagine web sopra il video</a></li>
+  <li><a href="#overlay">Overlay: widget e scene</a></li>
   <li><a href="#regia">Con la regia di Pallino Live</a></li>
   <li><a href="#schermo">Schermo e batteria</a></li>
   <li><a href="#consigli">Consigli per una buona diretta</a></li>
@@ -133,7 +133,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <tr><th>Comando</th><th>A cosa serve</th></tr>
 <tr><td><span class="btn">🎤</span> Microfono</td><td>Acceso / spento (sfondo rosso = spento). Da spento la diretta continua senza audio.</td></tr>
 <tr><td><span class="btn">🎥</span> Immagine</td><td>Accesa / spenta: da spenta in diretta va un'immagine <b>nera</b> (anche l'overlay sparisce), l'audio continua. L'anteprima resta visibile per te, con una scritta che ricorda che in onda c'è il nero. Utile nelle pause.</td></tr>
-<tr><td><span class="btn">🏷</span> Overlay</td><td>Mostra / nasconde le pagine web sopra il video (azzurro = acceso). Vedi <a href="#overlay">Overlay</a>.</td></tr>
+<tr><td><span class="btn">🏷</span> Overlay</td><td>Tocco: alterna Scena 1 e Scena 2 dei widget sopra il video; pressione lunga: spegne (azzurro = acceso). Vedi <a href="#overlay">Overlay</a>.</td></tr>
 <tr><td>Zoom</td><td>Cursore dello zoom.</td></tr>
 <tr><td>Fuoco</td><td><b>AUTO</b>: tocca un punto dell'immagine per mettere a fuoco lì. <b>MAN</b>: il cursore va da lontano (0) a vicinissimo (100). Su alcuni telefoni il fuoco manuale non c'è: l'app lo dice.</td></tr>
 <tr><td>Bolla</td><td>Se il telefono è un po' storto, il pulsante con il righello raddrizza l'immagine da solo (fino a 10°) leggendo il sensore; il cursore accanto corregge a mano; pressione lunga = torna a 0°. L'immagine viene ruotata e leggermente ingrandita, l'overlay resta dritto.</td></tr>
@@ -182,16 +182,32 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 </section>
 
 <section id="overlay">
-<h2><span class="n">5</span>Overlay: pagine web sopra il video</h2>
-<p>Sopra il video possono andare <b>due pagine web</b>, una sopra l'altra, come le sorgenti “Browser” di OBS: le parti trasparenti della pagina lasciano vedere la ripresa. Si impostano in ⚙ → <b>Overlay</b>:</p>
+<h2><span class="n">5</span>Overlay: widget e scene</h2>
+<p>Sopra il video possono andare dei <b>widget</b>: pagine web con sfondo trasparente (punteggi, loghi, scritte, sponsor), ognuna nel suo riquadro. I widget si raccolgono in <b>due scene</b>; in onda c'è sempre una scena sola, oppure niente.</p>
+<h3>Le due scene</h3>
 <ul>
-  <li><b>1 – Fascia in basso</b> e <b>2 – Riepilogo a tutto schermo</b>: due indirizzi web qualsiasi (pulsanti <span class="btn">Predefinito</span>, <span class="btn">📋 Incolla</span>, <span class="btn">✖</span> per svuotare). Un indirizzo vuoto = nessuna pagina.</li>
-  <li><b>Zoom %</b>: 100 = un pixel della pagina per un pixel del video, come una sorgente Browser 1280×720 di OBS. A 1080p le pagine sono 1920×1080 con zoom 150%: stessa impaginazione, testo più nitido.</li>
-  <li>Salvando, le pagine si ricaricano. <span class="btn">🏷</span> le accende e spegne tutte e due.</li>
+  <li>Il pulsante <span class="btn">🏷</span> <b>alterna Scena 1 e Scena 2</b> con un tocco (da spento riaccende l'ultima); una <b>pressione lunga</b> spegne l'overlay. Sullo schermo compare il nome della scena in onda.</li>
+  <li>Le scene si rinominano in ⚙ → <b>Overlay</b> → Scene (es. “Gioco” e “Riepilogo”).</li>
+  <li>Con la regia di Pallino Live il tasto <kbd>V</kbd> alterna le scene e <kbd>N</kbd> spegne, come fa il pulsante 🏷.</li>
 </ul>
-<p><b>Senza Pallino Live</b> si può usare qualsiasi pagina con sfondo trasparente: un logo, una scritta, un tabellone di un altro servizio, una pagina fatta da te. La pagina gira dentro il telefono e viene “fotografata” dieci volte al secondo sopra la ripresa.</p>
-<p><b>Con Pallino Live</b> i due indirizzi predefiniti sono la fascia con l'incontro in corso (<code>pallinolive.github.io/?overlay&amp;mini&amp;live</code>) e il riepilogo della gara (<code>…/?overlay&amp;riepilogo&amp;live</code>): mostrano la gara in diretta e si aggiornano da soli quando la regia segna i punti. La spunta <b>Segui le gare di prova</b> serve alle prove con una gara segnata come prova.</p>
-<div class="tip"><b>In arrivo</b>È in preparazione la possibilità di aggiungere più pagine (“widget”) con un nome, da accendere, spegnere e alternare dall'app o dalla regia, anche più d'una insieme.</div>
+<h3>Aggiungere un widget</h3>
+<ol>
+  <li>⚙ → <b>Overlay</b> → <span class="btn">+ Aggiungi widget</span>.</li>
+  <li>Scrivi un <b>nome</b> e l'<b>indirizzo</b> della pagina (o tocca una delle pagine pronte di Pallino Live). Un indirizzo che finisce con <code>.png</code>, <code>.jpg</code>, <code>.svg</code>… viene mostrato come immagine che riempie il riquadro, senza deformarla: comodo per loghi e sponsor.</li>
+  <li><span class="btn g">Aggiungi e posiziona</span>: si torna alla ripresa con il widget in un riquadro tratteggiato. <b>Trascinalo</b> per spostarlo, tira il <b>quadratino in basso a destra</b> per ridimensionarlo, oppure usa le posizioni pronte in alto (tutto schermo, fascia in basso o in alto, i quattro angoli) e <b>Zoom −/+</b> per ingrandire o rimpicciolire il contenuto. L'anteprima mostra subito il risultato vero. <span class="btn g">Fatto</span> salva, <span class="btn">Annulla</span> lascia com'era.</li>
+</ol>
+<p>Un widget nuovo compare in tutte e due le scene: con le spunte sotto il suo nome scegli in quale lasciarlo.</p>
+<h3>L'elenco dei widget</h3>
+<ul>
+  <li><span class="btn">✎ Modifica</span>: nome, indirizzo, zoom. <span class="btn">📐 Posiziona</span>: riapre l'editor sopra la ripresa.</li>
+  <li><span class="btn">⧉ Duplica</span>: lo stesso widget un'altra volta, per esempio il logo grande nella Scena 2 e piccolo in un angolo nella Scena 1: duplicalo, rinominalo, posizionalo e scegli le scene.</li>
+  <li><span class="btn">▲</span> <span class="btn">▼</span>: l'ordine dell'elenco è l'ordine di sovrapposizione (l'ultimo sta sopra). <span class="btn">🗑</span> elimina.</li>
+  <li>Zoom 100 = un pixel della pagina per un pixel di un video 1280×720, come una sorgente Browser di OBS; a 1080p il testo è più nitido.</li>
+</ul>
+<h3>Senza e con Pallino Live</h3>
+<p><b>Senza Pallino Live</b> va bene qualsiasi pagina con sfondo trasparente o qualsiasi immagine: un logo, una scritta, un tabellone di un altro servizio, una pagina fatta da te.</p>
+<p><b>Con Pallino Live</b> le pagine pronte sono la <b>fascia</b> con l'incontro in corso, il <b>riepilogo</b> della gara e il <b>tabellone completo</b>: si aggiornano da sole quando la regia segna i punti e seguono la gara aperta in regia (o quella in diretta). Alla prima apertura della 26.17 le due pagine di prima diventano i widget “Fascia” (Scena 1) e “Riepilogo” (Scena 2): chi non cambia nulla lavora come prima. La spunta <b>Segui le gare di prova</b> serve alle prove con una gara segnata come prova.</p>
+<div class="note"><b>Anteprima 16:9</b>Dalla 26.17 l'anteprima ha la stessa forma del video (16:9): sui telefoni più lunghi compaiono due bande nere ai lati. Quello che vedi è esattamente quello che va in diretta, ed è lì che si sistemano i widget.</div>
 </section>
 
 <section id="regia">
@@ -237,7 +253,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
   <dt>Facebook: “token scaduto” o “permesso mancante”.</dt>
   <dd>Il token dura circa 60 giorni e serve il permesso di pubblicare video: generane uno nuovo, incollalo in ⚙ → Diretta e premi Verifica. Oppure usa Live Producer con la chiave, che non scade.</dd>
   <dt>L'overlay non si vede.</dt>
-  <dd>Controlla che <span class="btn">🏷</span> sia acceso e che in ⚙ → Overlay ci sia un indirizzo. Con Pallino Live: la gara deve essere in diretta (pubblicata con PUBLICA) o aperta nel pannello Onda della regia con “Segui la gara aperta in regia” accesa; per una gara di prova serve “Segui le gare di prova”.</dd>
+  <dd>Controlla che <span class="btn">🏷</span> sia acceso, che la scena in onda contenga dei widget (spunte in ⚙ → Overlay) e che il widget abbia un indirizzo. Con Pallino Live: la gara deve essere in diretta (pubblicata con PUBLICA) o aperta nel pannello Onda della regia con “Segui la gara aperta in regia” accesa; per una gara di prova serve “Segui le gare di prova”.</dd>
   <dt>I comandi della regia non arrivano.</dt>
   <dd>Sullo schermo deve esserci “📡 Regia collegata”: serve la rete e la spunta “Accetta comandi dalla regia”. Un comando premuto sul telefono resta valido finché la regia non cambia la stessa voce.</dd>
   <dt>La diretta si è fermata da sola.</dt>
@@ -249,6 +265,12 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 
 <section id="novita" class="chg">
 <h2><span class="n">10</span>Novità</h2>
+<h3>26.17 · 12 dicembre 2026</h3>
+<ul>
+  <li><b>Widget e scene</b>: quanti widget vuoi (anche lo stesso più volte), ognuno con nome, posizione e misure scelte sopra la ripresa; due scene da alternare con 🏷 o con V dalla regia.</li>
+  <li>Anteprima nella forma del video (16:9).</li>
+  <li>Pulsante 📖 Manuale in ⚙ → Schermo (26.16.2).</li>
+</ul>
 <h3>26.16 · 8 dicembre 2026</h3>
 <ul>
   <li>Gli overlay seguono la <b>gara aperta nella regia</b> di Pallino Live (spunta in ⚙ → Overlay).</li>
