@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuale · Pallino Cam</title>
+<meta name="description" content="Manuale d'uso di Pallino Cam: dirette dal telefono su YouTube, Facebook e RTMP con overlay web, da sola o con la regia di Pallino Live">
+<link rel="icon" href="img/pallino-cam.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#070d18; --panel:#0d1728; --line:rgba(150,190,255,.15);
+  --ink:#eef3fb; --mute:#a3b3c9; --dim:#5d6c84;
+  --home:#3cc8ff; --away:#ff7a3d; --gold:#f6c853; --live:#d4202c; --ok:#2fbf71; --warn:#ff9d2e;
+  --fh:"Oswald","Barlow Condensed","Arial Narrow",sans-serif;
+  --fc:"Barlow Condensed","Arial Narrow",sans-serif;
+  --fb:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-text-size-adjust:100%}
+a{color:var(--home)}
+.layout{max-width:1120px;margin:0 auto;padding:0 16px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media (min-width:960px){ .layout{grid-template-columns:250px minmax(0,1fr);gap:40px} }
+header.hero{grid-column:1/-1;padding:28px 0 8px;border-bottom:1px solid var(--line)}
+.hero .k{font:700 14px var(--fc);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:4px 0 6px;font:700 clamp(30px,6vw,44px)/1.1 var(--fh);letter-spacing:.03em;text-transform:uppercase}
+.hero p{margin:0;color:var(--mute);max-width:720px}
+.hero .meta{margin-top:10px;font-size:14px;color:var(--dim)}
+nav.toc{font-size:15px}
+@media (min-width:960px){ nav.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding-top:24px} }
+nav.toc details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+@media (min-width:960px){ nav.toc details{background:none;border:0;padding:0} nav.toc summary{display:none} }
+nav.toc summary{cursor:pointer;font:700 15px var(--fc);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+nav.toc ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:c}
+nav.toc li{counter-increment:c}
+nav.toc a{display:block;padding:4px 0;color:var(--mute);text-decoration:none}
+nav.toc a::before{content:counter(c) ". ";color:var(--dim)}
+nav.toc a:hover{color:var(--ink)}
+main{min-width:0;padding-top:12px}
+section{padding-top:18px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h2{margin:8px 0 10px;font:700 26px/1.2 var(--fh);letter-spacing:.04em;text-transform:uppercase}
+h2 .n{color:var(--gold);margin-right:8px}
+h3{margin:22px 0 6px;font:600 19px/1.25 var(--fh);letter-spacing:.04em;text-transform:uppercase;color:#cfe0f5}
+p,li{max-width:760px;overflow-wrap:break-word}
+p code{overflow-wrap:anywhere}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+code,kbd{font:14px ui-monospace,"Cascadia Mono",Consolas,monospace;background:#16233a;border:1px solid #26385a;border-radius:4px;padding:1px 5px;color:#dbe8f7}
+kbd{border-bottom-width:2px}
+pre{background:#0b1424;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#dbe8f7;max-width:760px}
+.btn{display:inline-block;font:600 14px var(--fb);padding:1px 8px;border-radius:5px;border:1px solid #4b5563;color:var(--ink);white-space:nowrap}
+.btn.g{background:var(--ok);border-color:var(--ok);color:#05220f}
+.note,.warn,.tip{max-width:760px;margin:12px 0;padding:10px 14px;border-radius:8px;border-left:4px solid var(--home);background:rgba(60,200,255,.07)}
+.warn{border-left-color:var(--warn);background:rgba(255,157,46,.08)}
+.tip{border-left-color:var(--ok);background:rgba(47,191,113,.08)}
+.note b:first-child,.warn b:first-child,.tip b:first-child{display:block;font:700 13px var(--fc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.note b:first-child{color:var(--home)} .warn b:first-child{color:var(--warn)} .tip b:first-child{color:var(--ok)}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.tw{overflow-x:auto;width:100%;max-width:760px}
+.tw table{min-width:520px}
+section{min-width:0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:760px;margin:10px 0}
+.links div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.links b{display:block;font:600 15px var(--fh);letter-spacing:.04em;text-transform:uppercase}
+.links code{font-size:13px}
+.links span{display:block;color:var(--mute);font-size:14px}
+dl.faq dt{font-weight:700;margin-top:14px}
+dl.faq dd{margin:4px 0 0;color:var(--ink);max-width:740px}
+.chg h3{margin-top:16px}
+figure.sh{margin:14px 0;max-width:760px}
+figure.sh img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.45);background:var(--panel)}
+figure.sh.tel{max-width:300px}
+figure.sh.tel img{border-radius:18px}
+figure.sh figcaption{margin-top:6px;color:var(--mute);font-size:14px}
+.shs{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;max-width:760px}
+.shs figure.sh{margin:14px 0 6px}
+@media (max-width:700px){ .shs figure.sh.tel{max-width:calc(50% - 9px)} }
+@media print{ figure.sh img{box-shadow:none} figure.sh{break-inside:avoid} }
+footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;padding-top:10px}
+.top{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:20px}
+@media print{ body{background:#fff;color:#000} nav.toc,.top{display:none} .layout{display:block} a{color:#000} code,kbd,pre{background:#f2f2f2;color:#000;border-color:#ccc} .note,.warn,.tip{background:#f6f6f6} }
+</style>
+</head>
+<body id="inizio">
+<div class="layout">
+<header class="hero">
+  <div class="k"><img src="img/pallino-cam.svg" alt="" width="40" height="40" style="vertical-align:middle;margin-right:8px">Pallino Cam</div>
+  <h1>Pallino Cam — Manuale</h1>
+  <p>App Android per trasmettere in diretta dalla fotocamera del telefono su YouTube, Facebook o qualsiasi server RTMP, senza pubblicità né watermark, con una o due pagine web sopra il video (punteggi, loghi, scritte). Funziona da sola; se usi anche <a href="manuale.html">Pallino Live</a>, la regia può comandarla a distanza e i punteggi delle gare finiscono sopra il video da soli.</p>
+  <div class="meta">Aggiornato al 12 dicembre 2026 · versione 26.16 · Android 7 o successivo</div>
+</header>
+
+<nav class="toc" aria-label="Indice">
+<details open><summary>Indice</summary>
+<ol>
+  <li><a href="#installare">Installare e aggiornare</a></li>
+  <li><a href="#schermata">La schermata di ripresa</a></li>
+  <li><a href="#trasmettere">Andare in diretta</a></li>
+  <li><a href="#video">Qualità del video</a></li>
+  <li><a href="#overlay">Overlay: pagine web sopra il video</a></li>
+  <li><a href="#regia">Con la regia di Pallino Live</a></li>
+  <li><a href="#schermo">Schermo e batteria</a></li>
+  <li><a href="#consigli">Consigli per una buona diretta</a></li>
+  <li><a href="#faq">Problemi e domande</a></li>
+  <li><a href="#novita">Novità</a></li>
+</ol>
+</details>
+</nav>
+
+<main>
+
+<section id="installare">
+<h2><span class="n">1</span>Installare e aggiornare</h2>
+<p>Pallino Cam non è sul Play Store: si installa scaricando il file dell'app (APK).</p>
+<ol>
+  <li>Dal telefono apri <code>github.com/pallinolive/pallino-cam/releases</code> e scarica il file <code>PallinoCam-&lt;versione&gt;.apk</code> dell'ultima versione.</li>
+  <li>Apri il file scaricato (notifica del download o app <b>File</b>). La prima volta Android chiede di consentire l'installazione di app sconosciute per il browser o per File: consenti, poi torna indietro e premi <b>Installa</b>.</li>
+  <li>Al primo avvio concedi <b>fotocamera</b> e <b>microfono</b>.</li>
+</ol>
+<p><b>Aggiornare</b>: scarica l'APK della versione nuova e installalo sopra quello che hai. Le impostazioni (server, chiave, token, overlay) restano.</p>
+<div class="note"><b>Chi aveva B2P Camera</b>Pallino Cam è un'app diversa e si installa accanto: le impostazioni vanno reinserite. Quando Pallino Cam funziona, B2P Camera si può disinstallare.</div>
+</section>
+
+<section id="schermata">
+<h2><span class="n">2</span>La schermata di ripresa</h2>
+<p>L'app lavora in <b>orizzontale</b>: l'anteprima occupa tutto lo schermo ed è esattamente quello che va in diretta (overlay compreso). I comandi stanno ai bordi.</p>
+<table>
+<tr><th>Comando</th><th>A cosa serve</th></tr>
+<tr><td><span class="btn">🎤</span> Microfono</td><td>Acceso / spento (sfondo rosso = spento). Da spento la diretta continua senza audio.</td></tr>
+<tr><td><span class="btn">🎥</span> Immagine</td><td>Accesa / spenta: da spenta in diretta va un'immagine <b>nera</b> (anche l'overlay sparisce), l'audio continua. L'anteprima resta visibile per te, con una scritta che ricorda che in onda c'è il nero. Utile nelle pause.</td></tr>
+<tr><td><span class="btn">🏷</span> Overlay</td><td>Mostra / nasconde le pagine web sopra il video (azzurro = acceso). Vedi <a href="#overlay">Overlay</a>.</td></tr>
+<tr><td>Zoom</td><td>Cursore dello zoom.</td></tr>
+<tr><td>Fuoco</td><td><b>AUTO</b>: tocca un punto dell'immagine per mettere a fuoco lì. <b>MAN</b>: il cursore va da lontano (0) a vicinissimo (100). Su alcuni telefoni il fuoco manuale non c'è: l'app lo dice.</td></tr>
+<tr><td>Bolla</td><td>Se il telefono è un po' storto, il pulsante con il righello raddrizza l'immagine da solo (fino a 10°) leggendo il sensore; il cursore accanto corregge a mano; pressione lunga = torna a 0°. L'immagine viene ruotata e leggermente ingrandita, l'overlay resta dritto.</td></tr>
+<tr><td>Esposizione</td><td>Il <b>lucchetto</b> blocca la luminosità com'è (non cambia più quando qualcuno passa davanti alla fotocamera); il cursore rende l'immagine più scura o più chiara (da −2 a +2). Pressione lunga sul lucchetto = correzione a 0. L'anti-sfarfallio per le luci a 50 Hz è sempre attivo.</td></tr>
+<tr><td><span class="btn">🔄</span></td><td>Fotocamera posteriore / anteriore (fuoco ed esposizione tornano automatici).</td></tr>
+<tr><td><span class="btn">⚙</span></td><td>Impostazioni, in cinque schede: Diretta, Video, Overlay, Regia, Schermo.</td></tr>
+<tr><td><span class="btn g">LIVE ●</span> / <span class="btn">STOP ■</span></td><td>Avvia e ferma la diretta.</td></tr>
+<tr><td>👁 Occhio</td><td>In alto a sinistra: nasconde o mostra tutti i comandi, per vedere bene inquadratura e overlay. Lo stesso con una <b>pressione lunga sull'anteprima</b> (il tocco breve resta la messa a fuoco).</td></tr>
+</table>
+<p>In alto c'è la riga di stato: in diretta o no, Mbit/s inviati, eventuali messaggi (token che scade, rete che manca…).</p>
+</section>
+
+<section id="trasmettere">
+<h2><span class="n">3</span>Andare in diretta</h2>
+<p>Le destinazioni si impostano in <span class="btn">⚙</span> → <b>Diretta</b>. Ce ne sono due, e si possono tenere entrambe:</p>
+<h3>YouTube (o un altro server RTMP)</h3>
+<ol>
+  <li>Su YouTube Studio, dal canale su cui vuoi trasmettere: <b>Crea → Trasmetti dal vivo → Streaming</b>. Lì scegli titolo, privacy e descrizione.</li>
+  <li>Copia <b>URL dello stream</b> (il server, di solito <code>rtmp://a.rtmp.youtube.com/live2</code>) e <b>Chiave dello stream</b>.</li>
+  <li>In Pallino Cam, ⚙ → Diretta → <b>Altro server</b>: incolla server e chiave (pulsanti <span class="btn">📋 Incolla</span>), poi <span class="btn g">Salva</span>.</li>
+  <li>Premi <span class="btn g">LIVE</span> e scegli il server: dopo qualche secondo la diretta compare su YouTube Studio.</li>
+</ol>
+<p>Va bene qualsiasi servizio che accetta RTMP o RTMPS (Twitch, Facebook Live Producer, un server tuo): basta indirizzo e chiave.</p>
+<div class="warn"><b>La chiave è una password</b>Chi ce l'ha può trasmettere sul tuo canale. Resta salvata solo nel telefono, nascosta (l'occhio accanto al campo la mostra): non farne screenshot e non incollarla in chat.</div>
+<h3>Facebook</h3>
+<ul>
+  <li><b>Con la chiave</b> (per tutti): da computer apri <b>Live Producer</b> di Facebook → Crea diretta → Software di streaming; scegli titolo e pubblico, copia server e chiave e mettili in “Altro server”. Dopo aver premuto LIVE nell'app, premi <b>Vai in diretta</b> anche su Facebook.</li>
+  <li><b>Diretta automatica con un tocco</b> (avanzato): con un <b>token di Facebook</b> in ⚙ → Diretta, LIVE chiede “Dove trasmettere?” e la diretta sul tuo profilo si crea da sola, con il titolo che scegli e pubblico <b>Solo io</b> (per le prove) o <b>Pubblica</b>. STOP la chiude anche su Facebook (resta come video). Il token si ottiene con un'app sviluppatore di Meta e dura circa 60 giorni: <span class="btn">Verifica</span> mostra profilo e scadenza, e l'app avvisa quando sta per scadere. È pensato per l'uso personale; condividere poi la diretta in un gruppo si fa a mano dal post.</li>
+</ul>
+<h3>Durante la diretta</h3>
+<ul>
+  <li>Se la rete cade, l'app riprova da sola più volte. Se la connessione si perde del tutto, una diretta Facebook automatica viene chiusa.</li>
+  <li>Tieni l'app in primo piano: se esci dall'app o spegni lo schermo, Android toglie la fotocamera e la diretta si ferma (vedi <a href="#schermo">Schermo e batteria</a>).</li>
+</ul>
+</section>
+
+<section id="video">
+<h2><span class="n">4</span>Qualità del video</h2>
+<table>
+<tr><th>Qualità</th><th>Mbit/s</th><th>Quando</th></tr>
+<tr><td>540p</td><td>1,2</td><td>Rete debole (dati mobili con poco segnale).</td></tr>
+<tr><td>720p</td><td>2,5</td><td>La scelta normale.</td></tr>
+<tr><td>1080p</td><td>4,5</td><td>Wi-Fi buono: immagine e testo dell'overlay più nitidi.</td></tr>
+</table>
+<p>Si sceglie in ⚙ → <b>Video</b>; cambiandola la ripresa si riavvia (2–3 secondi), in diretta vale dalla volta dopo. Se il telefono non accetta la risoluzione, l'app torna a 720p. La spunta <b>Abbassa la qualità da sola se la rete rallenta</b> (consigliata) riduce i Mbit/s quando la rete non ce la fa: l'immagine peggiora un po' ma la diretta non si blocca.</p>
+</section>
+
+<section id="overlay">
+<h2><span class="n">5</span>Overlay: pagine web sopra il video</h2>
+<p>Sopra il video possono andare <b>due pagine web</b>, una sopra l'altra, come le sorgenti “Browser” di OBS: le parti trasparenti della pagina lasciano vedere la ripresa. Si impostano in ⚙ → <b>Overlay</b>:</p>
+<ul>
+  <li><b>1 – Fascia in basso</b> e <b>2 – Riepilogo a tutto schermo</b>: due indirizzi web qualsiasi (pulsanti <span class="btn">Predefinito</span>, <span class="btn">📋 Incolla</span>, <span class="btn">✖</span> per svuotare). Un indirizzo vuoto = nessuna pagina.</li>
+  <li><b>Zoom %</b>: 100 = un pixel della pagina per un pixel del video, come una sorgente Browser 1280×720 di OBS. A 1080p le pagine sono 1920×1080 con zoom 150%: stessa impaginazione, testo più nitido.</li>
+  <li>Salvando, le pagine si ricaricano. <span class="btn">🏷</span> le accende e spegne tutte e due.</li>
+</ul>
+<p><b>Senza Pallino Live</b> si può usare qualsiasi pagina con sfondo trasparente: un logo, una scritta, un tabellone di un altro servizio, una pagina fatta da te. La pagina gira dentro il telefono e viene “fotografata” dieci volte al secondo sopra la ripresa.</p>
+<p><b>Con Pallino Live</b> i due indirizzi predefiniti sono la fascia con l'incontro in corso (<code>pallinolive.github.io/?overlay&amp;mini&amp;live</code>) e il riepilogo della gara (<code>…/?overlay&amp;riepilogo&amp;live</code>): mostrano la gara in diretta e si aggiornano da soli quando la regia segna i punti. La spunta <b>Segui le gare di prova</b> serve alle prove con una gara segnata come prova.</p>
+<div class="tip"><b>In arrivo</b>È in preparazione la possibilità di aggiungere più pagine (“widget”) con un nome, da accendere, spegnere e alternare dall'app o dalla regia, anche più d'una insieme.</div>
+</section>
+
+<section id="regia">
+<h2><span class="n">6</span>Con la regia di Pallino Live</h2>
+<p>Se usi <a href="manuale.html">Pallino Live</a>, chi fa la regia (anche da un altro telefono o da un computer, da qualunque rete) comanda Pallino Cam dal pannello <b>📺 Onda</b>, schede <b>🎥 Telefono</b> e <b>Diretta</b>: microfono, immagine/nero, overlay, zoom, fuoco, bolla, esposizione, qualità, cambio fotocamera, e anche <b>avvio e arresto della diretta</b>. Il telefono esegue in 1–2 secondi; sullo schermo compare “📡 Regia collegata” e l'ultimo comando ricevuto.</p>
+<p>Impostazioni in ⚙ → <b>Regia</b>:</p>
+<ul>
+  <li><b>Accetta comandi dalla regia</b> (acceso di norma). Spento, il telefono ignora la regia.</li>
+  <li><b>Account del telefono</b> (email e password di un utente creato per il telefono nel database di Pallino Live): serve a mandare alla regia l'<b>anteprima</b> (una piccola foto ogni 2 secondi, solo mentre il pannello Onda è aperto) e lo <b>stato</b> (in diretta o no, Mbit/s, qualità, batteria, gara mostrata). Senza account i comandi funzionano lo stesso.</li>
+</ul>
+<p>In ⚙ → Overlay, la spunta <b>Segui la gara aperta in regia</b> (accesa di norma) fa sì che le pagine sopra il video mostrino la gara aperta nel pannello Onda, anche se non è in diretta o è di prova: così i comandi del pannello (fascia/riepilogo, nascondi, incontro in primo piano) arrivano sempre alla gara che si vede. Spenta, le pagine seguono la gara in diretta.</p>
+<p>Con la regia si può anche far partire la diretta senza toccare il telefono: basta che sia acceso con l'app aperta, con il server o il token impostati.</p>
+</section>
+
+<section id="schermo">
+<h2><span class="n">7</span>Schermo e batteria</h2>
+<ul>
+  <li>Con l'app aperta lo schermo <b>resta sempre acceso</b>: se si spegnesse, o se passi a un'altra app, Android toglierebbe la fotocamera e la diretta si fermerebbe. In diretta: niente tasto di accensione, niente altre app; meglio attivare <b>Non disturbare</b> per evitare chiamate e notifiche.</li>
+  <li><b>Risparmio schermo</b> (⚙ → Schermo): in diretta, dopo 30 secondi senza tocchi (si può cambiare; 0 = mai) la luminosità va al minimo, i comandi spariscono e resta solo “🔴 In diretta · Mbit/s” su fondo quasi nero. La diretta continua normalmente. Il primo tocco riaccende soltanto, senza premere nulla.</li>
+  <li>Una diretta consuma batteria: per più di un'ora conviene il caricatore o un powerbank.</li>
+</ul>
+</section>
+
+<section id="consigli">
+<h2><span class="n">8</span>Consigli per una buona diretta</h2>
+<ul>
+  <li><b>Treppiede</b> o supporto fisso, telefono in orizzontale; se è un po' storto ci pensa la bolla.</li>
+  <li><b>Prova prima</b>: una diretta di prova (YouTube “Non in elenco”, Facebook “Solo io”) controlla audio, inquadratura e overlay.</li>
+  <li><b>Esposizione bloccata</b> con il lucchetto quando l'inquadratura è sistemata: la luce non cambia più quando passa un giocatore.</li>
+  <li><b>Fuoco manuale</b> sul tavolo, se l'automatico “cerca” quando qualcuno passa davanti.</li>
+  <li><b>Audio</b>: il microfono del telefono prende tutto il locale. Per la telecronaca basta un microfono a filo o un radiomicrofono USB-C collegato al telefono: Android lo usa da solo.</li>
+  <li><b>Rete</b>: il Wi-Fi del locale è spesso più lento in salita dei dati mobili; se la diretta scatta, prova 540p o l'altra rete.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2><span class="n">9</span>Problemi e domande</h2>
+<dl class="faq">
+  <dt>Android dice “app non installata” o “conflitto con un pacchetto esistente”.</dt>
+  <dd>Stai installando sopra una versione firmata in un altro modo (per esempio una compilata con Android Studio): disinstalla quella e installa l'APK di Releases. Le impostazioni vanno reinserite.</dd>
+  <dt>Premo LIVE ma YouTube non riceve nulla.</dt>
+  <dd>Controlla server e chiave (spazi in più quando si incolla), che la rete funzioni e che su YouTube Studio la diretta sia pronta a ricevere. La riga di stato e i messaggi dell'app dicono cosa è andato storto.</dd>
+  <dt>Facebook: “token scaduto” o “permesso mancante”.</dt>
+  <dd>Il token dura circa 60 giorni e serve il permesso di pubblicare video: generane uno nuovo, incollalo in ⚙ → Diretta e premi Verifica. Oppure usa Live Producer con la chiave, che non scade.</dd>
+  <dt>L'overlay non si vede.</dt>
+  <dd>Controlla che <span class="btn">🏷</span> sia acceso e che in ⚙ → Overlay ci sia un indirizzo. Con Pallino Live: la gara deve essere in diretta (pubblicata con PUBLICA) o aperta nel pannello Onda della regia con “Segui la gara aperta in regia” accesa; per una gara di prova serve “Segui le gare di prova”.</dd>
+  <dt>I comandi della regia non arrivano.</dt>
+  <dd>Sullo schermo deve esserci “📡 Regia collegata”: serve la rete e la spunta “Accetta comandi dalla regia”. Un comando premuto sul telefono resta valido finché la regia non cambia la stessa voce.</dd>
+  <dt>La diretta si è fermata da sola.</dt>
+  <dd>Quasi sempre lo schermo si è spento o si è passati a un'altra app (chiamata, notifica toccata): Android toglie la fotocamera. Usa Non disturbare e il risparmio schermo invece del tasto di accensione.</dd>
+  <dt>Dopo l'aggiornamento l'icona sul telefono è quella vecchia.</dt>
+  <dd>È la memoria del launcher: si aggiorna riavviando il telefono o togliendo e rimettendo l'icona dalla schermata Home.</dd>
+</dl>
+</section>
+
+<section id="novita" class="chg">
+<h2><span class="n">10</span>Novità</h2>
+<h3>26.16 · 8 dicembre 2026</h3>
+<ul>
+  <li>Gli overlay seguono la <b>gara aperta nella regia</b> di Pallino Live (spunta in ⚙ → Overlay).</li>
+  <li>Icona nuova: la bilia come obiettivo di una fotocamera.</li>
+</ul>
+<h3>26.15 · 7 dicembre 2026</h3>
+<ul>
+  <li>L'app diventa <b>Pallino Cam</b> (prima B2P Camera): nuovo nome, si installa accanto alla vecchia.</li>
+</ul>
+<h3>Novembre 2026 (B2P Camera)</h3>
+<ul>
+  <li>26.13: impostazioni in una schermata a schede, anche in verticale. 26.12: occhio per nascondere i comandi. 26.11: diretta avviata e fermata dalla regia. 26.10: diretta Facebook automatica con il token.</li>
+  <li>0.9: esposizione bloccabile e regolabile, anti-sfarfallio. 0.8: qualità dalla regia. 0.7: risparmio schermo. 0.6: bolla, scelta della qualità, anteprima e stato verso la regia. 0.5: comandi dalla regia. 0.4: due pagine di overlay. 0.3: overlay web. 0.1–0.2: ripresa, microfono, immagine/nero, zoom, fuoco, server e chiave.</li>
+</ul>
+</section>
+
+</main>
+<footer>Pallino Cam · <a href="manuale.html">Manuale di Pallino Live</a></footer>
+</div>
+<a class="top" href="#inizio" aria-label="Torna su">↑</a>
+</body>
+</html>

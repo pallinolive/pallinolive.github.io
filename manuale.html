@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Manuale · Tabellone Live</title>
-<meta name="description" content="Manuale d'uso del Tabellone Live del Biliardo Seconda Passione: pubblico, regia, tornei, giocatori e amministrazione">
+<title>Manuale · Pallino Live</title>
+<meta name="description" content="Manuale d'uso di Pallino Live: risultati in diretta delle gare di biliardo, regia, tornei, giocatori, overlay per le dirette e amministrazione">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Oswald:wght@600;700&display=swap">
 <style>
@@ -88,10 +89,10 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <body id="inizio">
 <div class="layout">
 <header class="hero">
-  <div class="k">Biliardo Seconda Passione · Bologna</div>
-  <h1>Tabellone Live — Manuale</h1>
-  <p>Risultati in diretta delle gare del circolo: campionati a squadre, tornei con batterie e finali, schede e statistiche dei giocatori. Questo manuale spiega come seguire le gare, come gestirle dalla regia e come amministrare l'app.</p>
-  <div class="meta">Aggiornato al 4 novembre 2026 · indirizzo dell'app: <a href="https://biliardo2p.github.io/">biliardo2p.github.io</a></div>
+  <div class="k"><img src="img/pallino.svg" alt="" width="44" height="30" style="vertical-align:middle;margin-right:8px">Pallino Live</div>
+  <h1>Pallino Live — Manuale</h1>
+  <p>Risultati in diretta delle gare di biliardo: campionati a squadre, tornei con batterie e finali, partite singole, schede e statistiche dei giocatori, overlay per le dirette video. Questo manuale spiega come seguire le gare, come gestirle dalla regia e come amministrare l'app. Per l'app del telefono che riprende le partite c'è il <a href="manuale-cam.html">manuale di Pallino Cam</a>.</p>
+  <div class="meta">Aggiornato al 12 dicembre 2026 · indirizzo dell'app: <a href="https://pallinolive.github.io/">pallinolive.github.io</a> · le schermate usano un circolo e giocatori inventati</div>
 </header>
 
 <nav class="toc" aria-label="Indice">
@@ -122,24 +123,23 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <h2><span class="n">1</span>Indirizzi</h2>
 <p>L'app è una sola pagina web: funziona su telefono, tablet e computer, senza installare nulla. Cambia solo la parte finale dell'indirizzo.</p>
 <div class="links">
-  <div><b>Elenco delle gare</b><code>biliardo2p.github.io</code><span>Tutte le gare, dalla più recente.</span></div>
-  <div><b>Diretta</b><code>biliardo2p.github.io/?live</code><span>Link fisso da condividere: apre la gara in corso.</span></div>
-  <div><b>Giocatori</b><code>biliardo2p.github.io/?giocatori</code><span>Elenco dei giocatori con le loro schede.</span></div>
-  <div><b>Regia</b><code>biliardo2p.github.io/?regia</code><span>Solo per chi gestisce le gare (serve l'accesso).</span></div>
+  <div><b>Elenco delle gare</b><code>pallinolive.github.io</code><span>Tutte le gare, dalla più recente.</span></div>
+  <div><b>Diretta</b><code>pallinolive.github.io/?live</code><span>Link fisso da condividere: apre la gara in corso.</span></div>
+  <div><b>Giocatori</b><code>pallinolive.github.io/?giocatori</code><span>Elenco dei giocatori con le loro schede.</span></div>
+  <div><b>Regia</b><code>pallinolive.github.io/?regia</code><span>Solo per chi gestisce le gare (serve l'accesso).</span></div>
 </div>
 <p>Il link <code>?live</code> è quello da mettere su Facebook, WhatsApp o in un QR code: non cambia mai. Se c'è una gara in diretta apre quella; se ce ne sono più di una le elenca; se non ce n'è nessuna apre la prossima in programma o, in mancanza, l'ultima conclusa. Considera anche le gare “solo con il link”, mai quelle di prova.</p>
 <h3>Installare l'app sul telefono (facoltativo)</h3>
-<p>Chi segue spesso le gare può aggiungere il sito alla schermata del telefono: compare un'icona con il logo del circolo e il sito si apre a schermo intero, come un'app. È la stessa identica pagina, con gli stessi dati in diretta: non serve aggiornarla e non occupa spazio. Il link da condividere resta quello di sempre.</p>
+<p>Chi segue spesso le gare può aggiungere il sito alla schermata del telefono: compare l'icona di Pallino Live (la bilia con le onde, su verde) e il sito si apre a schermo intero, come un'app. È la stessa identica pagina, con gli stessi dati in diretta: non serve aggiornarla e non occupa spazio. Il link da condividere resta quello di sempre.</p>
 <ul>
-  <li><b>Android (Chrome):</b> apri <code>biliardo2p.github.io</code> → menu <span class="btn">⋮</span> → <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>).</li>
-  <li><b>iPhone (Safari):</b> apri <code>biliardo2p.github.io</code> → pulsante <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>.</li>
+  <li><b>Android (Chrome):</b> apri <code>pallinolive.github.io</code> → menu <span class="btn">⋮</span> → <b>Installa app</b> (o <b>Aggiungi a schermata Home</b>).</li>
+  <li><b>iPhone (Safari):</b> apri <code>pallinolive.github.io</code> → pulsante <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>.</li>
   <li><b>Computer (Chrome o Edge):</b> icona di installazione nella barra dell'indirizzo.</li>
 </ul>
-<p>L'icona si chiama <b>Live 2P</b> e apre l'elenco delle gare. Per la regia c'è un'app separata, <b>Regia 2P</b>, che fa <b>solo regia</b>: si installa allo stesso modo partendo da <code>biliardo2p.github.io/regia/</code> (con la barra finale). Si apre sempre sulla regia, riprendendo l'ultima gara aperta, e non si mescola con le pagine pubbliche aperte in Chrome.</p>
+<p>L'icona si chiama <b>Pallino Live</b> e apre l'elenco delle gare. Per la regia c'è un'app separata, <b>Pallino Regia</b> (la bilia con i cursori, su avorio), che fa <b>solo regia</b>: si installa allo stesso modo partendo da <code>pallinolive.github.io/regia/</code> (con la barra finale), oppure dal pulsante <span class="btn">📲 App della regia</span> nella pagina della regia. Si apre sempre sulla regia, riprendendo l'ultima gara aperta, e non si mescola con le pagine pubbliche aperte in Chrome. Le due app possono stare una accanto all'altra.</p>
+<p class="note">Le pagine di regia aperte nel browser (<code>?regia</code>) non propongono di installare nessuna app: Pallino Live si installa da una pagina pubblica, Pallino Regia da <code>/regia/</code>.</p>
 <p>Con la regia aperta (nell'app o in Chrome) lo <b>schermo resta sempre acceso</b>, anche se il telefono nelle impostazioni arriva al massimo a 30 minuti.</p>
-<p class="note">Chi aveva installato la vecchia “Regia 2P” partendo da <code>?regia</code> deve disinstallarla (tieni premuta l'icona → Disinstalla) e installare quella nuova da <code>biliardo2p.github.io/regia/</code>: la vecchia, aprendo una pagina pubblica in Chrome, passava anche lei alla pagina pubblica.</p>
 <div class="tip"><b>Senza rete</b>L'app non funziona senza connessione: i risultati arrivano in diretta dal database, come nel sito.</div>
-<div class="note"><b>Vecchio indirizzo</b>Fino al 3 novembre 2026 l'app stava su <code>excelswissknife.github.io/Biliardo2P</code>: chi apre un vecchio link viene portato in automatico al nuovo indirizzo.</div>
 </section>
 
 <section id="pubblico">
@@ -151,7 +151,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <h3>Pagina di una gara a squadre</h3>
 <ul>
   <li><b>Sotto il titolo</b> giorno e ora di inizio. Finché la gara è in programma la riga è in evidenza (“Inizio: giovedì 12 novembre · ore 20:30”): chi apre il link della diretta prima dell'inizio sa già quando si comincia. Vale anche per i tornei e le partite singole.</li>
-  <li><b>In alto</b> le due squadre con il punteggio totale. A sinistra c'è sempre la squadra che gioca in casa; i colori restano legati alla squadra: azzurro per il nostro circolo, arancione per l'avversario.</li>
+  <li><b>In alto</b> le due squadre con il punteggio totale. A sinistra c'è sempre la squadra che gioca in casa. Con un circolo di riferimento i colori restano legati alla squadra: azzurro per il nostro circolo, arancione per l'avversario; nel sito neutrale azzurro per chi gioca in casa, arancione per l'ospite.</li>
   <li><b>Sotto</b> una scheda per incontro: tipo (Singolo, Coppia, Staffetta), specialità e punti da raggiungere, giocatori con la categoria tra parentesi, per esempio “GALLI E. (2)”, e punteggio. L'incontro in corso è evidenziato; quello vinto mostra il punto assegnato alla squadra.</li>
   <li><b>Staffetta:</b> si vede la frazione in corso, a quanti punti avviene il cambio e quanto vale l'incontro.</li>
   <li><b>📈 Andamento:</b> l'icona sull'incontro apre il grafico del punteggio nel tempo e, per gli incontri a più set, i parziali dei set.</li>
@@ -169,7 +169,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 
 <section id="accesso">
 <h2><span class="n">3</span>La regia: accesso</h2>
-<p>Apri <code>biliardo2p.github.io/?regia</code> e accedi con email e password dell'utente di regia. L'accesso resta memorizzato su quel dispositivo finché non premi <span class="btn">Esci</span>.</p>
+<p>Apri <code>pallinolive.github.io/?regia</code> e accedi con email e password dell'utente di regia. L'accesso resta memorizzato su quel dispositivo finché non premi <span class="btn">Esci</span>.</p>
 <p>La schermata principale della regia contiene:</p>
 <ul>
   <li>il modulo <b>Nuova gara</b>, chiuso all'apertura della pagina (si apre toccando il titolo o il pulsante <span class="btn">+</span>);</li>
@@ -192,12 +192,14 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <tr><td>Ora di inizio</td><td>Facoltativa (c'è anche per tornei e partite singole). Compare sotto il titolo nella pagina della gara e, per le gare in programma, nell'elenco.</td></tr>
 <tr><td>Fine dell'evento</td><td>Proposta uguale alla data (si sposta con lei). <b>Dal giorno dopo</b> la gara risulta terminata da sola (Finale), anche se nessuno ha premuto <span class="btn">Termina gara</span>. Per i tornei su più serate metti l'ultima; lasciandola vuota la gara non si chiude mai da sola. Si cambia anche dopo, nella pagina della gara (casella <b>Fine</b> sotto il titolo, poi PUBBLICA).</td></tr>
 <tr><td>Giornata</td><td>Per esempio “Seconda giornata”.</td></tr>
-<tr><td>La nostra squadra</td><td>Compare solo se il circolo ha più di una squadra: viene proposta quella del campionato scelto (Base o Eccellenza). Sul tabellone va il nome della squadra.</td></tr>
-<tr><td>Campo</td><td><b>In casa</b> (noi a sinistra) oppure <b>In trasferta</b> (avversari a sinistra).</td></tr>
+<tr><td>La nostra squadra</td><td>Solo con un <a href="#riferimento">circolo di riferimento</a>, e solo se il circolo ha più di una squadra: viene proposta quella del campionato scelto (Base o Eccellenza). Sul tabellone va il nome della squadra.</td></tr>
+<tr><td>Campo</td><td>Solo con un circolo di riferimento: <b>In casa</b> (noi a sinistra) oppure <b>In trasferta</b> (avversari a sinistra).</td></tr>
+<tr><td>Squadra di casa · Città di casa</td><td>Solo nel <b>sito neutrale</b> (nessun circolo di riferimento): al posto di “La nostra squadra” e “Campo”. Funziona come la squadra ospite: scegliendola dall'anagrafica, città e logo si compilano da soli.</td></tr>
 <tr><td>Luogo</td><td>Dove si gioca.</td></tr>
-<tr><td>Squadra avversaria</td><td>Mentre scrivi compaiono le squadre dell'anagrafica (prima quelle del campionato scelto): scegliendone una, città e logo si compilano da soli. Il logo è quello della squadra o, se non ne ha uno, quello del suo circolo.</td></tr>
-<tr><td>Città avversaria</td><td>Si compila da sola con la città del circolo della squadra; altrimenti scrivila.</td></tr>
+<tr><td>Squadra avversaria (o ospite)</td><td>Mentre scrivi compaiono le squadre dell'anagrafica (prima quelle del campionato scelto): scegliendone una, città e logo si compilano da soli. Il logo è quello della squadra o, se non ne ha uno, quello del suo circolo.</td></tr>
+<tr><td>Città avversaria (o ospite)</td><td>Si compila da sola con la città del circolo della squadra; altrimenti scrivila.</td></tr>
 </table>
+<figure class="sh tel"><img src="img/manuale/nuova-gara-neutrale.webp" alt="Modulo Nuova gara nel sito neutrale: squadra di casa e squadra ospite" loading="lazy" width="390" height="844"><figcaption>Sito neutrale: il modulo chiede squadra di casa e squadra ospite, senza “noi”</figcaption></figure>
 <p>Gli incontri sono già impostati secondo il regolamento:</p>
 <div class="tw"><table>
 <tr><th>Base</th><th>Eccellenza</th></tr>
@@ -228,7 +230,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <p>Tocca la casella del nome: compare un riquadro con i giocatori della squadra di quel lato (i nostri dalla nostra parte, quelli dell'avversario dall'altra): prima quelli indicati nella squadra, poi gli altri del suo circolo. Scrivendo qualche lettera l'elenco si restringe, cercando in tutta l'anagrafica.</p>
 <ul>
   <li><b>Scegliere:</b> tocca il nome, oppure usa <kbd>↓</kbd> <kbd>↑</kbd> e <kbd>Invio</kbd>.</li>
-  <li><b>Scrivere a mano:</b> premi <kbd>Invio</kbd> senza scegliere nulla e resta il testo scritto. Se corrisponde a un solo giocatore (“Galli”, “Galli E.”, “Galli Enrico”, il soprannome) viene collegato in automatico.</li>
+  <li><b>Scrivere a mano:</b> premi <kbd>Invio</kbd> senza scegliere nulla e resta il testo scritto. Se corrisponde a un solo giocatore (“Bianchi”, “Bianchi L.”, “Bianchi Luca”, il soprannome) viene collegato in automatico.</li>
   <li><b>Nome non riconosciuto:</b> resta sottolineato a tratteggio arancione (lo vede solo la regia). In fondo al riquadro c'è <span class="btn">+ Aggiungi … all'elenco giocatori</span>: si apre la scheda già compilata e, salvando, la casella si collega al nuovo giocatore.</li>
   <li><b>Sostituire un giocatore:</b> riscrivi la casella o scegli un altro nome; il collegamento segue sempre il nome scritto.</li>
 </ul>
@@ -242,7 +244,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <tr><td><b>= Totale</b></td><td>Imposta direttamente il punteggio totale.</td><td><code>=150</code> Invio</td></tr>
 </table>
 <p><b>Punteggio negativo (handicap):</b> per far partire un giocatore sotto zero scrivi il numero con il meno e premi <span class="btn">= Totale</span> (es. <code>-20</code>), oppure da tastiera <code>=-20</code> Invio. Anche <span class="btn">− Togli</span> può scendere sotto zero. Attenzione: <code>-20</code> con Invio o <span class="btn">+ Aggiungi</span> <i>toglie</i> 20 punti dal totale attuale.</p>
-<div class="shs"><figure class="sh tel"><img src="img/manuale/regia-suggerimenti.webp" alt="Suggerimenti dei giocatori: dal lato dell'avversario compaiono i giocatori di Elite" loading="lazy" width="390" height="844"><figcaption>Suggerimenti dei giocatori: dal lato dell'avversario compaiono i giocatori di Elite</figcaption></figure><figure class="sh tel"><img src="img/manuale/regia-tastierino.webp" alt="Tastierino dei punti: Aggiungi, Togli, Totale" loading="lazy" width="390" height="844"><figcaption>Tastierino dei punti: Aggiungi, Togli, Totale</figcaption></figure></div>
+<div class="shs"><figure class="sh tel"><img src="img/manuale/regia-suggerimenti.webp" alt="Suggerimenti dei giocatori: dal lato dell'avversario compaiono i giocatori di Bilia d'Oro" loading="lazy" width="390" height="844"><figcaption>Suggerimenti dei giocatori: dal lato dell'avversario compaiono i giocatori di Bilia d'Oro</figcaption></figure><figure class="sh tel"><img src="img/manuale/regia-tastierino.webp" alt="Tastierino dei punti: Aggiungi, Togli, Totale" loading="lazy" width="390" height="844"><figcaption>Tastierino dei punti: Aggiungi, Togli, Totale</figcaption></figure></div>
 <p>Nella <b>staffetta</b> ogni frazione ha i suoi punti: si inseriscono nella casella accanto al nome di chi sta tirando, e il totale si calcola da solo. Negli incontri a più set c'è una casella per ogni set.</p>
 <h3>Altri comandi</h3>
 <ul>
@@ -271,7 +273,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <tr><td><span class="btn">Statistiche: …</span></td><td>Include o esclude gli incontri di questa gara dalle statistiche dei giocatori.</td></tr>
 <tr><td><span class="btn">🗑 Elimina gara</span></td><td>Solo partite singole: elimina la gara con doppia conferma.</td></tr>
 <tr><td><span class="btn">Azzera punteggi</span></td><td>Mette a zero tutti i punteggi, lasciando i nomi. Chiede conferma.</td></tr>
-<tr><td><span class="btn">Copia</span></td><td>Copia il link pubblico di questa gara, nella forma <code>biliardo2p.github.io/g/&lt;codice&gt;/</code>: condiviso su WhatsApp, Facebook o Telegram mostra squadre, punteggio, stato e data della gara invece dei testi generici. L'anteprima si aggiorna da sola ogni 15 minuti circa (una gara appena creata può mostrare per qualche minuto quella generica; WhatsApp può ricordare per un po' l'anteprima di un link già condiviso). Il link funziona sempre, anche prima che l'anteprima sia pronta. Le gare di prova non hanno anteprima.</td></tr>
+<tr><td><span class="btn">Copia</span></td><td>Copia il link pubblico di questa gara, nella forma <code>pallinolive.github.io/g/&lt;codice&gt;/</code>: condiviso su WhatsApp, Facebook o Telegram mostra squadre, punteggio, stato e data della gara invece dei testi generici. L'anteprima si aggiorna da sola ogni 15 minuti circa (una gara appena creata può mostrare per qualche minuto quella generica; WhatsApp può ricordare per un po' l'anteprima di un link già condiviso). Il link funziona sempre, anche prima che l'anteprima sia pronta. Le gare di prova non hanno anteprima.</td></tr>
 <tr><td><span class="btn">Tutte le gare</span></td><td>Torna alla schermata principale della regia.</td></tr>
 </table>
 <p>Su telefono i comandi meno usati sono sotto il pulsante <span class="btn">⋯</span>.</p>
@@ -290,7 +292,7 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <h3>Finestra “Incontri…”</h3>
 <p>Nel torneo a incontri liberi, dalla barra di regia <span class="btn">Incontri…</span> apre un testo dove si scrive tutto il torneo:</p>
 <pre># Quarti di finale
-Galli - Rossi
+Bianchi - Moretti
 Tamburini - Bianchi
 # Semifinale
 ? - ?
@@ -298,7 +300,7 @@ Tamburini - Bianchi
 ? - ? | Finale</pre>
 <ul>
   <li><code># Nome del turno</code> apre un turno; poi un incontro per riga.</li>
-  <li>Coppie: <code>Galli / Tamburini - Rossi / Bianchi</code>.</li>
+  <li>Coppie: <code>Bianchi / Greco - Moretti / Sala</code>.</li>
   <li><code>?</code> = giocatore ancora da decidere.</li>
   <li><code>| Finale</code> in fondo alla riga usa la formula chiamata “Finale”.</li>
   <li>I punteggi già inseriti restano se l'incontro rimane nello stesso turno e nella stessa posizione. Se una modifica farebbe sparire dei punteggi, la finestra avvisa e chiede conferma.</li>
@@ -310,7 +312,7 @@ Tamburini - Bianchi
 <h3>Batterie e finali</h3>
 <p>Dalla barra di regia <span class="btn">Batterie e finali…</span> si scrivono gli iscritti:</p>
 <pre># Batteria 1 · mercoledì 28/10 ore 19:00
-Galli
+Bianchi
 Rossi
 Tamburini
 assente
@@ -319,7 +321,7 @@ assente
   <li>Gli 8 iscritti vanno nell'ordine del sorteggio: 1° contro 2°, 3° contro 4°, 5° contro 6°, 7° contro 8°.</li>
   <li><code>assente</code> = avversario non presente: l'altro passa il turno (non conta nelle statistiche).</li>
   <li><code>?</code> o riga mancante = ancora da definire.</li>
-  <li>Coppie: <code>Galli / Tamburini</code>.</li>
+  <li>Coppie: <code>Bianchi / Greco</code>.</li>
 </ul>
 <p>Le <b>finali</b> si scrivono con riferimenti: <code>B3</code> = vincitore della 3ª batteria, <code>A1</code> = vincitore della 1ª partita dell'acqua. Sotto <code># Partite dell'acqua</code> (se servono) e <code># Tabellone finale</code> va un incontro per riga, nell'ordine del sorteggio; i turni successivi si formano da soli. <span class="btn">Rigenera l'ordine proposto</span> ricalcola uno schema standard in base al numero di batterie (per esempio con 12 batterie: 4 partite dell'acqua e 4 vincitori di batteria già nei quarti).</p>
 <h3>Gironi senza finali</h3>
@@ -342,18 +344,27 @@ assente
 
 <section id="anagrafica">
 <h2><span class="n">9</span>Giocatori, circoli e squadre</h2>
-<p>Dalla regia, <span class="btn">👥 Giocatori, circoli e squadre</span> apre l'anagrafica, con cinque schede: Giocatori, Circoli, Squadre, Importa / esporta, Controllo nomi.</p>
+<p>Dalla regia, <span class="btn">👥 Giocatori, circoli e squadre</span> apre l'anagrafica, con sei schede: Giocatori, Circoli, Squadre, Importa / esporta, Controllo nomi, ⚙ Impostazioni.</p>
+<h3 id="riferimento">Circolo di riferimento e sito neutrale (⚙ Impostazioni)</h3>
+<p>Pallino Live può lavorare in due modi, che si scelgono nella scheda <b>⚙ Impostazioni</b>:</p>
+<ul>
+  <li><b>Con un circolo di riferimento</b>: è il circolo “di casa” di chi usa l'app. Il suo nome compare in cima all'elenco delle gare e nei piè di pagina, il suo logo nel tabellone e nell'overlay; nelle gare nuove le sue squadre sono “noi” (sempre azzurre) e si sceglie se si gioca in casa o in trasferta.</li>
+  <li><b>Sito neutrale</b> (nessun circolo): il sito mostra solo il nome Pallino Live; nelle gare nuove si indicano squadra di casa e squadra ospite, senza “noi”. Va bene per chi segue gare di altri, per un comitato o per tornei aperti.</li>
+</ul>
+<p>Nome, città e logo sono quelli della scheda del circolo (scheda Circoli): per cambiarli si cambia il circolo. Il <b>nome breve</b> compare sul tabellone quando la squadra di casa si chiama come il circolo. Premi <span class="btn g">Salva</span>: tutte le pagine aperte si aggiornano da sole.</p>
+<p><b>Gare già salvate.</b> Le gare a squadre create prima dell'8 dicembre 2026 non hanno il logo della squadra di casa (lo prendevano dal circolo di riferimento). Il pulsante <span class="btn">Completa la squadra di casa nelle gare</span> copia in ogni gara il logo della sua squadra di casa dall'anagrafica (della squadra o del suo circolo); se non c'è mette l'iniziale. Prima conviene caricare i loghi mancanti.</p>
+<figure class="sh tel"><img src="img/manuale/impostazioni.webp" alt="Scheda Impostazioni: circolo di riferimento, nome breve, logo" loading="lazy" width="390" height="844"><figcaption>⚙ Impostazioni: il circolo di riferimento e il pulsante per le gare già salvate</figcaption></figure>
 <h3>Circolo e squadra: la differenza</h3>
 <ul>
   <li>Il <b>circolo</b> (CSB) è quello a cui il giocatore appartiene: nelle gare singole e a coppie rappresenta il suo circolo. Ogni giocatore ha un circolo per ogni anno sportivo.</li>
-  <li>Le <b>squadre</b> giocano i campionati a squadre (Base, Eccellenza) e rappresentano il loro circolo. Un circolo può averne più d'una, e una squadra può avere un nome che non c'entra con il circolo, per esempio quello dello sponsor: “Minerva 2000” è una squadra del circolo Time Out di Cesena. Sul tabellone dei campionati compare il nome della squadra.</li>
-  <li>Un giocatore può stare in più squadre nella stessa stagione (per esempio Base ed Eccellenza) oppure in nessuna, e anche in una squadra di un circolo diverso dal suo: per esempio un giocatore iscritto a un circolo toscano, dove fa il campionato individuale e la Base, può giocare l'Eccellenza con la nostra squadra. Nelle gare singole e a coppie resta del suo circolo. Indicare le squadre serve ai suggerimenti dei nomi nelle gare.</li>
+  <li>Le <b>squadre</b> giocano i campionati a squadre (Base, Eccellenza) e rappresentano il loro circolo. Un circolo può averne più d'una, e una squadra può avere un nome che non c'entra con il circolo, per esempio quello dello sponsor: per esempio la squadra “Bar Centrale” può rappresentare il Circolo Biliardo Aurora. Sul tabellone dei campionati compare il nome della squadra.</li>
+  <li>Un giocatore può stare in più squadre nella stessa stagione (per esempio Base ed Eccellenza) oppure in nessuna, e anche in una squadra di un circolo diverso dal suo: per esempio un giocatore iscritto a un circolo toscano, dove fa il campionato individuale e la Base, può giocare l'Eccellenza con una squadra di un altro circolo. Nelle gare singole e a coppie resta del suo circolo. Indicare le squadre serve ai suggerimenti dei nomi nelle gare.</li>
 </ul>
 <h3>Anno sportivo e categorie</h3>
 <p>L'anno sportivo va da settembre ad agosto e si indica con l'anno di inizio: <b>2026 = 2026/27</b>. Per ogni anno un giocatore ha un circolo, una categoria e, se le gioca, una o più squadre. Categorie: <b>NP</b> (Nazionale Pro), <b>N</b> (Nazionale), <b>M</b> (Master), <b>1</b>, <b>2</b>, <b>3</b>. Sul tabellone compare la sigla tra parentesi, per esempio “GALLI E. (2)” o “ROSSI M. (NP)”; negli elenchi e nelle pagine dei giocatori per esteso: “2ª cat.”, “cat. Master”, “cat. Nazionale”, “cat. Nazionale Pro”. Ogni partita usa la categoria dell'anno sportivo in cui è stata giocata, quindi un cambio di categoria non altera le gare passate.</p>
 <h3>Scheda del giocatore</h3>
 <ul>
-  <li><b>Cognome e nome:</b> il nome sul tabellone si compone da solo, “Galli E.”. Il nome può restare vuoto: sul tabellone comparirà solo il cognome.</li>
+  <li><b>Cognome e nome:</b> il nome sul tabellone si compone da solo, “Bianchi L.”. Il nome può restare vuoto: sul tabellone comparirà solo il cognome.</li>
   <li><b>Soprannome</b> (facoltativo), riconosciuto anche quando lo si scrive in una gara.</li>
   <li><b>Nome sul tabellone:</b> da scrivere solo per distinguere due omonimi con la stessa iniziale. La scheda avvisa quando due giocatori risulterebbero uguali.</li>
   <li><b>Foto</b> (facoltativa): <span class="btn">Carica foto</span> sceglie un'immagine dal telefono o dal computer; viene rimpicciolita da sola a 400 pixel prima di salvarla, quindi va bene anche l'originale grande. Compare nella pagina pubblica del giocatore. <span class="btn">Cambia foto</span> la sostituisce, <span class="btn">Togli foto</span> la elimina; la modifica vale dopo <span class="btn g">Salva</span>. Nell'elenco i giocatori con la foto hanno il simbolo 📷. Invece di caricare un file si può <b>incollare</b> un'immagine copiata: da un sito, tasto destro sull'immagine → “Copia immagine”, poi nella scheda <kbd>Ctrl</kbd>+<kbd>V</kbd> o <span class="btn">📋 Incolla</span>.</li>
@@ -368,13 +379,13 @@ assente
 <p>In alto la tendina dei campionati mostra solo le squadre di Base, solo quelle di Eccellenza o quelle a cui manca il campionato. Ogni squadra ha nome, <b>campionato</b> (Base o Eccellenza), <b>circolo che rappresenta</b>, logo facoltativo e i <b>giocatori della squadra</b> nell'anno sportivo scelto in alto: si spuntano tra quelli del circolo, e con la tendina <b>+ giocatore di un altro circolo…</b> si aggiungono quelli iscritti altrove (compaiono con il loro circolo accanto). Lo stesso si fa dalla scheda del giocatore, con <b>+ squadra di un altro circolo…</b>. Per <b>togliere</b> un giocatore da una squadra basta togliere la spunta (nell'una o nell'altra scheda) e premere <span class="btn g">Salva</span>. Il campionato serve a proporre la squadra giusta in Nuova gara; due squadre possono avere lo stesso nome solo se giocano campionati diversi. Eliminando una squadra si tolgono anche le iscrizioni dei giocatori; le gare già giocate non cambiano.</p>
 <div class="shs"><figure class="sh tel"><img src="img/manuale/anagrafica-circoli.webp" alt="Scheda Circoli: città, giocatori e squadre di ogni circolo" loading="lazy" width="390" height="844"><figcaption>Circoli: città, giocatori e squadre di ogni circolo</figcaption></figure><figure class="sh tel"><img src="img/manuale/anagrafica-squadre.webp" alt="Scheda Squadre: circolo, campionato e numero di giocatori" loading="lazy" width="390" height="844"><figcaption>Squadre: circolo, campionato e numero di giocatori</figcaption></figure><figure class="sh tel"><img src="img/manuale/anagrafica-squadra.webp" alt="Scheda di una squadra con i giocatori da spuntare" loading="lazy" width="390" height="844"><figcaption>Scheda di una squadra: campionato, circolo e giocatori da spuntare</figcaption></figure></div>
 <h3>Il passaggio a circoli e squadre (8 novembre 2026)</h3>
-<p>La prima volta che si apre l'anagrafica dopo l'aggiornamento compare il pulsante <span class="btn g">Separa circoli e squadre</span>: ogni squadra di prima diventa anche un circolo con lo stesso nome, città e logo, e la squadra di ogni giocatore diventa il suo circolo. Le gare non cambiano. Dopo si sistemano a mano i casi come Minerva 2000 (squadra da rinominare o da aggiungere al circolo giusto), si indica il campionato di ogni squadra e si aggiunge la seconda squadra del nostro circolo.</p>
+<p>La prima volta che si apre l'anagrafica dopo l'aggiornamento compare il pulsante <span class="btn g">Separa circoli e squadre</span>: ogni squadra di prima diventa anche un circolo con lo stesso nome, città e logo, e la squadra di ogni giocatore diventa il suo circolo. Le gare non cambiano. Dopo si sistemano a mano le squadre con il nome di uno sponsor (da rinominare o da collegare al circolo giusto), si indica il campionato di ogni squadra e si aggiungono le altre squadre del circolo. Serve solo ai database creati prima di quella data.</p>
 <h3>Importa / esporta</h3>
 <p>Per caricare molti giocatori insieme, copia le righe da Excel (con l'intestazione) e incollale nel riquadro <b>Importa da tabella</b>:</p>
 <div class="tw"><table>
 <tr><th>Nome</th><th>Cognome</th><th>Circolo</th><th>Città</th><th>Categoria</th><th>Anno</th><th>Squadre</th></tr>
-<tr><td>Enrico</td><td>Galli</td><td>Biliardo Seconda Passione</td><td>Bologna (BO)</td><td>2</td><td>2026</td><td>Seconda Passione Eccellenza</td></tr>
-<tr><td></td><td>Carli</td><td>Elite</td><td>Ferrara (FE)</td><td>2</td><td>2026</td><td></td></tr>
+<tr><td>Luca</td><td>Bianchi</td><td>Circolo Biliardo Aurora</td><td>Borgoneve (BO)</td><td>2</td><td>2026</td><td>Aurora Eccellenza</td></tr>
+<tr><td></td><td>Neri</td><td>Bilia d'Oro</td><td>Pratofiorito (FE)</td><td>2</td><td>2026</td><td></td></tr>
 </table></div>
 <ul>
   <li>Obbligatori: cognome, circolo, anno. Città = città del circolo. Squadre (facoltativa): una o più, separate da virgola; se la cella è vuota le squadre già indicate per quell'anno restano. Le tabelle vecchie con la colonna <b>Squadra</b> al posto di Circolo vanno ancora bene: la squadra vale come circolo.</li>
@@ -428,7 +439,7 @@ assente
 <h3>Preparare OBS (una volta sola)</h3>
 <ol>
   <li>In OBS aggiungi una sorgente <b>Browser</b> sopra la telecamera.</li>
-  <li>Indirizzo (URL): <code>https://biliardo2p.github.io/?overlay&amp;live</code> — segue da solo la gara in diretta. Per una gara precisa: <code>?overlay&amp;gara=…</code> (il link si copia dal pannello Onda).</li>
+  <li>Indirizzo (URL): <code>https://pallinolive.github.io/?overlay&amp;live</code> — segue da solo la gara in diretta. Per una gara precisa: <code>?overlay&amp;gara=…</code> (il link si copia dal pannello Onda).</li>
   <li>Larghezza <b>1280</b>, altezza <b>720</b> (con una scena 1920×1080 si può ingrandire la sorgente a tutto schermo: la grafica resta nitida).</li>
   <li>Lascia il CSS personalizzato di OBS com'è (sfondo trasparente).</li>
 </ol>
@@ -448,7 +459,7 @@ assente
 <p>Il pannello è diviso in quattro schede, e riapre l'ultima usata:</p>
 <ul>
   <li><b>🏷 Overlay</b>: cosa va in onda e come (comandi della tabella qui sotto).</li>
-  <li><b>🎥 Telefono</b>: anteprima e comandi del telefono con B2P Camera (microfono, immagine, zoom, fuoco, bolla, esposizione, cambio fotocamera).</li>
+  <li><b>🎥 Telefono</b>: anteprima e comandi del telefono con Pallino Cam (microfono, immagine, zoom, fuoco, bolla, esposizione, cambio fotocamera).</li>
   <li><b>Diretta</b>: anteprima, avvio e chiusura della diretta, titolo, pubblico, qualità. Quando il telefono è in diretta la scheda ha un pallino rosso.</li>
   <li><b>🔗 Link</b>: gli indirizzi da incollare in OBS o in PRISM, con il pulsante Copia.</li>
 </ul>
@@ -465,7 +476,7 @@ assente
 <figure class="sh"><img src="img/manuale/regia-onda.webp" alt="Pannello Onda nella regia" loading="lazy" width="1100" height="760"><figcaption>Il pannello 📺 Onda aperto nella regia</figcaption></figure>
 <h3>Diretta improvvisata con telecamera: il mini-overlay</h3>
 <p>Per una diretta senza il PC della sala (un PC qualsiasi con webcam, oppure il telefono usato come telecamera) c'è una versione ridotta dell'overlay: solo la <b>fascia in basso</b>, con sfondo trasparente, che lascia vedere il tavolo. Indirizzo:</p>
-<p><code>https://biliardo2p.github.io/?overlay&amp;mini&amp;live</code></p>
+<p><code>https://pallinolive.github.io/?overlay&amp;mini&amp;live</code></p>
 <ul>
   <li>Mostra l'incontro in corso con giocatori, categoria, punteggi, specialità, numero del biliardo e (nelle gare a squadre) i punti delle squadre. La squadra di appartenenza dei giocatori compare solo nei campionati a squadre. In alto a sinistra il nome della gara con il bollino LIVE.</li>
   <li>Con <b>due o più incontri in corso</b> mostra l'ultimo messo in corso; per passare a un altro biliardo si usa <kbd>F</kbd> (o il menu “Incontro in primo piano”) nel pannello 📺 Onda, per vederli tutti <kbd>V</kbd> (riepilogo). Chi vuole la rotazione automatica aggiunge <code>&amp;rot</code> all'indirizzo (ogni 12 secondi; <code>&amp;rot=20</code> per 20 secondi): i pallini sotto indicano quale si sta vedendo.</li>
@@ -476,7 +487,7 @@ assente
   <li>Dal pannello 📺 Onda: “Incontro in primo piano” lo blocca su un incontro, “Nascosto” lo toglie. Con “Tabellone” la fascia sparisce e al suo posto compare il riepilogo (vedi sotto).</li>
 </ul>
 <p><b>Riepilogo della gara a tutto schermo.</b> Per mostrare ogni tanto il quadro completo della gara (tutti gli incontri e i punti delle squadre, oppure gli incontri del torneo) si aggiunge in PRISM un <b>secondo widget Web</b>, a tutto schermo, con l'indirizzo</p>
-<p><code>https://biliardo2p.github.io/?overlay&amp;riepilogo&amp;live</code> (per le prove <code>&amp;prova</code> in fondo)</p>
+<p><code>https://pallinolive.github.io/?overlay&amp;riepilogo&amp;live</code> (per le prove <code>&amp;prova</code> in fondo)</p>
 <ul>
   <li>Di norma è vuoto e trasparente: si vede la telecamera con la fascia.</li>
   <li>Dal pannello 📺 Onda della regia, <kbd>V</kbd> (o “Tabellone”) manda in onda il riepilogo e nasconde la fascia; un altro <kbd>V</kbd> (o “Fascia incontro”) torna alla fascia. <kbd>N</kbd> nasconde tutto.</li>
@@ -484,10 +495,10 @@ assente
   <li>I due widget sono indipendenti: si possono posizionare come si vuole (ad esempio la fascia in alto e il riepilogo a tutto schermo).</li>
 </ul>
 <figure class="sh"><img src="img/manuale/overlay-mini.webp" alt="Mini-overlay sopra l'immagine della telecamera" loading="lazy" width="1280" height="720"><figcaption>Mini-overlay: fascia in basso con l'incontro in corso (qui due incontri a rotazione, con <code>&amp;rot</code>)</figcaption></figure>
-<h3>Diretta dal telefono con l'app B2P Camera</h3>
-<p><b>B2P Camera</b> è l'app Android del circolo per trasmettere dalla fotocamera del telefono a YouTube o Facebook, senza pubblicità né watermark (si installa a mano; istruzioni e codice nella cartella <code>App B2P Camera</code>). Fa in un'app sola quello che con PRISM richiedeva due widget:</p>
+<h3>Diretta dal telefono con l'app Pallino Cam</h3>
+<p><b>Pallino Cam</b> è l'app Android per trasmettere dalla fotocamera del telefono a YouTube o Facebook, senza pubblicità né watermark. Funziona anche da sola; qui si descrive come lavora insieme a Pallino Live. Tutto il resto (installazione, impostazioni, uso senza regia) è nel <a href="manuale-cam.html">manuale di Pallino Cam</a>. Fa in un'app sola quello che con PRISM richiedeva due widget:</p>
 <ul>
-  <li><span class="btn">🏷 Overlay</span> mette sopra il video la fascia (<code>?overlay&amp;mini&amp;live</code>) e il riepilogo (<code>?overlay&amp;riepilogo&amp;live</code>), già impostati in ⚙. Il tasto <kbd>V</kbd> del pannello 📺 Onda li alterna come in PRISM. In ⚙ la spunta “Segui le gare di prova” aggiunge <code>&amp;prova</code> e salvando la pagina si ricarica (niente più <code>&amp;r=N</code>).</li>
+  <li><span class="btn">🏷 Overlay</span> mette sopra il video la fascia (<code>?overlay&amp;mini&amp;live</code>) e il riepilogo (<code>?overlay&amp;riepilogo&amp;live</code>), già impostati in ⚙. Il tasto <kbd>V</kbd> del pannello 📺 Onda li alterna come in PRISM. Con la spunta “Segui la gara aperta in regia” (accesa di norma) il telefono mostra la gara aperta nel pannello Onda, anche se non è in diretta o è di prova: i comandi del pannello arrivano sempre alla gara che si vede. In ⚙ la spunta “Segui le gare di prova” aggiunge <code>&amp;prova</code> e salvando la pagina si ricarica (niente più <code>&amp;r=N</code>).</li>
   <li>Sul telefono: microfono e immagine accesi/spenti (spenta = in diretta va il nero, l'audio continua), zoom, fuoco automatico (tocca l'immagine) o manuale, cambio fotocamera.</li>
   <li><b>Bolla</b>: se il telefono è un po' storto, il pulsante con il righello lo raddrizza da solo leggendo il sensore di gravità (fino a 10°); il cursore accanto corregge a mano, una pressione lunga sul pulsante torna a 0°. L'immagine viene ruotata e leggermente ingrandita (circa 9% per 3°), l'overlay resta dritto.</li>
   <li><b>Qualità</b> in ⚙: 540p (1,2 Mbit/s, rete debole), 720p (2,5 Mbit/s) o 1080p (4,5 Mbit/s, testo dell'overlay più nitido). Cambiandola l'app si riavvia. La spunta “Abbassa la qualità da sola se la rete rallenta” (accesa di norma) riduce i Mbit/s quando la rete non ce la fa.</li>
@@ -495,7 +506,7 @@ assente
 </ul>
 <p><b>Telefono comandato dalla regia.</b> Nel pannello 📺 Onda ci sono le schede <b>🎥 Telefono</b> e <b>Diretta</b>: anteprima, stato del telefono, microfono, immagine/nero, overlay, zoom, fuoco automatico o manuale, bolla e cambio fotocamera. Il telefono riceve il comando in 1–2 secondi, da qualunque rete (anche con i dati mobili); in alto a sinistra sullo schermo del telefono compare “📡 Regia collegata” e l'ultimo comando ricevuto.</p>
 <ul>
-  <li><b>Anteprima e stato</b>: con il pannello aperto il telefono manda una piccola foto ogni 2 secondi (con overlay e bolla, anche quando in diretta va il nero) e il suo stato: in diretta o no, Mbit/s, qualità, batteria. I pulsanti mostrano allora lo stato vero del telefono. Serve un utente di Firebase per il telefono (una volta sola: console di Firebase → Authentication → Users → Aggiungi utente, con un'email anche inventata, es. <code>telefono@biliardo2p.it</code>, e una password), da scrivere nell'app in ⚙ → Regia. Senza, i comandi funzionano lo stesso e il pannello mostra gli ultimi comandi inviati.</li>
+  <li><b>Anteprima e stato</b>: con il pannello aperto il telefono manda una piccola foto ogni 2 secondi (con overlay e bolla, anche quando in diretta va il nero) e il suo stato: in diretta o no, Mbit/s, qualità, batteria. I pulsanti mostrano allora lo stato vero del telefono. Serve un utente di Firebase per il telefono (una volta sola: console di Firebase → Authentication → Users → Aggiungi utente, con un'email anche inventata, es. <code>telefono@esempio.it</code>, e una password), da scrivere nell'app in ⚙ → Regia. Senza, i comandi funzionano lo stesso e il pannello mostra gli ultimi comandi inviati.</li>
   <li>L'anteprima parte solo mentre il pannello 📺 Onda è aperto sulla scheda Telefono o Diretta (circa 20–30 KB ogni 2 secondi) e si ferma da sola una quarantina di secondi dopo la chiusura.</li>
   <li><b>Anteprima ON/OFF</b>: il pulsante accanto alla riga di stato (schede Telefono e Diretta) spegne l'anteprima. Il telefono smette di scattare e mandare la foto entro una quarantina di secondi: circa 100 kbit/s in meno in salita sulla rete del telefono, proprio quella che porta la diretta, e un po' di lavoro e batteria in meno; la regia scarica solo lo stato. Stato, pallino rosso e comandi funzionano come prima. La scelta resta nel browser finché non si riaccende. Utile con una rete debole o quando la regia è su un telefono con i dati mobili.</li>
   <li><b>Diretta dalla regia</b>: nella scheda “Diretta” si sceglie dove trasmettere (Facebook automatica oppure il server impostato sul telefono, es. YouTube), si controlla il <b>titolo</b> (proposto dalla gara aperta, modificabile) e il pubblico (<b>Solo io</b> per le prove, <b>Pubblica</b>), poi <b>● Avvia diretta</b>. Per fermare: <b>■ Ferma diretta</b> e conferma con un secondo clic entro 4 secondi; con Facebook la diretta viene chiusa anche lì e resta come video. Basta che il telefono sia acceso con l'app aperta e il token di Facebook in ⚙. Avvia diretta imposta da solo le <b>gare di prova</b> dell'overlay (attive se la gara aperta è di prova); il pulsante “Overlay: gare di prova / pubbliche” le cambia a mano. Se qualcosa non va (token mancante o scaduto, server non impostato) il messaggio compare nel riquadro. Resta da fare a mano la condivisione nel gruppo, dal post.</li>
@@ -504,11 +515,11 @@ assente
   <li>All'accensione il telefono non ripete i comandi vecchi: parte con le sue impostazioni e segue solo i comandi nuovi.</li>
   <li>I comandi si possono spegnere sul telefono: ⚙ → “Accetta comandi dalla regia”.</li>
 </ul>
-<figure class="sh"><img src="img/manuale/regia-onda-camera.webp" alt="Scheda Telefono del pannello Onda" loading="lazy" width="1100" height="760"><figcaption>Pannello 📺 Onda, scheda Telefono: i comandi per il telefono con B2P Camera</figcaption></figure>
+<figure class="sh"><img src="img/manuale/regia-onda-camera.webp" alt="Scheda Telefono del pannello Onda" loading="lazy" width="1100" height="760"><figcaption>Pannello 📺 Onda, scheda Telefono: i comandi per il telefono con Pallino Cam</figcaption></figure>
 <p><b>Preparare un PC personale (una volta sola):</b></p>
 <ol>
   <li>Installa <b>OBS Studio</b> (obsproject.com). Nella configurazione guidata scegli “Ottimizza per lo streaming”, servizio <b>YouTube - RTMPS</b> e <b>Usa chiave di streaming</b>.</li>
-  <li>La chiave si copia da YouTube Studio <b>del canale del circolo</b> (in alto a destra deve esserci il logo del circolo): Crea → Trasmetti dal vivo → Streaming → Chiave di streaming → Copia. È una password: non va mostrata né condivisa.</li>
+  <li>La chiave si copia da YouTube Studio <b>del canale su cui trasmetti</b> (in alto a destra controlla che sia il canale giusto): Crea → Trasmetti dal vivo → Streaming → Chiave di streaming → Copia. È una password: non va mostrata né condivisa.</li>
   <li>In OBS, Fonti → <span class="btn">+</span> → <b>Dispositivo di cattura video</b> (webcam o telefono collegato come webcam), poi <b>Ctrl+F</b> per adattarla allo schermo.</li>
   <li>Fonti → <span class="btn">+</span> → <b>Browser</b>, sopra la telecamera: indirizzo del mini-overlay, 1280 × 720.</li>
   <li>Nel Mixer audio spegni “Audio desktop” e lascia il microfono.</li>
@@ -516,14 +527,13 @@ assente
 <p>Prima della prima diretta vera conviene una prova su YouTube in “Non in elenco”. I punteggi si aggiornano dalla regia, anche da telefono, come sempre.</p>
 <h3>Prove</h3>
 <p>Per provare senza farsi vedere dal pubblico: crea una gara con visibilità <b>Prova</b> (sezione 4) e in OBS usa <code>?overlay&amp;live&amp;prova</code> (segue la gara di prova in diretta) oppure il link della gara.</p>
-<div class="note"><b>Vecchi tabelloni OBS</b>I file degli overlay precedenti (cartelle OBS\Base, Eccellenza, Eliminazione, collegati con il WebSocket di OBS) restano disponibili come riserva finché il nuovo overlay non è collaudato in una diretta vera.</div>
 </section>
 
 <section id="admin">
 <h2><span class="n">13</span>Amministrazione</h2>
 <h3>Come è fatta l'app</h3>
 <ul>
-  <li><b>Pagina:</b> pubblicata con GitHub Pages dal repository <code>github.com/biliardo2p/biliardo2p.github.io</code> (account del circolo <code>biliardo2p</code>). È divisa in più file, elencati sotto. Questo manuale è il file <code>manuale.html</code> dello stesso repository.</li>
+  <li><b>Pagina:</b> pubblicata con GitHub Pages dal repository <code>github.com/pallinolive/pallinolive.github.io</code> (organizzazione GitHub <code>pallinolive</code>). È divisa in più file, elencati sotto. Questo manuale è il file <code>manuale.html</code> dello stesso repository.</li>
   <li><b>Dati:</b> database Firebase Realtime Database del progetto <code>biliardo-2p</code>. Contiene gare, elenco delle gare, cronologia dei punteggi, giocatori, circoli, squadre, foto dei giocatori, comandi dell'overlay (onda), spettatori collegati e contatori delle visite.</li>
   <li><b>Accesso alla regia:</b> utente di Firebase Authentication (email e password). Le regole del database permettono la scrittura solo a quell'utente, riconosciuto dal suo <b>UID</b> (il codice fisso dell'account, in Authentication → Users); tutti possono leggere. Gli unici dati che chiunque può scrivere sono i contatori degli spettatori e delle visite, che accettano solo numeri.</li>
 </ul>
@@ -531,7 +541,7 @@ assente
 <div class="tw"><table>
 <tr><th>File</th><th>Contenuto</th></tr>
 <tr><td><code>index.html</code></td><td>Scheletro della pagina ed elenco dei file da caricare, nell'ordine giusto.</td></tr>
-<tr><td><code>img/logo.png</code></td><td>Logo del circolo (anche icona della pagina).</td></tr>
+<tr><td><code>img/pallino.svg</code>, <code>img/icona-*</code>, <code>img/regia-*</code>, <code>img/favicon.png</code></td><td>Marchio di Pallino e icone delle app Pallino Live e Pallino Regia. Il logo del circolo di riferimento non è un file: sta nella sua scheda (database).</td></tr>
 <tr><td><code>img/icona-*.png</code>, <code>manifest.webmanifest</code>, <code>manifest-regia.webmanifest</code></td><td>Icone e descrizione dell'app installabile (pubblico e vecchia regia).</td></tr>
 <tr><td><code>regia/index.html</code>, <code>regia/manifest.webmanifest</code></td><td>App “solo regia”: ambito separato (<code>/regia/</code>), carica la regia della pagina principale a tutto schermo e ricorda l'ultima pagina di regia aperta.</td></tr>
 <tr><td><code>img/manuale/</code></td><td>Immagini di questo manuale.</td></tr>
@@ -540,7 +550,8 @@ assente
 <tr><td><code>css/torneo.css</code></td><td>Tornei, tabellone di batterie e finali, finestre del torneo.</td></tr>
 <tr><td><code>css/set-andamento.css</code></td><td>Set, tastierino dei punti, grafico dell'andamento, regia su telefono.</td></tr>
 <tr><td><code>css/anagrafica.css</code></td><td>Anagrafica, suggerimenti dei nomi, controllo nomi, pagine dei giocatori.</td></tr>
-<tr><td><code>js/config.js</code></td><td>Collegamento a Firebase, indirizzo pubblico, logo e dati del circolo.</td></tr>
+<tr><td><code>js/config.js</code></td><td>Collegamento a Firebase, indirizzo pubblico, nome del prodotto.</td></tr>
+<tr><td><code>js/org.js</code></td><td>Circolo di riferimento (nodo <code>org</code>), titoli e piè di pagina, scheda ⚙ Impostazioni.</td></tr>
 <tr><td><code>js/formule.js</code></td><td>Incontri dei campionati a squadre (Base, Eccellenza) e tipi di torneo: è il file da toccare se cambia un regolamento.</td></tr>
 <tr><td><code>js/util.js</code></td><td>Funzioni di servizio, lettura dell'indirizzo, preparazione dei dati delle gare.</td></tr>
 <tr><td><code>js/gara.js</code></td><td>Regole di gioco: tabellone di batterie e finali, set, vincitori, totali.</td></tr>
@@ -559,7 +570,7 @@ assente
 </table></div>
 <p>I file <code>js/</code> condividono le stesse variabili e vanno caricati nell'ordine scritto in <code>index.html</code>. Nei collegamenti c'è un numero di versione (per esempio <code>js/gara.js?v=20261104</code>) che si cambia a ogni aggiornamento, così nessun dispositivo resta con file vecchi e nuovi mescolati.</p>
 <h3>Copia di lavoro</h3>
-<p>La copia di riferimento dei file sta anche nella cartella <code>OBS\Live</code> (insieme a <code>regole_database.json</code> e al file LEGGIMI con le note tecniche). Ogni modifica viene fatta lì e caricata su GitHub; il sito si aggiorna dopo un paio di minuti.</p>
+<p>La copia di riferimento è il repository su GitHub: ogni modifica si carica lì e il sito si aggiorna dopo un paio di minuti. Sul computer di chi amministra, una cartella (es. <code>Pallino Live</code>) tiene <code>regole_database.json</code>, il file LEGGIMI, le copie di sicurezza del sito e dei dati e gli strumenti di prova.</p>
 <h3>Regole del database</h3>
 <p>Il file <code>regole_database.json</code> contiene le regole complete. Per cambiarle: console di Firebase → Realtime Database → <b>Regole</b> → incolla il contenuto del file → <b>Pubblica</b>.</p>
 <h3>Copie di sicurezza</h3>
@@ -603,6 +614,15 @@ assente
 
 <section id="novita" class="chg">
 <h2><span class="n">15</span>Novità</h2>
+<h3>7–12 dicembre 2026: nasce Pallino Live</h3>
+<ul>
+  <li>L'app diventa <b>Pallino Live</b>, neutra e usabile da qualsiasi circolo, su <b>pallinolive.github.io</b>. Le app installabili si chiamano <b>Pallino Live</b> (pubblico) e <b>Pallino Regia</b> (solo regia, da <code>/regia/</code>), con icone nuove; l'app del telefono si chiama <b>Pallino Cam</b> e ha un <a href="manuale-cam.html">manuale suo</a>.</li>
+  <li><b>⚙ Impostazioni</b> nell'anagrafica: <a href="#riferimento">circolo di riferimento</a> (nome, città e logo presi dalla sua scheda) oppure <b>sito neutrale</b>. Il logo del circolo di riferimento ora si carica nella scheda Circoli.</li>
+  <li>Sito neutrale: nella nuova gara a squadre si indicano <b>squadra di casa</b> e <b>squadra ospite</b>; il logo di casa viene dall'anagrafica (o l'iniziale). Pulsante per completare le gare già salvate.</li>
+  <li>Pannello 📺 Onda: il telefono con Pallino Cam <b>segue la gara aperta in regia</b>; la riga di stato dice se l'overlay è su questa gara o su un'altra.</li>
+  <li>Le pagine di regia aperte nel browser non propongono più di installare un'app: Pallino Regia si installa da <code>/regia/</code> (pulsante <span class="btn">📲 App della regia</span>).</li>
+  <li>Le schermate del manuale usano un circolo inventato (Circolo Biliardo Aurora) e giocatori inventati.</li>
+</ul>
 <h3>4 dicembre 2026</h3>
 <ul>
   <li><b>Anteprime dei link</b>: il link copiato dalla regia (<code>/g/&lt;codice&gt;/</code>) mostra nelle chat squadre, punteggio, stato e data della gara. Le pagine delle anteprime le aggiorna da sola ogni 15 minuti un'azione di GitHub (“Anteprime dei link”); i link vecchi con <code>?gara=</code> funzionano come prima.</li>
@@ -639,35 +659,35 @@ assente
 </ul>
 <h3>15 novembre 2026</h3>
 <ul>
-  <li>B2P Camera 26.10: <b>diretta Facebook con un tocco</b> dal telefono (niente più Live Producer), con il token di Facebook in ⚙.</li>
-  <li>B2P Camera 26.11 e pannello 📺 Onda: <b>diretta avviata e fermata dalla regia</b>, con titolo, pubblico (Solo io / Pubblica) e gare di prova dell'overlay.</li>
+  <li>Pallino Cam 26.10: <b>diretta Facebook con un tocco</b> dal telefono (niente più Live Producer), con il token di Facebook in ⚙.</li>
+  <li>Pallino Cam 26.11 e pannello 📺 Onda: <b>diretta avviata e fermata dalla regia</b>, con titolo, pubblico (Solo io / Pubblica) e gare di prova dell'overlay.</li>
 </ul>
 <h3>13 novembre 2026</h3>
 <ul>
   <li>Fascia dell'overlay e mini-overlay: <b>bilia bianca a sinistra, gialla a destra</b>, con il giocatore che ha la bianca scelto dal pannello 📺 Onda (tasto B); traguardo più grande e leggibile.</li>
-  <li>B2P Camera 0.9: <b>esposizione</b> bloccabile e regolabile (più chiaro / più scuro), dal telefono e dal pannello 📺 Onda; anti-sfarfallio a 50 Hz.</li>
+  <li>Pallino Cam 0.9: <b>esposizione</b> bloccabile e regolabile (più chiaro / più scuro), dal telefono e dal pannello 📺 Onda; anti-sfarfallio a 50 Hz.</li>
 </ul>
 <h3>11 novembre 2026</h3>
 <ul>
-  <li>Pannello 📺 Onda, sezione 📱 Telefono: scelta della <b>qualità</b> della B2P Camera (540p, 720p, 1080p), fuori diretta.</li>
+  <li>Pannello 📺 Onda, sezione 📱 Telefono: scelta della <b>qualità</b> della Pallino Cam (540p, 720p, 1080p), fuori diretta.</li>
   <li>Overlay: logo del circolo più nitido nelle dirette dal telefono.</li>
 </ul>
 <h3>9 novembre 2026</h3>
 <ul>
-  <li>Nuova app Android <b>B2P Camera</b> per le dirette dal telefono, con fascia e riepilogo del sito sopra il video, senza pubblicità né watermark.</li>
-  <li>B2P Camera 0.6: <b>anteprima e stato del telefono</b> nel pannello 📺 Onda, <b>bolla</b> (raddrizza l'immagine se il telefono è storto), scelta della <b>qualità</b> (540p, 720p, 1080p), icone nuove. Richiede il nodo <code>telefono</code> nelle regole del database e un utente di Firebase per il telefono.</li>
-  <li>Pannello 📺 Onda: nuova sezione <b>📱 Telefono con B2P Camera</b> per comandare il telefono dalla regia (microfono, immagine, overlay, zoom, fuoco, cambio fotocamera). Richiede il nodo <code>camera</code> nelle regole del database.</li>
+  <li>Nuova app Android <b>Pallino Cam</b> per le dirette dal telefono, con fascia e riepilogo del sito sopra il video, senza pubblicità né watermark.</li>
+  <li>Pallino Cam 0.6: <b>anteprima e stato del telefono</b> nel pannello 📺 Onda, <b>bolla</b> (raddrizza l'immagine se il telefono è storto), scelta della <b>qualità</b> (540p, 720p, 1080p), icone nuove. Richiede il nodo <code>telefono</code> nelle regole del database e un utente di Firebase per il telefono.</li>
+  <li>Pannello 📺 Onda: nuova sezione <b>📱 Telefono con Pallino Cam</b> per comandare il telefono dalla regia (microfono, immagine, overlay, zoom, fuoco, cambio fotocamera). Richiede il nodo <code>camera</code> nelle regole del database.</li>
 </ul>
 <h3>8 novembre 2026</h3>
 <ul>
   <li>Corretto: dopo aver cambiato data o ora di inizio in regia, il pulsante PUBBLICA restava arancione anche dopo la pubblicazione.</li>
   <li><b>Ora di inizio</b> della gara: si indica in Nuova gara (facoltativa) e si corregge in regia sotto il titolo, insieme alla data. Il pubblico vede “Inizio: giovedì 12 novembre · ore 20:30” sotto il titolo della gara in programma e l'ora nell'elenco delle gare. L'overlay non cambia.</li>
-  <li>Con la regia aperta lo schermo del telefono resta sempre acceso (anche nell'app Regia 2P), senza cambiare le impostazioni del telefono. Si spegne normalmente quando si passa a un'altra app.</li>
+  <li>Con la regia aperta lo schermo del telefono resta sempre acceso (anche nell'app Pallino Regia), senza cambiare le impostazioni del telefono. Si spegne normalmente quando si passa a un'altra app.</li>
   <li>La fascia (overlay e mini-overlay) non alterna più da sola gli incontri in corso: resta sull'ultimo messo in corso e si cambia dalla regia con F. La rotazione automatica resta disponibile aggiungendo <code>&amp;rot</code> all'indirizzo.</li>
   <li>Anagrafica: filtro per campionato nella scheda Squadre; logo e foto si possono <b>incollare</b> da un'immagine copiata (<kbd>Ctrl</kbd>+<kbd>V</kbd> o 📋 Incolla).</li>
   <li>Una squadra può schierare anche giocatori iscritti ad altri circoli: si aggiungono dalla scheda della squadra o da quella del giocatore.</li>
   <li><b>Circoli e squadre separati</b>: il giocatore ha un circolo (che rappresenta nelle gare singole e a coppie) e, se li gioca, una o più squadre dei campionati, che possono avere il nome di uno sponsor. Nuove schede Circoli e Squadre in anagrafica, scelta della nostra squadra in Nuova gara, colonne Circolo e Squadre nell'import. Il primo passo è il pulsante “Separa circoli e squadre” in anagrafica.</li>
-  <li>Nuova app <b>Regia 2P</b> “solo regia”, da installare da <code>biliardo2p.github.io/regia/</code>: resta sempre in regia anche se si aprono pagine pubbliche in Chrome, e alla riapertura riprende l'ultima gara. La vecchia va disinstallata.</li>
+  <li>Nuova app <b>Pallino Regia</b> “solo regia”, da installare da <code>pallinolive.github.io/regia/</code>: resta sempre in regia anche se si aprono pagine pubbliche in Chrome, e alla riapertura riprende l'ultima gara. La vecchia va disinstallata.</li>
 </ul>
 <h3>7 novembre 2026</h3>
 <ul>
@@ -697,13 +717,12 @@ assente
   <li>Numero del biliardo per gli incontri in corso, sul sito e nell'overlay.</li>
   <li>Partite singole: per seguire uno o pochi incontri di un torneo senza tabellone.</li>
   <li>Visibilità delle gare: Pubblica, Solo con il link, Prova; possibilità di escludere una gara dalle statistiche.</li>
-  <li>Si può installare il sito come app sul telefono (icone “Live 2P” e “Regia 2P”). Facoltativo: il link resta quello di sempre.</li>
+  <li>Si può installare il sito come app sul telefono (icone “Pallino Live” e “Pallino Regia”). Facoltativo: il link resta quello di sempre.</li>
   <li>Il manuale ha le immagini delle schermate principali.</li>
   <li>L'app è divisa in più file (grafica, regole di gioco, regia, anagrafica…) per rendere più sicure le modifiche future. Per chi la usa non cambia nulla.</li>
 </ul>
 <h3>3 novembre 2026</h3>
 <ul>
-  <li>Nuovo indirizzo: <b>biliardo2p.github.io</b>, sull'account GitHub del circolo. I vecchi link portano al nuovo indirizzo.</li>
   <li>Schede pubbliche dei giocatori con statistiche e cronologia; nomi cliccabili nelle pagine delle gare.</li>
   <li>Controllo nomi: collegamento all'anagrafica dei nomi delle gare già giocate.</li>
   <li>Questo manuale.</li>
@@ -724,7 +743,7 @@ assente
 </section>
 </main>
 
-<footer>Biliardo Seconda Passione · Bologna · Tabellone Live</footer>
+<footer>Pallino Live · <a href="manuale-cam.html">Manuale di Pallino Cam</a></footer>
 </div>
 <a class="top" href="#inizio" aria-label="Torna su">↑</a>
 </body>
