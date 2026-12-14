@@ -3,17 +3,17 @@
     ".read": false,
     ".write": false,
 
-    "gare":     { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "indice":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "storia":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "giocatori":{ ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "squadre":  { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "circoli":  { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "onda":     { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
-    "camera":   { ".read": true, ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'" },
+    "gare":     { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "indice":   { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "storia":   { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "giocatori":{ ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "squadre":  { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "circoli":  { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "onda":     { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
+    "camera":   { ".read": true, ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'" },
     "org": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'",
+      ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'",
       ".validate": "newData.hasChild('csb')",
       "csb":   { ".validate": "newData.isString() && newData.val().length < 60" },
       "sigla": { ".validate": "newData.isString() && newData.val().length < 60" },
@@ -23,7 +23,7 @@
     "foto": {
       ".read": true,
       "$giocatore": {
-        ".write": "auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'",
+        ".write": "auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'",
         ".validate": "newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 400000"
       }
     },
@@ -56,7 +56,7 @@
       ".read": true,
       "$gara": {
         ".write": true,
-        ".validate": "$gara.length < 200 && newData.isNumber() && (!data.exists() || newData.val() === data.val() + 1 || (auth != null && auth.uid === 'wp9c4cac69e2c1hPXqsNfojQIH82'))"
+        ".validate": "$gara.length < 200 && newData.isNumber() && (!data.exists() || newData.val() === data.val() + 1 || (auth != null && auth.uid === 'fKvsHnho0gQxIefcnHhX6AOYJLG3'))"
       }
     }
   }

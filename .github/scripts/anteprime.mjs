@@ -6,8 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const DB = "https://eg-biliardo-live-default-rtdb.europe-west1.firebasedatabase.app";
-const SITO = "https://pallinolive.github.io/";
+const DB = "https://pallino-live-default-rtdb.europe-west1.firebasedatabase.app";
+const SITO = "https://live.pallino.org/";
 const IMG = SITO + "img/icona-512.png";
 const PRODOTTO = "Pallino Live";
 let NOME_SITO = PRODOTTO;   /* "Pallino Live · <circolo di riferimento>" se in regia è scelto un circolo (nodo org) */
