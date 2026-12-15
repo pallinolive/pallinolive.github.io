@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pallino Cam · la diretta del biliardo dallo smartphone</title>
+<meta name="description" content="Pallino Cam: app Android per trasmettere in diretta dalla fotocamera del telefono su YouTube, Facebook o qualsiasi server RTMP, con punteggi e loghi sopra il video. Scarica l'ultima versione.">
+<meta property="og:title" content="Pallino Cam">
+<meta property="og:description" content="La diretta del biliardo dallo smartphone">
+<meta property="og:image" content="https://pallino.org/cam/poster.jpg">
+<meta property="og:url" content="https://pallino.org/cam/">
+<meta name="theme-color" content="#070d18">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icona-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/stile.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/img/pallino.svg" alt=""><b>Pallino</b></a>
+  <nav><a href="/">Home</a><a href="https://live.pallino.org/demo/">Demo di Pallino Live</a><a href="https://live.pallino.org/manuale-cam.html">Manuale</a></nav></header>
+
+<section class="hero">
+  <div class="lead"><img src="/img/pallino-cam.svg" alt=""><h1 style="margin:0">Pallino <span>Cam</span></h1></div>
+  <p class="sub">La diretta del biliardo dallo smartphone: il telefono diventa una telecamera e manda il video su YouTube, Facebook o qualsiasi server RTMP, con punteggi, loghi e scritte sopra l'immagine.</p>
+  <div class="video">
+    <video id="v" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-label="Presentazione di Pallino Cam">
+      <source src="pallino-cam-720.mp4" type="video/mp4" media="(max-width: 820px)">
+      <source src="pallino-cam.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<section class="dl" id="scarica">
+  <div class="box">
+    <h2>Scarica l'app</h2>
+    <p class="ver">Ultima versione <b id="ver">26.17.4</b><br><span id="verinfo">pubblicata il 14 dicembre 2026 · 9,4 MB</span></p>
+    <div class="cta" style="justify-content:flex-start;margin:0 0 6px">
+      <a class="btn p" id="apk" href="https://github.com/pallinolive/pallino-cam/releases/download/v26.17.4/PallinoCam-26.17.4.apk">Scarica l'APK ›</a>
+      <a class="btn s" href="https://github.com/pallinolive/pallino-cam/releases">Tutte le versioni</a>
+    </div>
+    <p class="small">Per Android 7 o successivo. Pallino Cam non è sul Play Store: si installa dal file APK.</p>
+  </div>
+  <div class="box">
+    <h2>Come si installa</h2>
+    <ol>
+      <li>Dal telefono tocca <b>Scarica l'APK</b>.</li>
+      <li>Apri il file scaricato. La prima volta Android chiede di consentire l'installazione di app sconosciute: consenti, poi premi <b>Installa</b>.</li>
+      <li>Al primo avvio concedi fotocamera e microfono.</li>
+    </ol>
+    <p class="small">Per aggiornare basta installare la versione nuova sopra quella vecchia: le impostazioni restano. <a href="https://live.pallino.org/manuale-cam.html">Tutti i dettagli nel manuale ›</a></p>
+  </div>
+</section>
+
+<h2 class="sez">Cosa fa</h2>
+<p class="sez">Funziona da sola, oppure insieme a Pallino Live per avere i punteggi delle gare sopra il video.</p>
+<section class="feat">
+  <div class="app"><div class="ico">📡</div><h3>Diretta dove vuoi</h3>
+    <p>YouTube, Facebook (anche con la diretta creata da sola con un tocco) o qualsiasi servizio RTMP e RTMPS, come Twitch o un server tuo. Senza pubblicità né watermark.</p></div>
+  <div class="app"><div class="ico">🏷</div><h3>Widget e scene</h3>
+    <p>Pagine web e immagini sopra il video: punteggi, loghi, sponsor, scritte. Ognuna si trascina e si ridimensiona sull'anteprima; due scene da alternare con un tocco.</p></div>
+  <div class="app"><div class="ico">🎯</div><h3>Inquadratura curata</h3>
+    <p>Zoom, fuoco automatico o manuale, bolla che raddrizza l'immagine, esposizione bloccabile e anti-sfarfallio per le luci a 50 Hz.</p></div>
+  <div class="app"><div class="ico">📶</div><h3>Qualità a misura di rete</h3>
+    <p>540p, 720p o 1080p. Se la rete rallenta, la qualità scende da sola e la diretta non si blocca; se cade, l'app riprova.</p></div>
+  <div class="app"><div class="ico">🎛</div><h3>Comandata dalla regia</h3>
+    <p>Con Pallino Live, chi fa la regia da un PC o da un altro telefono accende overlay, microfono e immagine, regola zoom e fuoco, avvia e ferma la diretta, e vede l'anteprima.</p></div>
+  <div class="app"><div class="ico">🔋</div><h3>Pensata per durare</h3>
+    <p>Lo schermo resta acceso per non perdere la fotocamera; in diretta il risparmio schermo abbassa la luminosità e nasconde i comandi.</p></div>
+</section>
+
+<section class="dl">
+  <div class="box">
+    <h2>Con Pallino Live</h2>
+    <p class="ver" style="font-size:20px;line-height:1.35;font-weight:500;color:#c9d1dd">Le pagine pronte di Pallino Live (fascia dell'incontro in corso, riepilogo della gara, tabellone) diventano widget che si aggiornano da soli quando la regia segna i punti, e seguono la gara aperta in regia.</p>
+    <div class="cta" style="justify-content:flex-start;margin:0"><a class="btn s" href="/">Scopri Pallino Live ›</a></div>
+  </div>
+  <div class="box news">
+    <h2>Novità</h2>
+    <h3>26.17 · dicembre 2026</h3>
+    <ul>
+      <li>Widget e scene: quanti widget vuoi, ognuno posizionato e dimensionato sopra la ripresa; due scene da alternare con 🏷 o dalla regia.</li>
+      <li>Anteprima nella forma del video (16:9): quello che vedi è quello che va in diretta.</li>
+      <li>Nuova scheda Info con versione, manuale, autore, licenza e privacy.</li>
+    </ul>
+    <h3>26.16 · dicembre 2026</h3>
+    <ul><li>Gli overlay seguono la gara aperta nella regia di Pallino Live. Icona nuova.</li></ul>
+  </div>
+</section>
+
+<footer><a href="/" style="text-decoration:none">Pallino</a> · pallino.org/cam</footer>
+</div>
+<script>
+const v=document.getElementById("v");
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) v.play().catch(()=>{}); });
+/* ultima versione letta da GitHub; se non risponde restano i dati scritti sopra */
+fetch("https://api.github.com/repos/pallinolive/pallino-cam/releases/latest").then(r=>r.ok?r.json():null).then(j=>{
+  if(!j || !j.tag_name) return;
+  const apk=(j.assets||[]).find(a=>/\.apk$/i.test(a.name)); if(!apk) return;
+  const d=new Date(j.published_at), mb=(apk.size/1048576).toFixed(1).replace(".",",");
+  document.getElementById("ver").textContent=j.tag_name.replace(/^v/,"");
+  document.getElementById("verinfo").textContent="pubblicata il "+d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})+" · "+mb+" MB";
+  document.getElementById("apk").href=apk.browser_download_url;
+}).catch(()=>{});
+</script>
+</body>
+</html>
