@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pallino Live · risultati in diretta e regia per il biliardo</title>
+<meta name="description" content="Pallino Live: risultati in diretta delle gare di biliardo, regia dal PC o dal telefono, tornei con batterie e tabellone, statistiche dei giocatori e overlay per le dirette video.">
+<meta property="og:title" content="Pallino Live">
+<meta property="og:description" content="Risultati in diretta, regia e dirette video per il biliardo">
+<meta property="og:image" content="https://pallino.org/poster.jpg">
+<meta property="og:url" content="https://pallino.org/live/">
+<meta name="theme-color" content="#070d18">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icona-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/stile.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/img/pallino.svg" alt=""><b>Pallino</b></a>
+  <nav><a href="/">Home</a><a href="/cam/">Pallino Cam</a><a href="https://live.pallino.org/manuale.html">Manuale</a><a href="/contatti/">Contatti</a></nav></header>
+
+<section class="hero">
+  <div class="lead"><img src="/img/pallino.svg" alt="" style="height:70px"><h1 style="margin:0">Pallino <span>Live</span></h1></div>
+  <p class="sub">I risultati delle gare del tuo circolo in diretta, su qualsiasi telefono. Chi fa la regia segna i punti, il pubblico li vede subito, e la grafica è pronta per le dirette video.</p>
+  <div class="video">
+    <video id="v" autoplay muted loop playsinline preload="auto" poster="/poster.jpg" aria-label="Presentazione di Pallino Live">
+      <source src="/pallino-presentazione-720.mp4" type="video/mp4" media="(max-width: 820px)">
+      <source src="/pallino-presentazione.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="cta">
+    <a class="btn p" href="https://live.pallino.org/demo/">Prova la demo ›</a>
+    <a class="btn s" href="https://live.pallino.org/manuale.html">Leggi il manuale</a>
+  </div>
+  <p class="note">La demo usa un circolo inventato, il Circolo Biliardo Aurora. Non serve installare niente: è una pagina web.</p>
+</section>
+
+<h2 class="sez">Come funziona</h2>
+<p class="sez">Tre persone, un solo sistema: tutto si aggiorna in tempo reale.</p>
+<section class="steps">
+  <div class="app"><b>1</b><h3>La regia segna</h3>
+    <p>Dal PC o dal telefono, con l'app Pallino Regia: un tocco sul punteggio, i punti del tiro, poi Pubblica.</p></div>
+  <div class="app"><b>2</b><h3>Il pubblico guarda</h3>
+    <p>Un link fisso da mettere su WhatsApp, Facebook o in un QR code apre sempre la gara in corso, aggiornata da sola.</p></div>
+  <div class="app"><b>3</b><h3>La diretta va in onda</h3>
+    <p>Tabellone, fascia e riepilogo in sovrimpressione per OBS o per Pallino Cam, sempre con i punteggi giusti.</p></div>
+</section>
+
+<h2 class="sez">Come si vede</h2>
+<p class="sez">Schermate della demo, sul telefono.</p>
+<section class="gal">
+  <figure><img src="img/elenco.webp" alt="Elenco delle gare" loading="lazy"><figcaption>Elenco delle gare</figcaption></figure>
+  <figure><img src="img/gara-telefono.webp" alt="Gara a squadre in diretta" loading="lazy"><figcaption>Gara in diretta</figcaption></figure>
+  <figure><img src="img/regia-tastierino.webp" alt="Regia dal telefono" loading="lazy"><figcaption>Regia dal telefono</figcaption></figure>
+  <figure><img src="img/giocatore.webp" alt="Scheda di un giocatore" loading="lazy"><figcaption>Scheda del giocatore</figcaption></figure>
+</section>
+
+<h2 class="sez">Cosa fa</h2>
+<p class="sez">Pensato per il biliardo a birilli: 5 birilli, Italiana, Goriziana, Filotto 60.</p>
+<section class="feat">
+  <div class="app"><div class="ico">🏆</div><h3>Tutte le gare</h3>
+    <p>Campionati a squadre con i loro regolamenti, partite singole, coppie e staffette, gare a più set, in casa e in trasferta.</p></div>
+  <div class="app"><div class="ico">🗂</div><h3>Tornei e tabelloni</h3>
+    <p>Batterie e finali, tabellone a eliminazione che avanza da solo, incontri seguiti in diretta accanto al tabellone.</p></div>
+  <div class="app"><div class="ico">🎛</div><h3>Regia semplice</h3>
+    <p>Tastierino per i punti, annulla, stati della gara, visibilità pubblica, solo con il link o di prova. L'app Pallino Regia tiene lo schermo acceso.</p></div>
+  <div class="app"><div class="ico">📈</div><h3>Andamento e set</h3>
+    <p>Per ogni incontro il grafico del punteggio nel tempo e i parziali dei set; il pubblico vede quante persone stanno guardando.</p></div>
+  <div class="app"><div class="ico">👥</div><h3>Giocatori e statistiche</h3>
+    <p>Anagrafica di giocatori, circoli e squadre; per ogni giocatore vittorie, specialità e cronologia di tutte le partite.</p></div>
+  <div class="app"><div class="ico">🎥</div><h3>Dirette video</h3>
+    <p>Overlay pronti per OBS e per Pallino Cam, comandati dal pannello Onda della regia: tabellone, fascia, riepilogo, incontro in primo piano.</p></div>
+</section>
+
+<section class="dl">
+  <div class="box">
+    <h2>Per il tuo circolo</h2>
+    <p class="ver" style="font-size:20px;line-height:1.35;font-weight:500;color:#c9d1dd">Ogni circolo ha la sua installazione di Pallino Live, con il suo indirizzo, il suo logo, i suoi giocatori e le sue gare. Il pubblico non deve installare nulla: basta un link.</p>
+    <div class="cta" style="justify-content:flex-start;margin:0"><a class="btn p" href="/contatti/">Contattaci ›</a></div>
+  </div>
+  <div class="box">
+    <h2>Con Pallino Cam</h2>
+    <p class="ver" style="font-size:20px;line-height:1.35;font-weight:500;color:#c9d1dd">L'app Android che trasforma il telefono in una telecamera: va in diretta su YouTube o Facebook e mette i punteggi di Pallino Live sopra il video. La regia la comanda a distanza.</p>
+    <div class="cta" style="justify-content:flex-start;margin:0"><a class="btn s" href="/cam/">Scopri Pallino Cam ›</a></div>
+  </div>
+</section>
+
+<footer><a href="/" style="text-decoration:none">Pallino</a> · <a href="/contatti/" style="text-decoration:none">Contatti</a> · pallino.org/live</footer>
+</div>
+<script>
+const v=document.getElementById("v");
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) v.play().catch(()=>{}); });
+</script>
+</body>
+</html>

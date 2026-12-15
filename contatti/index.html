@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contatti · Pallino</title>
+<meta name="description" content="Scrivi a Pallino per informazioni su Pallino Live e Pallino Cam, o per attivare Pallino Live per il tuo circolo di biliardo.">
+<meta name="theme-color" content="#070d18">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/icona-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/stile.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="/img/pallino.svg" alt=""><b>Pallino</b></a>
+  <nav><a href="/">Home</a><a href="/live/">Pallino Live</a><a href="/cam/">Pallino Cam</a></nav></header>
+
+<section class="hero">
+  <h1>Scrivici</h1>
+  <p class="sub">Vuoi Pallino Live per il tuo circolo, hai una domanda su Pallino Cam o un'idea per migliorarle? Rispondiamo volentieri.</p>
+</section>
+
+<section class="dl" style="margin-top:20px">
+  <div class="box">
+    <form class="contatti" id="f" method="post" action="invia.php">
+      <label>Nome<input name="nome" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+      <label>Circolo (facoltativo)<input name="circolo" maxlength="150"></label>
+      <label>Argomento
+        <select name="argomento">
+          <option>Pallino Live per il mio circolo</option>
+          <option>Pallino Cam</option>
+          <option>Domanda o segnalazione</option>
+          <option>Altro</option>
+        </select></label>
+      <label>Messaggio<textarea name="messaggio" required maxlength="5000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Lascia vuoto<input name="sito" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="t" id="t">
+      <div class="esito" id="esito" role="status"></div>
+      <button class="btn p" type="submit" id="invia">Invia il messaggio ›</button>
+      <p class="small" style="margin:0">Usiamo i tuoi dati solo per risponderti.</p>
+    </form>
+  </div>
+  <div class="box">
+    <h2>Email</h2>
+    <p class="ver" style="font-size:22px"><a href="mailto:info@pallino.org" style="color:#ff6b7d;font-family:Fredoka;font-weight:500;font-size:28px;text-decoration:none">info@pallino.org</a></p>
+    <h2 style="margin-top:26px">Prima di scrivere</h2>
+    <p class="ver" style="font-size:20px;line-height:1.35;font-weight:500;color:#c9d1dd">Molte risposte sono già nei manuali:</p>
+    <div class="cta" style="justify-content:flex-start;margin:0">
+      <a class="btn s" href="https://live.pallino.org/manuale.html">Manuale di Pallino Live</a>
+      <a class="btn s" href="https://live.pallino.org/manuale-cam.html">Manuale di Pallino Cam</a>
+    </div>
+  </div>
+</section>
+
+<footer><a href="/" style="text-decoration:none">Pallino</a> · pallino.org/contatti</footer>
+</div>
+<script>
+document.getElementById("t").value = Date.now();
+if(/inviato=1/.test(location.search)){const e=document.getElementById("esito");e.className="esito ok";e.textContent="Grazie! Il messaggio è arrivato.";}
+if(/errore=1/.test(location.search)){const e=document.getElementById("esito");e.className="esito err";e.textContent="Il messaggio non è partito: riprova o scrivi a info@pallino.org.";}
+const f=document.getElementById("f"), es=document.getElementById("esito"), bt=document.getElementById("invia");
+f.addEventListener("submit", async e=>{
+  e.preventDefault(); bt.disabled=true; es.className="esito"; es.textContent="";
+  try{
+    const r=await fetch("invia.php",{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}});
+    const j=await r.json().catch(()=>({ok:false}));
+    if(j.ok){ es.className="esito ok"; es.textContent="Grazie! Il messaggio è arrivato: ti risponderemo all'indirizzo che hai scritto."; f.reset(); document.getElementById("t").value=Date.now(); }
+    else { es.className="esito err"; es.textContent=j.errore || "Il messaggio non è partito. Riprova, oppure scrivi a info@pallino.org."; }
+  }catch(err){ es.className="esito err"; es.textContent="Il messaggio non è partito. Controlla la connessione o scrivi a info@pallino.org."; }
+  bt.disabled=false;
+});
+</script>
+</body>
+</html>
