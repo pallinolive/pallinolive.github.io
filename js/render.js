@@ -19,7 +19,7 @@ function regiaHomeHTML(idx){
   const opts = Object.entries(FORMULE).filter(([k,f])=>!f.vecchia).map(([k,f])=>`<option value="${k}">${esc(f.nome)}</option>`).join("");
   const neu = !CLUBCSB;   /* sito neutrale (nessun circolo di riferimento): squadra di casa e ospite, niente "noi" */
   return `<main class="wrap"><div class="top"><div><div class="comp">Regia tabellone</div><div class="sub">${esc(session && session.email || "")}</div></div>
-      <div class="rtop"><a class="ghost" href="manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a>${window.top===window ? `<a class="ghost" href="regia/" title="Apri la regia come app a sé (Pallino Regia): dal menu del browser, Installa app / Aggiungi a schermata Home">📲 App della regia</a>` : ""}<button class="ghost" id="logout">Esci</button></div></div>
+      <div class="rtop"><a class="ghost" href="${RADICE}manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a>${window.top===window ? `<a class="ghost" href="regia/" title="Apri la regia come app a sé (Pallino Regia): dal menu del browser, Installa app / Aggiungi a schermata Home">📲 App della regia</a>` : ""}<button class="ghost" id="logout">Esci</button></div></div>
     <form id="newgara" class="panel grid${ngOpen ? "" : " chiuso"}">
       <h2><button type="button" class="ngtog" id="ng-tog" aria-expanded="${ngOpen}" aria-controls="newgara">Nuova gara<span class="ngi" aria-hidden="true">${ngOpen ? "−" : "+"}</span></button></h2>
       <label for="ng-f">Competizione</label><select id="ng-f">${opts}</select>
@@ -159,7 +159,7 @@ function render(){
         e.textContent = a[k]; setTimeout(()=>{ if(e.isConnected){ e.textContent = b[k]; e.classList.add("bump"); } }, 2600); }); }
     prev = clone(S);
   }
-  else if(mode==="list") app.innerHTML = `<main class="wrap"><div class="top"><div><div class="comp">${esc(siteName())}</div><div class="sub">Risultati in diretta</div></div><a class="lk" href="?giocatori">👥 Giocatori</a></div>${liveBtnHTML(INDEX)}${listHTML(INDEX,false)}${footHTML(' · <a href="manuale.html">Manuale</a>')}</main>`;
+  else if(mode==="list") app.innerHTML = `<main class="wrap"><div class="top"><div><div class="comp">${esc(siteName())}</div><div class="sub">Risultati in diretta</div></div><a class="lk" href="?giocatori">👥 Giocatori</a></div>${liveBtnHTML(INDEX)}${listHTML(INDEX,false)}${footHTML(` · <a href="${RADICE}manuale.html">Manuale</a>`)}</main>`;
   else if(mode==="overlay"){ ovRender(); return; }
   else if(mode==="gioc") app.innerHTML = giocHTML();
   else if(mode==="giocs") app.innerHTML = giocsHTML();
@@ -192,7 +192,7 @@ function renderBar(){
     <button class="x" data-r="end">${S.stato==="finita"?"Riapri gara":"Termina gara"}</button>
     ${S.stato==="live" ? `<button data-r="prog" class="x ${Date.now()-armP<4000?"arm":""}" title="Torna a In programma: azzera punteggi e cronologia">${Date.now()-armP<4000?"Conferma: in programma":"Rimetti in programma"}</button>` : ""}
     <button data-r="reset" class="x ${Date.now()-armT<4000?"arm":""}">${Date.now()-armT<4000?"Conferma: azzera":"Azzera punteggi"}</button>
-    <a class="rlink" href="?regia">Tutte le gare</a> <a class="rlink" href="manuale.html" target="_blank" rel="noopener">Manuale</a>
+    <a class="rlink" href="?regia">Tutte le gare</a> <a class="rlink" href="${RADICE}manuale.html" target="_blank" rel="noopener">Manuale</a>
     <span class="tip">Link per il pubblico: <span class="url" id="puburl">${esc(pub || "?gara="+GARA)}</span> <button data-r="copy">Copia</button> · link fisso per tutte le dirette: <span class="url">${esc(pageURL("?live") || "?live")}</span><br>
     Clic su un punteggio: scrivi i punti del tiro e Invio (si sommano); − Togli / = Totale per togliere o correggere (da tastiera anche -2, =150). 📈 nell'incontro: andamento. Numero dell'incontro o tasti 1–${S.matches.length}: in corso. ${isTorneo() ? "Incontri…: turni e giocatori del torneo." : "Doppio clic sul logo ospite per caricarne uno."} Ctrl+Z annulla.</span>`;
 }

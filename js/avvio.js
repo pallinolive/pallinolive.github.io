@@ -20,8 +20,8 @@ function trackPresence(){
       if(s.val()) me.onDisconnect().remove().then(()=>{ diag("onDisconnect ok"); return me.set(firebase.database.ServerValue.TIMESTAMP); }).then(()=>diag("segnalino scritto ✓ (" + me.key + ")"))
         .catch(e=>{ diag("ERRORE: " + ((e && (e.code || e.message)) || e)); console.warn("Spettatori: segnalino non scritto", GARA.length, e && e.code); });
     });
-    let seen = false; try{ seen = sessionStorage.getItem("pallino_visto_" + GARA)==="1"; }catch(e){}
-    if(!seen){ db.ref("visite/" + GARA).transaction(v=>(v||0)+1).catch(e=>console.warn("Visite: contatore non aggiornato", e && e.code)); try{ sessionStorage.setItem("pallino_visto_" + GARA, "1"); }catch(e){} }
+    let seen = false; try{ seen = sessionStorage.getItem(CHIAVE("pallino_visto_" + GARA))==="1"; }catch(e){}
+    if(!seen){ db.ref("visite/" + GARA).transaction(v=>(v||0)+1).catch(e=>console.warn("Visite: contatore non aggiornato", e && e.code)); try{ sessionStorage.setItem(CHIAVE("pallino_visto_" + GARA), "1"); }catch(e){} }
   }
   list.on("value", s=>{ viewers = s.numChildren(); diag("spettatori letti: " + viewers); paintViewers(); }, e=>diag("ERRORE lettura: " + (e && (e.code || e.message))));
   if(REGIA) db.ref("visite/" + GARA).on("value", s=>{ visits = +s.val()||0; paintViewers(); }, ()=>{});

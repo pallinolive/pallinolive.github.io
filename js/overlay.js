@@ -24,7 +24,7 @@ function ovView(o){ if(OVFISSO) return OVMINI ? "fascia" : OVRIEP ? "board" : (o
   return o.v==="fascia" ? "fascia" : "board"; }
 function ovStart(){
   mode = "overlay"; document.body.classList.add("ovm"); document.title = "Overlay · " + PRODOTTO.nome;
-  document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>{ const h = l.getAttribute("href") || ""; if(/^css\//.test(h) && !/overlay\.css/.test(h)) l.disabled = true; });
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(l=>{ const h = l.getAttribute("href") || ""; if(/(^|\/)css\//.test(h) && !/overlay\.css/.test(h)) l.disabled = true; });
   watchAnag();
   if(GARA) ovFollow(GARA); else ovAuto();
   addEventListener("resize", ovScale); setInterval(ovTick, 1000);
@@ -346,17 +346,17 @@ function ondaPaint(){
     ${ondaErr ? `<p class="err">${esc(ondaErr)}</p>` : ""}`;
 }
 /* schede del pannello Onda (dal 23/11/2026): Overlay, Telefono, Diretta, Link; l'ultima scelta resta nel browser */
-let ondaTab = (()=>{ try{ return localStorage.getItem("onda2p.tab") || "ovl"; }catch(e){ return "ovl"; } })();
+let ondaTab = (()=>{ try{ return localStorage.getItem(CHIAVE("onda2p.tab")) || "ovl"; }catch(e){ return "ovl"; } })();
 const ondaTabOk = () => ["ovl","tel","dir","lnk"].includes(ondaTab) ? ondaTab : "ovl";
 /* anteprima accendibile/spegnibile (dal 01/12/2026, "onda2p.anteprima"): spenta, la regia non scrive camera/guarda,
    il telefono smette di mandare la foto (entro 40 s) e si legge solo telefono/stato */
-let telAnt = (()=>{ try{ return localStorage.getItem("onda2p.anteprima")!=="0"; }catch(e){ return true; } })();
+let telAnt = (()=>{ try{ return localStorage.getItem(CHIAVE("onda2p.anteprima"))!=="0"; }catch(e){ return true; } })();
 const ondaFoto = () => telAnt && ["tel","dir"].includes(ondaTabOk());   /* l'anteprima del telefono serve solo in queste due schede */
-function telSetAnt(on){ telAnt = on; try{ localStorage.setItem("onda2p.anteprima", on ? "1" : "0"); }catch(e){}
+function telSetAnt(on){ telAnt = on; try{ localStorage.setItem(CHIAVE("onda2p.anteprima"), on ? "1" : "0"); }catch(e){}
   if(!on && TEL) TEL = {stato: TEL.stato};
   telFirma = ""; ondaPaint(); setFlash(on ? "Anteprima del telefono accesa" : "Anteprima spenta: il telefono smette di mandare la foto");
   if(ondaFoto()){ telGuarda = 0; telTick(); } }
-function ondaSetTab(t){ ondaTab = t; try{ localStorage.setItem("onda2p.tab", t); }catch(e){} ondaPaint();
+function ondaSetTab(t){ ondaTab = t; try{ localStorage.setItem(CHIAVE("onda2p.tab"), t); }catch(e){} ondaPaint();
   if(ondaFoto()){ telGuarda = 0; telTick(); } }
 /* bilia bianca dell'incontro in primo piano nella fascia (a sinistra) */
 function ondaBiancaHTML(){ const i = ovPrimo(), m = S.matches[i]; if(!m) return "";

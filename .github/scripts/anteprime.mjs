@@ -2,21 +2,22 @@
    Legge l'indice pubblico delle gare da Firebase e scrive una paginetta per gara in g/<codice>/index.html,
    con titolo, descrizione e immagine propri; chi apre la paginetta viene portato subito a ?gara=<codice>.
    Gira nell'azione di GitHub "Anteprime dei link" (.github/workflows/anteprime.yml).
-   Uso locale: node .github/scripts/anteprime.mjs [cartella del sito] [--file indice.json] [--oggi AAAA-MM-GG] */
+   Dal 15/12/2026 anche per le installazioni in sottocartella (istanze.json): <id>/g/<codice>/ dal loro progetto Firebase.
+   Uso locale: node .github/scripts/anteprime.mjs [cartella del sito] [--file indice.json] [--oggi AAAA-MM-GG]
+   (con --file solo la copia principale) */
 import fs from "node:fs";
 import path from "node:path";
 
-const DB = "https://pallino-live-default-rtdb.europe-west1.firebasedatabase.app";
-const SITO = "https://live.pallino.org/";
-const IMG = SITO + "img/icona-512.png";
-const PRODOTTO = "Pallino Live";
+const DB_PRINCIPALE = "https://pallino-live-default-rtdb.europe-west1.firebasedatabase.app";
+const SITO_PRINCIPALE = "https://live.pallino.org/";
+const IMG = SITO_PRINCIPALE + "img/icona-512.png";
+let DB = DB_PRINCIPALE, SITO = SITO_PRINCIPALE, PRODOTTO = "Pallino Live";
 let NOME_SITO = PRODOTTO;   /* "Pallino Live · <circolo di riferimento>" se in regia è scelto un circolo (nodo org) */
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); if(i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
 const FILE = opt("--file"), OGGI = opt("--oggi") || new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Rome"});
 const ROOT = path.resolve(args[0] || ".");
-const OUT = path.join(ROOT, "g");
 
 const okData = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ""));
 const okOra = o => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(o || ""));
@@ -104,6 +105,7 @@ async function leggiNomeSito(){
     return typeof n === "string" && n.trim() ? `${PRODOTTO} · ${n.trim()}` : PRODOTTO;
   }catch(e){ return PRODOTTO; }
 }
+async function genera(OUT){
 NOME_SITO = await leggiNomeSito();
 const indice = await leggiIndice();
 /* per sicurezza: con una risposta vuota o strana non si cancella nulla */
@@ -129,4 +131,19 @@ for(const [id, html] of voluti){
 for(const d of fs.readdirSync(OUT, {withFileTypes: true})){
   if(d.isDirectory() && !voluti.has(d.name)){ fs.rmSync(path.join(OUT, d.name), {recursive: true, force: true}); tolte++; }
 }
-console.log(`Gare nell'indice: ${Object.keys(indice).length} · paginette: ${voluti.size} · aggiornate: ${scritte} · tolte: ${tolte} · oggi: ${OGGI}`);
+console.log(`[${SITO}] gare nell'indice: ${Object.keys(indice).length} · paginette: ${voluti.size} · aggiornate: ${scritte} · tolte: ${tolte} · oggi: ${OGGI}`);
+}
+
+/* copia principale, poi le installazioni in sottocartella: un errore in una non ferma le altre */
+const copie = [{db: DB_PRINCIPALE, sito: SITO_PRINCIPALE, nome: "Pallino Live", out: path.join(ROOT, "g")}];
+if(!FILE){
+  let ist = [];
+  try{ ist = JSON.parse(fs.readFileSync(path.join(ROOT, "istanze.json"), "utf8")).istanze || []; }catch(e){ console.warn("istanze.json non letto:", e.message); }
+  for(const i of ist) copie.push({db: i.firebase.databaseURL, sito: `${SITO_PRINCIPALE}${i.id}/`, nome: i.nome || "Pallino Live", out: path.join(ROOT, i.id, "g")});
+}
+let errori = 0;
+for(const c of copie){
+  DB = c.db; SITO = c.sito; PRODOTTO = c.nome;
+  try{ await genera(c.out); }catch(e){ errori++; console.error(`[${c.sito}] ${e.message}`); }
+}
+if(errori === copie.length) process.exit(1);

@@ -10,6 +10,10 @@
 <script>
 (function(){
   var BASE = "/";   /* cartella del sito su GitHub Pages ("/" se il sito sta alla radice del dominio) */
+  /* installazioni in sottocartella (istanze.json): /<id>/... → /<id>/ (elenco aggiornato da .github/scripts/istanze.mjs) */
+  var ISTANZE = /*ISTANZE*/["demo"]/*FINE*/;
+  var s = location.pathname.slice(BASE.length).split("/")[0];
+  if(ISTANZE.indexOf(s) >= 0) BASE += s + "/";
   var m = location.pathname.match(/\/g\/([a-z0-9][a-z0-9-]*)\/?/i);
   location.replace(BASE + (m ? "?gara=" + m[1].toLowerCase() : location.search) + location.hash);
 })();

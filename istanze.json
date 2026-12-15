@@ -1,0 +1,18 @@
+{
+  "_nota": "Installazioni di Pallino Live in una sottocartella di live.pallino.org, ognuna con il suo progetto Firebase. Dopo una modifica, l'azione 'Istanze e anteprime' rigenera le cartelle (index.html, manifest, regia/, 404.html). La copia principale (cartella radice, progetto pallino-live) è configurata in js/config.js.",
+  "istanze": [
+    {
+      "id": "demo",
+      "nome": "Pallino Live Demo",
+      "firebase": {
+        "apiKey": "AIzaSyBiMtelGvrwcXXOf7aIky9CMNtUGkqrj4Q",
+        "authDomain": "pallino-demo.firebaseapp.com",
+        "databaseURL": "https://pallino-demo-default-rtdb.europe-west1.firebasedatabase.app",
+        "projectId": "pallino-demo",
+        "storageBucket": "pallino-demo.firebasestorage.app",
+        "messagingSenderId": "962549349115",
+        "appId": "1:962549349115:web:57993cdcd35a8a0a310e5e"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 # Anteprime dei link: ogni 15 minuti rigenera g/<codice>/index.html dall'indice delle gare in Firebase
-# e salva solo se qualcosa è cambiato. Si può lanciare anche a mano: Actions → "Anteprime dei link" → Run workflow.
+# e salva solo se qualcosa è cambiato. Dal 15/12/2026 rigenera anche le installazioni in sottocartella (istanze.json →
+# <id>/index.html, <id>/regia/, <id>/g/): parte da sola anche quando cambiano index.html, la regia o istanze.json. Si può lanciare anche a mano: Actions → "Anteprime dei link" → Run workflow.
 # Per spegnerla: Actions → "Anteprime dei link" → ⋯ → Disable workflow (i link /g/ continuano a funzionare grazie a 404.html).
 name: Anteprime dei link
 
@@ -9,7 +10,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/scripts/anteprime.mjs", ".github/workflows/anteprime.yml"]
+    paths: [".github/scripts/**", ".github/workflows/anteprime.yml", "istanze.json", "index.html",
+            "manifest.webmanifest", "regia/index.html", "regia/manifest.webmanifest", "404.html"]
 
 permissions:
   contents: write
@@ -26,6 +28,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Installazioni in sottocartella
+        run: node .github/scripts/istanze.mjs .
+
       - name: Genera le paginette
         run: node .github/scripts/anteprime.mjs .
 
@@ -33,11 +38,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A g
+          git add -A .
           if git diff --cached --quiet; then echo "Nessun cambiamento"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Aggiorna le anteprime dei link"
+          git commit -q -m "Aggiorna installazioni e anteprime dei link"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
           # i push fatti dall'azione potrebbero non far ripartire GitHub Pages: lo si chiede esplicitamente

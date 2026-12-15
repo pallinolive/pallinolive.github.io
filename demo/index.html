@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- Pagina generata da .github/scripts/istanze.mjs a partire da quella della copia principale: non modificarla qui. -->
+<script>window.ISTANZA = {"id":"demo","nome":"Pallino Live Demo","url":"https://live.pallino.org/demo/","firebase":{"apiKey":"AIzaSyBiMtelGvrwcXXOf7aIky9CMNtUGkqrj4Q","authDomain":"pallino-demo.firebaseapp.com","databaseURL":"https://pallino-demo-default-rtdb.europe-west1.firebasedatabase.app","projectId":"pallino-demo","storageBucket":"pallino-demo.firebasestorage.app","messagingSenderId":"962549349115","appId":"1:962549349115:web:57993cdcd35a8a0a310e5e"}};</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pallino Live</title>
+<meta name="description" content="Pallino Live: risultati in diretta delle gare di biliardo">
+<link rel="icon" href="../img/favicon.png" id="favicon">
+<!-- app installabile (facoltativa): icona sulla schermata del telefono; il sito funziona uguale anche senza -->
+<link rel="manifest" href="manifest.webmanifest" id="manifest">
+<script>/* pagine di regia fuori dall'app solo regia: niente manifest, così il browser non propone di installare Pallino Live
+   (o una seconda app sullo stesso ambito, che Android rifiuta come "già installata"). La regia si installa da regia/ (pulsante in regia). */
+if(/[?&]regia(&|=|$)/.test(location.search) && window.top===window) document.getElementById("manifest").remove();</script>
+<meta name="theme-color" content="#070d18">
+<link rel="apple-touch-icon" href="../img/icona-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Pallino Live Demo">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Oswald:wght@600;700&display=swap">
+<link rel="stylesheet" href="../css/base.css?v=2026121501">
+<link rel="stylesheet" href="../css/elenco-regia.css?v=2026121501">
+<link rel="stylesheet" href="../css/torneo.css?v=2026121501">
+<link rel="stylesheet" href="../css/set-andamento.css?v=2026121501">
+<link rel="stylesheet" href="../css/anagrafica.css?v=2026121501">
+<link rel="stylesheet" href="../css/overlay.css?v=2026121501">
+</head>
+<body>
+<div id="app"></div>
+<div id="rbar"></div>
+<div id="kp" aria-hidden="true"><button data-k="add" class="add">+ Aggiungi</button><button data-k="sub">− Togli</button><button data-k="set">= Totale</button></div>
+<div id="edm" hidden><div class="bx" role="dialog" aria-modal="true" aria-label="Incontri del torneo">
+  <h3>Incontri del torneo</h3>
+  <div class="row"><label>Gioco<select id="ed-g"><option value="Singolo">Singoli</option><option value="Coppia">Coppie</option></select></label></div>
+  <div class="fbs" id="ed-fs"></div>
+  <button class="addf" data-e="addf">+ Altra formula (es. per la finale)</button>
+  <textarea id="ed-x" spellcheck="false" autocapitalize="characters" placeholder="# Batteria · Quarti di finale&#10;Galli - Rossi&#10;Tamburini - Bianchi&#10;# Batteria · Semifinale&#10;? - ?&#10;# Finale&#10;? - ? | Finale"></textarea>
+  <p class="hint">Una riga <code># Nome del turno</code>, poi un incontro per riga: <code>Galli - Rossi</code> (coppie: <code>Galli / Tamburini - Rossi / Bianchi</code>).
+    Nomi ancora da decidere: <code>? - ?</code>. La prima formula vale per tutti gli incontri; per usarne un'altra in un incontro
+    scrivi in fondo alla riga il suo nome, per esempio <code>| Finale</code>.
+    Gli incontri compaiono nell'ordine scritto; i punteggi già inseriti restano se l'incontro resta nello stesso turno e posizione.</p>
+  <p class="err" id="ed-m"></p>
+  <div class="btns"><button class="ghost" data-e="no">Annulla</button><button data-e="ok">Applica</button></div>
+</div></div>
+<div id="tbm" hidden><div class="bx" role="dialog" aria-modal="true" aria-label="Batterie e finali">
+  <h3>Batterie e finali</h3>
+  <div class="row"><label>Gioco<select id="tb-g"><option value="Singolo">Singoli</option><option value="Coppia">Coppie</option></select></label></div>
+  <div class="fbs" id="tb-fs"></div>
+  <button class="addf" data-t="addf">+ Altra formula (es. per la finale)</button>
+  <h4>Batterie</h4>
+  <textarea id="tb-x" spellcheck="false" placeholder="# Batteria 1 · mercoledì 28/10 ore 19:00&#10;Galli&#10;Rossi&#10;Tamburini&#10;assente&#10;…"></textarea>
+  <p class="hint">Una riga <code># nome della batteria</code> (con giorno e ora, se vuoi), poi gli 8 iscritti nell'ordine del sorteggio:
+    1° contro 2°, 3° contro 4°, 5° contro 6°, 7° contro 8°. Coppie: <code>Galli / Tamburini</code>.
+    Avversario non presente: <code>assente</code> (l'altro passa il turno). <code>?</code> o riga mancante = ancora da definire.</p>
+  <label class="tbnf"><input id="tb-nf" type="checkbox"> Senza finali: premi ai vincitori delle batterie (gironi)</label>
+  <p class="hint" id="tb-nfh" hidden>Il torneo finisce con le batterie: il vincitore di ogni batteria compare nel riquadro 🏆 della pagina. Togliendo la spunta le finali tornano con l'ordine proposto.</p>
+  <div id="tb-fin">
+  <h4>Finali</h4>
+  <textarea id="tb-y" spellcheck="false"></textarea>
+  <button class="addf" data-t="regen">Rigenera l'ordine proposto</button>
+  <p class="hint"><code>B3</code> = vincitore della 3ª batteria, <code>A1</code> = vincitore della 1ª partita dell'acqua.
+    Sotto <code># Partite dell'acqua</code> (se servono) e <code># Tabellone finale</code> un incontro per riga, nell'ordine del sorteggio;
+    i turni successivi si formano da soli. Con 12 batterie: 4 partite dell'acqua (8 giocatori) e 4 vincitori di batteria già nei quarti.</p>
+  </div>
+  <p class="err" id="tb-m"></p>
+  <div class="btns"><button class="ghost" data-t="no">Annulla</button><button data-t="ok">Applica</button></div>
+</div></div>
+<div id="ndm" hidden><div class="bx" role="dialog" aria-modal="true" aria-label="Incontro del tabellone"></div></div>
+<div id="trm" hidden><div class="bx" role="dialog" aria-modal="true" aria-label="Andamento dell'incontro"></div></div>
+<input id="logofile" type="file" accept="image/*" hidden>
+<div id="anm" hidden><div class="bx" role="dialog" aria-modal="true" aria-label="Scheda"></div></div>
+<input id="anlogo" type="file" accept="image/*" hidden>
+<input id="anfoto" type="file" accept="image/*" hidden>
+<div id="sug" hidden role="listbox" aria-label="Giocatori"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../js/config.js?v=2026121501"></script>
+<script src="../js/formule.js?v=2026121501"></script>
+<script src="../js/util.js?v=2026121501"></script>
+<script src="../js/gara.js?v=2026121501"></script>
+<script src="../js/dati.js?v=2026121501"></script>
+<script src="../js/vista-gara.js?v=2026121501"></script>
+<script src="../js/vista-elenco.js?v=2026121501"></script>
+<script src="../js/render.js?v=2026121501"></script>
+<script src="../js/interazioni.js?v=2026121501"></script>
+<script src="../js/anagrafica.js?v=2026121501"></script>
+<script src="../js/nomi.js?v=2026121501"></script>
+<script src="../js/controllo-nomi.js?v=2026121501"></script>
+<script src="../js/giocatori.js?v=2026121501"></script>
+<script src="../js/org.js?v=2026121501"></script>
+<script src="../js/overlay.js?v=2026121501"></script>
+<script src="../js/regia-barra.js?v=2026121501"></script>
+<script src="../js/avvio.js?v=2026121501"></script>
+
+</body>
+</html>
