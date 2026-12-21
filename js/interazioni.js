@@ -15,6 +15,7 @@ app.addEventListener("focusout", e=>{
   const txt = el.textContent.replace(/\s+/g," ").trim();
   if(el.dataset.cancel){ setTimeout(render); return; }
   if(el.dataset.bil!=null){ const m = S.matches[+el.dataset.bil], v = txt.slice(0, 6); if(m && (m.bil||"")!==v){ snapshot(); m.bil = v; } setTimeout(commit); }   /* numero del biliardo */
+  else if(el.dataset.rr!=null){ const v = txt.match(/^\d+$/) ? +txt : null; setTimeout(()=>{ if(v!==null) setRip(+el.dataset.rr, v); render(); }); }   /* riprese (Carambola) */
   else if(el.dataset.ed){ if(getP(el.dataset.ed)!==txt){ snapshot(); setP(el.dataset.ed, txt); } setTimeout(commit); }
   else if(el.dataset.ss){
     const [i,k,sd] = el.dataset.ss.split("."), v = entryValue(txt, scoreCur(el), el.dataset.mode || "add");
@@ -378,6 +379,8 @@ app.addEventListener("click", e=>{
     m.ch[k] = (m.ch[k] + 2) % (d.opts.length + 1) - 1; S = normalize(S); commit(); return; }
   const a = e.target.closest("[data-act]"), o = e.target.closest("[data-opt]"), el = e.target.closest("[contenteditable]");
   if(a){ toggleAct(+a.dataset.act); return; }
+  const tbb = e.target.closest("[data-tb]"); if(tbb){ const [ti, tk, ts] = tbb.dataset.tb.split("."); setTb(+ti, +tk, ts); return; }
+  const rp = e.target.closest("[data-rip]"); if(rp){ const m = S.matches[+rp.dataset.rip]; if(m && m.rr) setRip(+rp.dataset.rip, (m.rr[editSet(m)]||0) + 1); return; }
   if(o){ const m = S.matches[+o.dataset.opt]; snapshot(); m.opt = (m.opt+1) % m.opts.length; m.spec = m.opts[m.opt].spec; m.target = m.opts[m.opt].target; commit(); return; }
   if(e.target.closest("img[data-logo]")){ $("#logofile").click(); return; }
   if(el && wasFocused!==el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }

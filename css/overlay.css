@@ -323,3 +323,6 @@ body.ovm > *:not(#app){display:none!important}
 #ondap input[type=range]:disabled{opacity:.4}
 #ondap kbd{font:12px ui-monospace,Consolas,monospace;border:1px solid #3b4a63;border-bottom-width:2px;border-radius:3px;padding:0 4px}
 #rbar button.ondab.on{background:#f6c853;border-color:#f6c853;color:#1a1205}
+/* Carambola 3 sponde: riprese accanto alla specialità (dal 21/12/2026) */
+#ov .mid .s .rip{font-family:var(--fc);font-size:.72em;font-weight:700;letter-spacing:.1em;color:var(--mute);margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.25)}
+#ov .mid .s .rip b{font-family:var(--fh);color:#fff;font-size:1.25em;letter-spacing:0;margin-left:3px}

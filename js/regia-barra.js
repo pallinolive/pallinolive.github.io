@@ -41,5 +41,9 @@ document.addEventListener("keydown", e=>{
   else if(/^[1-9]$/.test(k) && +k<=S.matches.length){ toggleAct(+k-1); }
   else if(k==="0"){ snapshot(); S.inCorso = []; commit(); }
   else if(k==="p"){ publish(); }
+  else if(k==="r"){   /* Carambola: una ripresa in più all'incontro in corso (l'ultimo segnato, se più d'uno) */
+    const ic = (S.inCorso||[]).filter(i=>S.matches[i] && S.matches[i].rr && S.matches[i].car && S.matches[i].play>=0);
+    const i = ic.length ? ic[ic.length-1] : S.matches.findIndex(m=>m.rr && m.car && m.play>=0 && hasPts(m));
+    if(i>=0){ const m = S.matches[i]; setRip(i, (m.rr[editSet(m)]||0) + 1); } }
 });
 

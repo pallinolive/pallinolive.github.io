@@ -90,3 +90,16 @@
   #rbar.open .rlink{display:inline}
   #rbar.open .tip{display:block}
 }
+
+/* Carambola 3 sponde: riprese in testata ("Riprese 23 (50)"), nelle caselle dei set e nell'overlay (dal 21/12/2026) */
+.rip{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
+.rip b{color:var(--ink);font-family:var(--fh);font-size:17px;letter-spacing:0;min-width:1ch;text-align:center}
+.rip i{font-style:normal;color:var(--gold);letter-spacing:.04em}
+.rip.fine b,.rip.fine i{color:#ff8a65}
+.rip.ed b{border-bottom:1px dashed var(--line);padding:0 3px;cursor:text}
+.rip1{font:inherit;font-size:12px;letter-spacing:.04em;padding:1px 7px;margin-left:2px;border-radius:4px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer}
+.rip1:disabled{opacity:.4;cursor:default}
+.set .srip{font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:none}
+.rmd,.rtb{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--dim);white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
+.rmd b{color:var(--ink);font-size:14px;letter-spacing:.02em}
+.rtb .rip1.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}

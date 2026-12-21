@@ -45,8 +45,20 @@ function setsHTML(m, i){
                                      : `<span class="o${pick?" pick":""}"${pick}>${esc(d.spec)} <i>a ${d.target}</i></span>`;
     const val = sd => { const v = x[sd==="h"?0:1];
       return editor ? `<b class="${sd}" contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-ss="${i}.${k}.${sd}">${v}</b>` : `<b class="${sd}">${v}</b>`; };
-    return `<div class="set ${w ? "w"+w : ""} ${k===m.play ? "cur" : ""} ${skip ? "skip" : ""}"><em>${setLabel(k,n)}</em>${spec}<span class="r">${skip && !editor ? `<span class="ng">non giocato</span>` : val(SDS()[0]) + "<u>–</u>" + val(SDS()[1])}</span></div>`;
+    const rp = m.rr && isCar(d.spec) && (m.rr[k] || k===m.play) ? `<span class="srip">${m.rr[k]||0}${d.rip ? "/" + d.rip : ""} rip.</span>` : "";
+    return `<div class="set ${w ? "w"+w : ""} ${k===m.play ? "cur" : ""} ${skip ? "skip" : ""}"><em>${setLabel(k,n)}</em>${spec}${rp}<span class="r">${skip && !editor ? `<span class="ng">non giocato</span>` : val(SDS()[0]) + "<u>–</u>" + val(SDS()[1])}</span></div>`;
   }).join("") + `</div>`;
+}
+/* riprese (Carambola): "Riprese 23 (50)"; in regia il numero si corregge a mano e +1 aggiunge una ripresa */
+function ripHTML(m, i){
+  if(!m.rr || !m.car) return "";
+  const r = m.rr[editSet(m)]||0, mx = m.rip ? ` <i>(${m.rip})</i>` : "", end = m.rip && r>=m.rip ? " fine" : "", md = mediaCar(m), [x, y] = SDS(), ix = sd => sd==="h" ? 0 : 1;
+  const media = md ? `<span class="rmd" title="Media: carambole / riprese">Media <b>${md[ix(x)]}</b> – <b>${md[ix(y)]}</b></span>` : "";
+  const k = m.tbk, tbw = k>=0 && m.tb ? m.tb[k] : "";
+  const tb = k<0 ? "" : editor ? `<span class="rtb">Tie-break:${[x, y].map(sd=>`<button class="rip1${tbw===sd ? " on" : ""}" data-tb="${i}.${k}.${sd}" title="${tbw===sd ? "Clic: togli il vincitore del tie-break (incontro pari)" : "Vincitore del tie-break (gare a eliminazione)"}">${esc(sideName(m, sd))}</button>`).join("")}</span>`
+                     : tbw ? `<span class="rtb">dopo tie-break</span>` : "";
+  if(!editor) return `<span class="rip${end}">Riprese <b>${r}</b>${mx}</span>${media}${tb}`;
+  return `<span class="rip ed${end}">Riprese <b contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-rr="${i}" title="Riprese del set in gioco: scrivi il numero e Invio">${r}</b>${mx}<button class="rip1" data-rip="${i}" title="Una ripresa in più (tasto R con l'incontro in corso)"${m.play<0 ? " disabled" : ""}>+1</button></span>${media}${tb}`;
 }
 function specHTML(m, i){
   if(m.defs){
@@ -63,7 +75,7 @@ const TREND_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 function matchHTML(m, i){
   const w = winner(m), act = isAct(i), p = m.pts||1;
   const no = editor ? `<button class="no" data-act="${i}" title="Segna/togli in corso (tasto ${i+1})">${i+1}</button>` : `<span class="no">${i+1}</span>`;
-  const chip = w ? (isTorneo() ? `<span class="chip win">Vince ${esc(sideName(m,w))}</span>` : `<span class="chip win">+${p} ${esc(teamShort(w))}</span>`)
+  const chip = m.pari ? `<span class="chip win">Pari</span>` : w ? (isTorneo() ? `<span class="chip win">Vince ${esc(sideName(m,w))}</span>` : `<span class="chip win">+${p} ${esc(teamShort(w))}</span>`)
              : act ? (editor ? `<span class="chip run">In corso · Bil. <span class="bil" contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-bil="${i}" title="Numero del biliardo (facoltativo)">${esc(m.bil||"")}</span></span>`
                            : `<span class="chip run">In corso${m.bil ? ` · Biliardo ${esc(m.bil)}` : ""}</span>`)
              : !hasPts(m) ? `<span class="chip wait">Da giocare</span>` : "";
@@ -75,7 +87,7 @@ function matchHTML(m, i){
       ${done ? "Staffetta conclusa" : idx<n-1 ? `Cambio a <b>${(idx+1)*m.step}</b>` : "Ultima frazione"} · vale <b>${p} ${p>1?"punti":"punto"}</b></div>`;
   }
   return `<article class="m ${act?"active":""} ${w ? "won-"+w : ""}${SDS()[0]==="a" ? " sw" : ""}" data-row="${i}">
-    <div class="mh">${no}${isTorneo() ? "" : `<span>${esc(m.kind)}</span>`}${specHTML(m,i)}${setc}${chip}${hasPts(m) || (m.defs && m.defs.length>1) ? `<button class="trend" data-tr="${i}" title="${m.defs && m.defs.length>1 ? "Parziali dei set e andamento" : "Andamento del punteggio"}" aria-label="${m.defs && m.defs.length>1 ? "Parziali dei set e andamento" : "Andamento del punteggio"}">${TREND_ICON}</button>` : ""}</div>
+    <div class="mh">${no}${isTorneo() ? "" : `<span>${esc(m.kind)}</span>`}${specHTML(m,i)}${ripHTML(m,i)}${setc}${chip}${hasPts(m) || (m.defs && m.defs.length>1) ? `<button class="trend" data-tr="${i}" title="${m.defs && m.defs.length>1 ? "Parziali dei set e andamento" : "Andamento del punteggio"}" aria-label="${m.defs && m.defs.length>1 ? "Parziali dei set e andamento" : "Andamento del punteggio"}">${TREND_ICON}</button>` : ""}</div>
     <div class="duel">${SDS().map(sd=>sideHTML(m,i,sd)).join("")}</div>${extra}</article>`;
 }
 function updText(){

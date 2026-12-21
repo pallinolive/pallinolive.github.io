@@ -85,7 +85,8 @@ const ovBil = m => m.bil ? ` · BILIARDO ${esc(m.bil)}` : "";
 function ovSpec(m){
   if(m.defs){ const d = m.defs[m.sk] || {};
     if(d.opts && !d.target) return `<div class="s pend">Specialità all'acchito</div>`;
-    return `<div class="s">${esc(d.spec || "")}<small>a ${d.target}</small></div>`; }
+    const rp = m.rr && m.car ? `<span class="rip">RIPRESE <b>${m.rr[m.sk]||0}</b>${m.rip ? ` (${m.rip})` : ""}</span>` : "";
+    return `<div class="s">${esc(d.spec || "")}<small>a ${d.target}</small>${rp}</div>`; }
   if(m.opts && m.opt<0) return `<div class="s pend">Specialità all'acchito</div>`;
   return `<div class="s">${esc(m.spec)}<small>a ${m.target}</small></div>`;
 }

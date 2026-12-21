@@ -102,13 +102,18 @@ function champion(st=S){
 /* ---- torneo: formula della partita ("Italiana a 100", "2 su 3 Italiana a 100", "A a x + B a y + bella a scelta") ---- */
 /* formule del torneo, compilate col modulo: {nome, n: 1|3|5, sets:[{spec, target} | {scelta:true}]} */
 /* [nome in grafica, voce del menu]; i nomi lunghi usati fino al 24/10 si convertono da soli */
-const SPECIALITA = [["5 Birilli", "5 Birilli (Italiana)"], ["Goriziana", "Goriziana semplici-doppi"], ["Filotto 60", 'Goriziana "Filotto 60"']];
-const SPEC_BREVE = Object.fromEntries(SPECIALITA.map(([v, l])=>[l, v]));
+const SPECIALITA = [["5 Birilli", "5 Birilli (Italiana)"], ["Goriziana", "Goriziana semplici-doppi"], ["Filotto 60", 'Goriziana "Filotto 60"'], ["3 Sponde", "Carambola 3 sponde"]];
+const SPEC_BREVE = Object.assign(Object.fromEntries(SPECIALITA.map(([v, l])=>[l, v])), {"Carambola 3 Sponde":"3 Sponde", "Carambola":"3 Sponde", "3 sponde":"3 Sponde", "Tre sponde":"3 Sponde", "Tre Sponde":"3 Sponde"});
+/* Carambola 3 sponde (dal 21/12/2026): oltre a punti e set si contano le riprese del set (un solo contatore per l'incontro,
+   come sul foglio arbitrale); rip = massimo di riprese previsto dal regolamento (0 = nessun limite).
+   Raggiunto il massimo vince chi ha più punti; a punti pari il set è pari (anche se entrambi arrivano al traguardo con la ripresa di rigore). */
+const isCar = s => /^(3|tre)\s*sponde$|carambola/i.test(String(s||"").trim());
 const FB_NUOVA = {nome:"Normale", n:1, sets:[{spec:"", target:0}]};
 function formulaDefs(f){
   const fixed = [];
-  f.sets.slice(0, f.n).forEach(x=>{ if(!x.scelta && x.spec && x.target && !fixed.some(y=>y.spec===x.spec && y.target===x.target)) fixed.push({spec:x.spec, target:+x.target}); });
-  return f.sets.slice(0, f.n).map(x=>x.scelta ? (fixed.length===1 ? Object.assign({}, fixed[0]) : {opts:fixed.map(y=>Object.assign({}, y))}) : {spec:x.spec||"?", target:+x.target||0});
+  const dd = x => Object.assign({spec:x.spec, target:+x.target}, +x.rip>0 ? {rip:+x.rip} : {});
+  f.sets.slice(0, f.n).forEach(x=>{ if(!x.scelta && x.spec && x.target && !fixed.some(y=>y.spec===x.spec && y.target===+x.target && (y.rip||0)===(+x.rip||0))) fixed.push(dd(x)); });
+  return f.sets.slice(0, f.n).map(x=>x.scelta ? (fixed.length===1 ? Object.assign({}, fixed[0]) : {opts:fixed.map(y=>Object.assign({}, y))}) : Object.assign(dd(x), {spec:x.spec||"?", target:+x.target||0}));
 }
 const findFormula = (st, nome) => (st.formule||[]).find(f=>f.nome.trim().toLowerCase()===String(nome||"").trim().toLowerCase());
 function defsFor(st, m){
@@ -118,7 +123,7 @@ function defsFor(st, m){
   return [{spec:"?", target:0}];
 }
 function normFormula(f, i){
-  const n = [1,3,5].includes(+f.n) ? +f.n : 1, sets = arr(f.sets).map(x=>x && x.scelta ? {scelta:true} : {spec:(s=>SPEC_BREVE[s]||s)(String((x||{}).spec||"")), target:+(x||{}).target||0});
+  const n = [1,3,5].includes(+f.n) ? +f.n : 1, sets = arr(f.sets).map(x=>x && x.scelta ? {scelta:true} : Object.assign({spec:(s=>SPEC_BREVE[s]||s)(String((x||{}).spec||"")), target:+(x||{}).target||0}, +(x||{}).rip>0 ? {rip:+x.rip} : {}));
   while(sets.length<n) sets.push(Object.assign({}, sets.filter(x=>!x.scelta).pop() || {spec:"", target:0}));
   return {nome:String(f.nome||"").trim() || (i ? "Formula " + (i+1) : "Normale"), n, sets:sets.slice(0, n)};
 }
@@ -130,10 +135,11 @@ function fbHTML(f, idx, named){
     let x = f.sets[k] || Object.assign({}, f.sets.filter(y=>!y.scelta).pop() || {spec:"", target:0});
     const last = n>1 && k===n-1; if(x.scelta && !last) x = {spec:"", target:0};
     const inList = SPECIALITA.some(([v])=>v===x.spec), altro = !x.scelta && (!!x.altro || (!!x.spec && !inList)), sc = !!x.scelta;
-    const r0 = f.sets[0] || {}, copy = k>0 && !sc && x.spec===r0.spec && +x.target===+r0.target && !!x.altro===!!r0.altro;
+    const r0 = f.sets[0] || {}, copy = k>0 && !sc && x.spec===r0.spec && +x.target===+r0.target && (+x.rip||0)===(+r0.rip||0) && !!x.altro===!!r0.altro, car = !sc && isCar(x.spec);
     rows += `<div class="fbr${sc ? " fsc" : ""}" data-k="${k}"${copy ? ` data-copy="1"` : ""}><span class="fbl">${n>1 ? (k+1) + "° set" : "Set"}</span>
       <select data-f="spec" aria-label="Specialità del ${k+1}° set">${opt("", "— specialità —", !x.spec && !sc)}${SPECIALITA.map(([v, l])=>opt(v, l, x.spec===v)).join("")}${opt("__altro", "Altro…", altro)}${last ? opt("__scelta", "A scelta all'acchito", sc) : ""}</select>
       <input data-f="pt" type="number" inputmode="numeric" min="1" placeholder="punti" aria-label="Punti del ${k+1}° set" value="${sc || !x.target ? "" : x.target}"${sc ? " hidden" : ""}>
+      <input data-f="rip" type="number" inputmode="numeric" min="1" placeholder="riprese max" title="Massimo di riprese previsto dal regolamento (vuoto = nessun limite)" aria-label="Riprese massime del ${k+1}° set" value="${car && +x.rip ? +x.rip : ""}"${car ? "" : " hidden"}>
       <input data-f="altro" placeholder="Nome della specialità" value="${altro ? esc(x.spec) : ""}"${altro ? "" : " hidden"}></div>`;
   }
   return `<div class="fb" data-fb="${idx}" data-named="${named ? 1 : 0}"><div class="fbh">
@@ -147,10 +153,10 @@ function readFB(fb, strict){
   const sets = [...fb.querySelectorAll(".fbr")].map((r, k)=>{
     const sel = r.querySelector('[data-f="spec"]').value, pt = +r.querySelector('[data-f="pt"]').value || 0;
     if(sel==="__scelta") return {scelta:true};
-    const spec = sel==="__altro" ? r.querySelector('[data-f="altro"]').value.trim() : sel;
+    const spec = sel==="__altro" ? r.querySelector('[data-f="altro"]').value.trim() : sel, rip = isCar(spec) ? +(r.querySelector('[data-f="rip"]') || {}).value || 0 : 0;
     if(strict && !spec) errs.push(`${n>1 ? (k+1) + "° set" : "set"}: ${sel==="__altro" ? "scrivi il nome della specialità" : "scegli la specialità"}`);
     if(strict && !pt) errs.push(`${n>1 ? (k+1) + "° set" : "set"}: indica i punti`);
-    return sel==="__altro" ? {spec, target:pt, altro:true} : {spec, target:pt};
+    return Object.assign({spec, target:pt}, rip>0 ? {rip} : {}, sel==="__altro" ? {altro:true} : {});
   });
   if(strict && fb.dataset.named==="1" && !nome) errs.push("dai un nome alla formula");
   return {f:{nome, n, sets}, errs};
@@ -159,11 +165,11 @@ function readFB(fb, strict){
 /* le righe ancora uguali al 1° set lo seguono (2 su 3 nella stessa specialità: basta compilare la prima riga) */
 function followFirst(fb){
   const r0 = fb.querySelector('.fbr[data-k="0"]'); if(!r0) return;
-  fb.querySelectorAll('.fbr[data-copy="1"]').forEach(r=>["spec","pt","altro"].forEach(k=>{
+  fb.querySelectorAll('.fbr[data-copy="1"]').forEach(r=>["spec","pt","rip","altro"].forEach(k=>{
     const a = r0.querySelector(`[data-f="${k}"]`), b = r.querySelector(`[data-f="${k}"]`); if(a && b) b.value = a.value; }));
 }
 document.addEventListener("input", e=>{
-  const fb = e.target.closest && e.target.closest(".fb"); if(!fb || !/^(pt|altro)$/.test(e.target.dataset.f||"")) return;
+  const fb = e.target.closest && e.target.closest(".fb"); if(!fb || !/^(pt|rip|altro)$/.test(e.target.dataset.f||"")) return;
   if(e.target.closest('.fbr[data-k="0"]')) followFirst(fb);
 });
 document.addEventListener("change", e=>{
@@ -173,7 +179,10 @@ document.addEventListener("change", e=>{
   const nf = document.querySelector(`.fb[data-fb="${fb.dataset.fb}"][data-named="${fb.dataset.named}"]`);
   const alt = nf && nf.querySelector('.fbr:not([hidden]) [data-f="altro"]:not([hidden])'); if(alt && !alt.value) alt.focus();
 });
-function parseSet(t){ const mm = String(t).trim().match(/^(.+?)\s+(?:ai?\s+)?(\d+)(?:\s*punti)?$/i); return mm ? {spec:mm[1].trim(), target:+mm[2]} : null; }
+/* "3 Sponde a 40 in 50 riprese", "Carambola 3 sponde ai 40 (max 50 riprese)" */
+function parseSet(t){ const mm = String(t).trim().match(/^(.+?)\s+(?:ai?\s+)?(\d+)(?:\s*punti)?(?:\s*[,(]?\s*(?:in|max|massimo|con)?\s*(\d+)\s*riprese(?:\s*max)?\)?)?$/i);
+  if(!mm) return null; const spec = (s=>SPEC_BREVE[s] || (isCar(s) ? "3 Sponde" : s))(mm[1].trim());
+  return Object.assign({spec, target:+mm[2]}, mm[3] && isCar(spec) ? {rip:+mm[3]} : {}); }
 function parseFormato(str){
   let t = String(str||"").trim().replace(/\s+/g, " "); if(!t) return {err:"manca la formula della partita (es. Italiana a 100)"};
   t = t.replace(/^al meglio de(?:i|lle)\s+(?:3|tre)\s*(?:set|partite)?\s*:?\s*/i, "2 su 3 ").replace(/^al meglio de(?:i|lle)\s+(?:5|cinque)\s*(?:set|partite)?\s*:?\s*/i, "3 su 5 ")
@@ -200,16 +209,41 @@ function parseFormato(str){
 }
 const setLabel = (k, n) => (k+1) + "° set";   /* in grafica sempre "3° set", mai "Bella" (la parola resta valida solo nella formula) */
 const hasPts = m => m.ss ? m.ss.some(x=>x[0]||x[1]) : !!(m.s[0]||m.s[1]);
-function setWin(m, k){ const d = m.defs[k], x = m.ss[k]; if(!d || !d.target) return null;
-  if(x[0]>=d.target && x[0]>x[1]) return "h"; if(x[1]>=d.target && x[1]>x[0]) return "a"; return null; }
+/* "h" / "a" = vinto, "p" = pari (solo Carambola: riprese finite o entrambi al traguardo), null = in gioco.
+   Regolamento FISBB: nei gironi il pari è ammesso (1 punto partita); a eliminazione diretta si gioca il tie-break,
+   e la regia ne segna il vincitore (m.tb[set] = "h" | "a"). */
+function setWin(m, k){ const r = setWin0(m, k); return r==="p" && m.tb && (m.tb[k]==="h" || m.tb[k]==="a") ? m.tb[k] : r; }
+function setWin0(m, k){ const d = m.defs[k], x = m.ss[k]; if(!d || !d.target) return null;
+  if(x[0]>=d.target && x[0]>x[1]) return "h"; if(x[1]>=d.target && x[1]>x[0]) return "a";
+  if(isCar(d.spec)){ const r = (m.rr||[])[k]||0;
+    if(d.rip && r>=d.rip) return x[0]>x[1] ? "h" : x[1]>x[0] ? "a" : "p";
+    if(x[0]>=d.target && x[0]===x[1]) return "p"; }
+  return null; }
 /* set da giocare (play, -1 se l'incontro è deciso), set mostrato (sk: quello in gioco, o l'ultimo giocato a incontro concluso), punteggio grande (s) */
 function deriveSets(m){
   const n = m.defs.length, need = (n+1)/2; let wh = 0, wa = 0, play = -1;
-  for(let k=0; k<n; k++){ if(wh>=need || wa>=need) break; const w = setWin(m,k); if(w==="h") wh++; else if(w==="a") wa++; else { play = k; break; } }
-  m.sw = [wh, wa]; m.mw = wh>=need ? "h" : wa>=need ? "a" : null; m.play = m.mw ? -1 : play;
+  for(let k=0; k<n; k++){ if(wh>=need || wa>=need) break; const w = setWin(m,k); if(w==="h") wh++; else if(w==="a") wa++; else if(w!=="p"){ play = k; break; } }
+  m.sw = [wh, wa]; m.mw = wh>=need ? "h" : wa>=need ? "a" : null;
+  /* tutti i set giocati senza maggioranza (set pari alla Carambola): con più set vinti vince chi ne ha di più, altrimenti incontro pari */
+  if(!m.mw && play<0){ m.mw = wh>wa ? "h" : wa>wh ? "a" : null; m.pari = !m.mw; } else m.pari = false;
+  m.play = m.mw || m.pari ? -1 : play;
   let last = 0; m.ss.forEach((x,k)=>{ if(x[0]||x[1]) last = k; });
   m.sk = m.play<0 ? last : m.play;
   const d = m.defs[m.sk]; m.spec = d.spec||""; m.target = d.target||0; m.s = m.ss[m.sk].slice();
+  m.car = isCar(d.spec); m.rip = m.car ? d.rip||0 : 0;
+  m.tbk = m.car && setWin0(m, m.sk)==="p" ? m.sk : -1;   /* set mostrato finito pari: si può segnare il vincitore del tie-break */
+}
+/* media (carambole / riprese) di ciascun giocatore sugli incontri di Carambola, troncata a 3 decimali come nel regolamento */
+function mediaCar(m){
+  if(!m.rr || !m.car) return null; let r = 0; const p = [0, 0];
+  m.defs.forEach((d,k)=>{ if(!isCar(d.spec)) return; r += m.rr[k]||0; p[0] += m.ss[k][0]; p[1] += m.ss[k][1]; });
+  return r ? p.map(v=>(Math.trunc(v/r*1000)/1000).toFixed(3).replace(".", ",")) : null;
+}
+function setTb(i, k, sd){ const m = S.matches[i]; if(!m || !m.tb) return; snapshot(); m.tb[k] = m.tb[k]===sd ? "" : sd; deriveSets(m); commit(); }
+/* riprese del set in gioco (Carambola): +1 dal pulsante, oppure valore scritto a mano */
+function setRip(i, val){
+  const m = S.matches[i]; if(!m || !m.rr) return; const e = editSet(m); val = Math.max(0, Math.round(+val||0));
+  if(m.rr[e]===val) return; snapshot(); m.rr[e] = val; deriveSets(m); commit();
 }
 const editSet = m => m.play>=0 ? m.play : m.sk;
 function winner(m){
