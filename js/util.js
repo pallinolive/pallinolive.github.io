@@ -60,7 +60,8 @@ function normalize(st){
       const x = {id, tid:m.tid||"", turno:m.turno||"", bil:String(m.bil||""), kind:st.gioco, formato:fm, fr, pts:1,
         h:Array.from({length:n},(_,j)=>arr(m.h)[j]||""), a:Array.from({length:n},(_,j)=>arr(m.a)[j]||""),
         ss:defs.map((_,k)=>[+(ssIn[k]||[])[0]||0, +(ssIn[k]||[])[1]||0]), ch:defs.map((_,k)=>Number.isInteger(chIn[k]) ? chIn[k] : -1)};
-      const rrIn = arr(m.rr); if(rrIn.some(v=>+v>0) || defs.some(d=>isCar(d.spec) || (d.opts||[]).some(o=>isCar(o.spec)))) { x.rr = defs.map((_,k)=>Math.max(0, +rrIn[k]||0)); x.tb = defs.map((_,k)=>["h","a"].includes(arr(m.tb)[k]) ? arr(m.tb)[k] : ""); }   /* riprese per set (Carambola) */
+      const rrIn = arr(m.rr); if(rrIn.some(v=>+v>0) || defs.some(d=>isCar(d.spec) || (d.opts||[]).some(o=>isCar(o.spec)))) { x.rr = defs.map((_,k)=>Math.max(0, +rrIn[k]||0)); x.tb = defs.map((_,k)=>["h","a"].includes(arr(m.tb)[k]) ? arr(m.tb)[k] : ""); }
+      if(st.hcap || arr(m.hk).some(v=>+v>0)) x.hk = [0, 1].map(j=>Math.max(0, +arr(m.hk)[j]||0));   /* handicap: vantaggio iniziale [casa, ospite] */   /* riprese per set (Carambola) */
       x.defs = defs.map((d,k)=>d.opts ? Object.assign({opts:d.opts}, d.opts[x.ch[k]] || {spec:"", target:0}) : d);
       deriveSets(x); return x;
     });

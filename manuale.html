@@ -184,7 +184,20 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <section id="nuova">
 <h2><span class="n">4</span>Creare una gara</h2>
 <p>Il modulo <b>Nuova gara</b> è chiuso, per lasciare spazio all'elenco delle gare: toccane il titolo (o <span class="btn">+</span>) per aprirlo, di nuovo (<span class="btn">−</span>) per richiuderlo. <span class="btn">⧉ Duplica</span> lo apre da solo.</p>
-<p>Nel modulo scegli la <b>competizione</b>; i campi cambiano a seconda del tipo.</p>
+<p>Nel modulo scegli prima la <b>specialità</b>, poi la <b>categoria</b> della gara; i campi cambiano a seconda della categoria.</p>
+<div class="tw"><table>
+<tr><th>Specialità</th><th>Categoria</th><th>Come funziona</th></tr>
+<tr><td rowspan="6">Stecca (birilli)</td><td>Prova Istituzionale</td><td>Gironi da 8 senza finali: premi ai vincitori dei gironi</td></tr>
+<tr><td>Gara libera territoriale</td><td>Batterie da 8 e finali</td></tr>
+<tr><td>Campionato Regionale a Squadre di Eccellenza</td><td>Incontri fissi del regolamento</td></tr>
+<tr><td>Campionato Regionale a Squadre di Base</td><td>Incontri fissi del regolamento</td></tr>
+<tr><td>Torneo a eliminazione diretta</td><td>Batterie da 8 e finali; con la spunta <b>Senza finali</b> solo gironi (gare sociali e simili)</td></tr>
+<tr><td>Partite singole</td><td>Uno o pochi incontri, senza tabellone</td></tr>
+<tr><td rowspan="3">Carambola</td><td>Gara di Circuito Zonale</td><td rowspan="3">Incontri scritti per turno con <span class="btn">Incontri…</span> (es. “# Girone 1”, “# Quarti di finale”); la partita proposta è la 3 sponde con la distanza tipica della categoria, il modulo ricorda le distanze del regolamento. Solo la <b>Coppa Italia</b> si gioca con l'handicap</td></tr>
+<tr><td>Coppa Italia</td></tr>
+<tr><td>Gara Nazionale Ranking</td></tr>
+</table></div>
+<p>Il vecchio “Torneo a incontri liberi” non si sceglie più per la stecca: le gare già create così restano come sono.</p>
 <h3>Campionato a squadre (Base o Eccellenza)</h3>
 <table>
 <tr><th>Campo</th><th>Cosa scrivere</th></tr>
@@ -207,9 +220,9 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <td>1. Singolo · Filotto 60 a 600<br>2. Singolo · 5 Birilli a 120<br>3. Singolo · Goriziana a 500<br>4. Coppia · specialità all'acchito (5 Birilli a 130, Goriziana a 500, Filotto 60 a 800)<br>5. Staffetta (5 frazioni) · 5 Birilli a 250, cambio ogni 50</td></tr>
 </table></div>
 <h3>Tornei</h3>
-<p>Per i due tipi di torneo si indicano nome del torneo, fase o giornata (facoltativa), gioco (singoli o coppie) e la <b>partita</b>: set secco, 2 su 3 o 3 su 5; per ogni set specialità e punti. L'ultimo set può essere <b>a scelta all'acchito</b>. Per il torneo con batterie e finali si indica anche il numero di batterie e, se non ci sono finali, la spunta <b>Senza finali</b>. Vedi <a href="#tornei">Tornei</a>.</p>
+<p>Per tornei e gare di carambola si indicano nome del torneo, fase o giornata (facoltativa), gioco (singoli o coppie; la carambola è sempre singola) e la <b>partita</b>: set secco, 2 su 3 o 3 su 5; per ogni set specialità e punti. L'ultimo set può essere <b>a scelta all'acchito</b>. Per le gare con batterie si indica anche il numero di batterie (o gironi); la spunta <b>Senza finali</b> c'è solo nel Torneo a eliminazione diretta. Vedi <a href="#tornei">Tornei</a>.</p>
 <h3>Duplica</h3>
-<p><span class="btn">⧉ Duplica</span> riempie il modulo con i dati di una gara esistente: competizione, <b>giornata successiva</b> (Prima → Seconda, 1ª → 2ª, Giornata 3 → Giornata 4), ora di inizio, campo, luogo, avversario e città; la data di fine mantiene la stessa durata della gara di partenza; per i tornei nome, gioco, formula, numero di batterie e spunta “Senza finali”. La data diventa quella di oggi. Punteggi e nomi dei giocatori non vengono copiati. Controlla i campi, in particolare data e campo, e premi <span class="btn g">Crea gara</span>.</p>
+<p><span class="btn">⧉ Duplica</span> riempie il modulo con i dati di una gara esistente: specialità e categoria, <b>giornata successiva</b> (Prima → Seconda, 1ª → 2ª, Giornata 3 → Giornata 4), ora di inizio, campo, luogo, avversario e città; la data di fine mantiene la stessa durata della gara di partenza; per i tornei nome, gioco, formula, numero di batterie e spunta “Senza finali”. La data diventa quella di oggi. Punteggi e nomi dei giocatori non vengono copiati. Controlla i campi, in particolare data e campo, e premi <span class="btn g">Crea gara</span>.</p>
 <h3>Partite singole</h3>
 <p>Per seguire solo uno o pochi incontri di un torneo, anche organizzato da altri, senza compilare il tabellone: scegli <b>Partite singole</b>. Si indicano evento (es. “Gran Premio di Modena”), fase facoltativa, singoli o coppie, la partita e, se vuoi, i nomi del primo incontro: con <span class="btn g">Crea gara</span> sei subito in diretta. Altri incontri si aggiungono dopo con <span class="btn">Incontri…</span>, come nei tornei a incontri liberi. Sito, overlay, numero del biliardo e andamento funzionano come per le altre gare.</p>
 <p>Le partite singole nascono con visibilità <b>Solo con il link</b>. A fine diretta, <span class="btn">Termina gara</span> ricorda che la gara resta raggiungibile con il suo link; se non serve conservarla, <span class="btn">🗑 Elimina gara</span> (nella barra di regia, sotto <span class="btn">⋯</span> su telefono) la cancella con doppia conferma. Eliminandola il link smette di funzionare.</p>
@@ -282,9 +295,9 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 
 <section id="tornei">
 <h2><span class="n">7</span>Tornei</h2>
-<p>Ci sono due tipi di torneo:</p>
+<p>Ci sono due modi di seguire un torneo:</p>
 <ul>
-  <li><b>Torneo a incontri liberi:</b> un elenco di incontri divisi per turno, senza tabellone. Adatto a gironi o a tornei piccoli.</li>
+  <li><b>Incontri divisi per turno, senza tabellone</b>: è il modo delle gare di carambola (e dei vecchi “Tornei a incontri liberi” di stecca).</li>
   <li><b>Torneo con batterie e finali:</b> batterie da 8 giocatori (o coppie) con tre turni, poi le finali, con eventuali partite dell'acqua. Vedi la sezione successiva.</li>
 </ul>
 <h3>La formula della partita</h3>
@@ -295,7 +308,8 @@ footer{grid-column:1/-1;color:var(--dim);font-size:14px;text-align:center;paddin
 <ul><li>Vince il set chi arriva per primo al traguardo con più punti dell'avversario.</li>
 <li>Finite le riprese massime vince chi ha più punti; a punti uguali il set è <b>pari</b>. È pari anche se tutti e due arrivano al traguardo dopo l'equalizzazione delle riprese (gironi).</li>
 <li>Nei gironi il pari è un risultato valido. A eliminazione diretta si gioca il <b>tie-break</b>: in regia, sull'incontro pari, si tocca il nome di chi l'ha vinto (toccandolo di nuovo si torna al pari).</li>
-<li>Con più set, i set pari non contano: vince chi ha vinto più set; se sono uguali l'incontro è <b>pari</b>.</li></ul>
+<li>Con più set, i set pari non contano: vince chi ha vinto più set; se sono uguali l'incontro è <b>pari</b>.</li>
+<li><b>Handicap</b> (solo Coppa Italia): sotto le riprese c'è <b>Vantaggio 0 – 0</b>; si tocca il numero di chi parte avanti e si scrive la differenza dei bonus delle fasce di media (per esempio 6). Il vantaggio entra subito nel punteggio ma non nella media; il pubblico vede “Handicap +6 Rossi”.</li></ul>
 <h3>Finestra “Incontri…”</h3>
 <p>Nel torneo a incontri liberi, dalla barra di regia <span class="btn">Incontri…</span> apre un testo dove si scrive tutto il torneo:</p>
 <pre># Quarti di finale

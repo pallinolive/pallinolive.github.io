@@ -103,3 +103,4 @@
 .rmd,.rtb{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--dim);white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
 .rmd b{color:var(--ink);font-size:14px;letter-spacing:.02em}
 .rtb .rip1.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.rmd .hk{border-bottom:1px dashed var(--line);padding:0 3px;cursor:text;min-width:1ch;display:inline-block;text-align:center}

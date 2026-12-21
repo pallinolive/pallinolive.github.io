@@ -57,8 +57,11 @@ function ripHTML(m, i){
   const k = m.tbk, tbw = k>=0 && m.tb ? m.tb[k] : "";
   const tb = k<0 ? "" : editor ? `<span class="rtb">Tie-break:${[x, y].map(sd=>`<button class="rip1${tbw===sd ? " on" : ""}" data-tb="${i}.${k}.${sd}" title="${tbw===sd ? "Clic: togli il vincitore del tie-break (incontro pari)" : "Vincitore del tie-break (gare a eliminazione)"}">${esc(sideName(m, sd))}</button>`).join("")}</span>`
                      : tbw ? `<span class="rtb">dopo tie-break</span>` : "";
-  if(!editor) return `<span class="rip${end}">Riprese <b>${r}</b>${mx}</span>${media}${tb}`;
-  return `<span class="rip ed${end}">Riprese <b contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-rr="${i}" title="Riprese del set in gioco: scrivi il numero e Invio">${r}</b>${mx}<button class="rip1" data-rip="${i}" title="Una ripresa in più (tasto R con l'incontro in corso)"${m.play<0 ? " disabled" : ""}>+1</button></span>${media}${tb}`;
+  let hk = "";   /* handicap: in regia si scrive il vantaggio di ciascuno; il pubblico vede chi parte avanti */
+  if(m.hk){ if(editor) hk = `<span class="rmd">Vantaggio ${[x, y].map(sd=>`<b class="hk" contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-hk="${i}.${sd}" title="Punti di vantaggio di ${esc(sideName(m, sd))} a inizio incontro (handicap)">${m.hk[ix(sd)]}</b>`).join(" – ")}</span>`;
+    else { const v = [x, y].filter(sd=>m.hk[ix(sd)]>0); if(v.length) hk = `<span class="rmd">Handicap ${v.map(sd=>`<b>+${m.hk[ix(sd)]}</b> ${esc(sideName(m, sd))}`).join(", ")}</span>`; } }
+  if(!editor) return `<span class="rip${end}">Riprese <b>${r}</b>${mx}</span>${media}${hk}${tb}`;
+  return `<span class="rip ed${end}">Riprese <b contenteditable="plaintext-only" spellcheck="false" inputmode="numeric" data-rr="${i}" title="Riprese del set in gioco: scrivi il numero e Invio">${r}</b>${mx}<button class="rip1" data-rip="${i}" title="Una ripresa in più (tasto R con l'incontro in corso)"${m.play<0 ? " disabled" : ""}>+1</button></span>${media}${hk}${tb}`;
 }
 function specHTML(m, i){
   if(m.defs){

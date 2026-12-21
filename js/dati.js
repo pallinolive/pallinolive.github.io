@@ -107,7 +107,7 @@ function discard(){ if(!PUB) return; snapshot(); S = normalize(clone(PUB)); comm
 function resetScores(){
   if(Date.now()-armT > 4000){ armT = Date.now(); renderBar(); setTimeout(renderBar, 4100); return; }
   armT = 0; snapshot();
-  S.matches.forEach(m=>{ m.s=[0,0]; if(m.ph){ m.ph=m.ph.map(()=>0); m.pa=m.pa.map(()=>0); } if(m.opts){ m.opt=-1; m.spec=""; m.target=0; } if(m.ss){ m.ss = m.ss.map(()=>[0,0]); m.ch = m.ch.map(()=>-1); } if(m.rr) m.rr = m.rr.map(()=>0); if(m.tb) m.tb = m.tb.map(()=>""); });
+  S.matches.forEach(m=>{ m.s=[0,0]; if(m.ph){ m.ph=m.ph.map(()=>0); m.pa=m.pa.map(()=>0); } if(m.opts){ m.opt=-1; m.spec=""; m.target=0; } if(m.ss){ m.ss = m.ss.map(()=>[0,0]); m.ch = m.ch.map(()=>-1); } if(m.rr) m.rr = m.rr.map(()=>0); if(m.hk && m.ss) m.ss[0] = m.hk.slice(); if(m.tb) m.tb = m.tb.map(()=>""); });
   S.inCorso = []; if(S.tab) S.tab.res = {}; S = normalize(S); commit();
 }
 

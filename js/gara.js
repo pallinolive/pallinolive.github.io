@@ -128,16 +128,21 @@ function normFormula(f, i){
   return {nome:String(f.nome||"").trim() || (i ? "Formula " + (i+1) : "Normale"), n, sets:sets.slice(0, n)};
 }
 /* modulo HTML di una formula (nuova gara e finestra degli incontri) */
-function fbHTML(f, idx, named){
-  const n = f.n || 1, opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
+/* specialità del menu secondo la disciplina della gara: stecca = birilli, carambola = 3 sponde; vuota = tutte */
+function specList(disc){
+  if(disc===undefined) disc = (typeof mode!=="undefined" && mode==="board" && S) ? (S.disc || "stecca") : (($("#ng-sp") || {}).value || "");
+  return disc==="carambola" ? SPECIALITA.filter(([v])=>isCar(v)) : disc==="stecca" ? SPECIALITA.filter(([v])=>!isCar(v)) : SPECIALITA;
+}
+function fbHTML(f, idx, named, disc){
+  const SPL = specList(disc), n = f.n || 1, opt = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
   let rows = "";
   for(let k=0; k<n; k++){
     let x = f.sets[k] || Object.assign({}, f.sets.filter(y=>!y.scelta).pop() || {spec:"", target:0});
     const last = n>1 && k===n-1; if(x.scelta && !last) x = {spec:"", target:0};
-    const inList = SPECIALITA.some(([v])=>v===x.spec), altro = !x.scelta && (!!x.altro || (!!x.spec && !inList)), sc = !!x.scelta;
+    const inList = SPL.some(([v])=>v===x.spec), altro = !x.scelta && (!!x.altro || (!!x.spec && !inList)), sc = !!x.scelta;
     const r0 = f.sets[0] || {}, copy = k>0 && !sc && x.spec===r0.spec && +x.target===+r0.target && (+x.rip||0)===(+r0.rip||0) && !!x.altro===!!r0.altro, car = !sc && isCar(x.spec);
     rows += `<div class="fbr${sc ? " fsc" : ""}" data-k="${k}"${copy ? ` data-copy="1"` : ""}><span class="fbl">${n>1 ? (k+1) + "° set" : "Set"}</span>
-      <select data-f="spec" aria-label="Specialità del ${k+1}° set">${opt("", "— specialità —", !x.spec && !sc)}${SPECIALITA.map(([v, l])=>opt(v, l, x.spec===v)).join("")}${opt("__altro", "Altro…", altro)}${last ? opt("__scelta", "A scelta all'acchito", sc) : ""}</select>
+      <select data-f="spec" aria-label="Specialità del ${k+1}° set">${opt("", "— specialità —", !x.spec && !sc)}${SPL.map(([v, l])=>opt(v, l, x.spec===v)).join("")}${opt("__altro", "Altro…", altro)}${last ? opt("__scelta", "A scelta all'acchito", sc) : ""}</select>
       <input data-f="pt" type="number" inputmode="numeric" min="1" placeholder="punti" aria-label="Punti del ${k+1}° set" value="${sc || !x.target ? "" : x.target}"${sc ? " hidden" : ""}>
       <input data-f="rip" type="number" inputmode="numeric" min="1" placeholder="riprese max (facoltative)" title="Massimo di riprese previsto dal regolamento (vuoto = nessun limite)" aria-label="Riprese massime del ${k+1}° set" value="${car && +x.rip ? +x.rip : ""}"${car ? "" : " hidden"}>
       <input data-f="altro" placeholder="Nome della specialità" value="${altro ? esc(x.spec) : ""}"${altro ? "" : " hidden"}></div>`;
@@ -175,7 +180,8 @@ document.addEventListener("input", e=>{
 document.addEventListener("change", e=>{
   const fb = e.target.closest && e.target.closest(".fb"); if(!fb || !/^(n|spec)$/.test(e.target.dataset.f||"")) return;
   if(e.target.closest('.fbr[data-k="0"]')) followFirst(fb);
-  const {f} = readFB(fb, false); fb.outerHTML = fbHTML(f, +fb.dataset.fb, fb.dataset.named==="1");
+  const {f} = readFB(fb, false), pre = fb.dataset.preset; fb.outerHTML = fbHTML(f, +fb.dataset.fb, fb.dataset.named==="1");
+  if(pre){ const x = document.querySelector(`.fb[data-fb="${fb.dataset.fb}"][data-named="${fb.dataset.named}"]`); if(x) x.dataset.preset = pre; }
   const nf = document.querySelector(`.fb[data-fb="${fb.dataset.fb}"][data-named="${fb.dataset.named}"]`);
   const alt = nf && nf.querySelector('.fbr:not([hidden]) [data-f="altro"]:not([hidden])'); if(alt && !alt.value) alt.focus();
 });
@@ -208,7 +214,7 @@ function parseFormato(str){
   return {sets};
 }
 const setLabel = (k, n) => (k+1) + "° set";   /* in grafica sempre "3° set", mai "Bella" (la parola resta valida solo nella formula) */
-const hasPts = m => m.ss ? m.ss.some(x=>x[0]||x[1]) : !!(m.s[0]||m.s[1]);
+const hasPts = m => m.ss ? m.ss.some((x,k)=>{ const h = k===0 && m.hk ? m.hk : [0, 0]; return x[0]!==h[0] || x[1]!==h[1] || (m.rr && m.rr[k]); }) : !!(m.s[0]||m.s[1]);
 /* "h" / "a" = vinto, "p" = pari (solo Carambola: riprese finite o entrambi al traguardo), null = in gioco.
    Regolamento FISBB: nei gironi il pari è ammesso (1 punto partita); a eliminazione diretta si gioca il tie-break,
    e la regia ne segna il vincitore (m.tb[set] = "h" | "a"). */
@@ -236,8 +242,15 @@ function deriveSets(m){
 /* media (carambole / riprese) di ciascun giocatore sugli incontri di Carambola, troncata a 3 decimali come nel regolamento */
 function mediaCar(m){
   if(!m.rr || !m.car) return null; let r = 0; const p = [0, 0];
-  m.defs.forEach((d,k)=>{ if(!isCar(d.spec)) return; r += m.rr[k]||0; p[0] += m.ss[k][0]; p[1] += m.ss[k][1]; });
+  const hk = k => k===0 && m.hk ? m.hk : [0, 0];   /* il vantaggio dell'handicap non entra nella media (punti realmente segnati) */
+  m.defs.forEach((d,k)=>{ if(!isCar(d.spec)) return; r += m.rr[k]||0; p[0] += m.ss[k][0] - hk(k)[0]; p[1] += m.ss[k][1] - hk(k)[1]; });
   return r ? p.map(v=>(Math.trunc(v/r*1000)/1000).toFixed(3).replace(".", ",")) : null;
+}
+/* handicap (Coppa Italia di carambola): punti di vantaggio a inizio incontro, già compresi nel punteggio del 1° set.
+   Cambiando il vantaggio il punteggio si sposta della differenza. */
+function setHk(i, sd, val){
+  const m = S.matches[i], j = sd==="h" ? 0 : 1; if(!m || !m.hk) return; val = Math.max(0, Math.round(+val||0));
+  if(m.hk[j]===val) return; snapshot(); m.ss[0][j] += val - m.hk[j]; m.hk[j] = val; deriveSets(m); commit();
 }
 function setTb(i, k, sd){ const m = S.matches[i]; if(!m || !m.tb) return; snapshot(); m.tb[k] = m.tb[k]===sd ? "" : sd; deriveSets(m); commit(); }
 /* riprese del set in gioco (Carambola): +1 dal pulsante, oppure valore scritto a mano */

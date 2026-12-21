@@ -16,39 +16,43 @@ function ngSetOpen(v){
   if(b){ b.setAttribute("aria-expanded", String(ngOpen)); const i = b.querySelector(".ngi"); if(i) i.textContent = ngOpen ? "−" : "+"; }
 }
 function regiaHomeHTML(idx){
-  const opts = Object.entries(FORMULE).filter(([k,f])=>!f.vecchia).map(([k,f])=>`<option value="${k}">${esc(f.nome)}</option>`).join("");
+  const c0 = CATEGORIE.stecca.cat[0];
+  const spOpts = Object.entries(CATEGORIE).map(([k,d])=>`<option value="${k}">${esc(d.nome)}</option>`).join("");
+  const catOpts = CATEGORIE.stecca.cat.map(c=>`<option value="${c.k}">${esc(c.nome)}</option>`).join("");
   const neu = !CLUBCSB;   /* sito neutrale (nessun circolo di riferimento): squadra di casa e ospite, niente "noi" */
   return `<main class="wrap"><div class="top"><div><div class="comp">Regia tabellone</div><div class="sub">${esc(session && session.email || "")}</div></div>
       <div class="rtop"><a class="ghost" href="${RADICE}manuale.html" target="_blank" rel="noopener">📖 Manuale</a><a class="ghost" href="?regia&amp;anagrafica">👥 Giocatori, circoli e squadre</a>${window.top===window ? `<a class="ghost" href="regia/" title="Apri la regia come app a sé (Pallino Regia): dal menu del browser, Installa app / Aggiungi a schermata Home">📲 App della regia</a>` : ""}<button class="ghost" id="logout">Esci</button></div></div>
     <form id="newgara" class="panel grid${ngOpen ? "" : " chiuso"}">
       <h2><button type="button" class="ngtog" id="ng-tog" aria-expanded="${ngOpen}" aria-controls="newgara">Nuova gara<span class="ngi" aria-hidden="true">${ngOpen ? "−" : "+"}</span></button></h2>
-      <label for="ng-f">Competizione</label><select id="ng-f">${opts}</select>
+      <label for="ng-sp">Specialità</label><select id="ng-sp">${spOpts}</select>
+      <label for="ng-cat">Categoria</label><select id="ng-cat">${catOpts}</select><input type="hidden" id="ng-f" value="${c0.f}">
       <label for="ng-d">Data</label><input id="ng-d" type="date" value="${today()}" required>
       <label for="ng-ora">Ora di inizio <span class="opz">(facoltativa)</span></label><input id="ng-ora" type="time" step="300">
       <label for="ng-fi">Fine dell'evento</label><div class="ngfi"><input id="ng-fi" type="date" value="${today()}" min="${today()}"><span class="hint">Dal giorno dopo la gara risulta terminata da sola. Tornei su più serate: l'ultima. Vuota = mai.</span></div>
       <div class="fs" data-fs="sq"><label for="ng-g">Giornata</label><input id="ng-g" value="Prima giornata">
         ${neu ? `<label for="ng-hc">Squadra di casa</label><input id="ng-hc" required placeholder="es. Soliera" list="sq-dl" autocomplete="off">
         <label for="ng-hcc">Città di casa</label><input id="ng-hcc" placeholder="es. Soliera · MO"><input type="hidden" id="ng-cp" value="casa">`
-        : `<div class="fs" id="ng-nsw"${clubTeams().length<2 ? " hidden" : ""}><label for="ng-ns">La nostra squadra</label><select id="ng-ns">${ngTeamOpts(Object.entries(FORMULE).find(([k,f])=>!f.vecchia)[0], "")}</select></div>
+        : `<div class="fs" id="ng-nsw"${clubTeams().length<2 ? " hidden" : ""}><label for="ng-ns">La nostra squadra</label><select id="ng-ns">${ngTeamOpts(c0.f, "")}</select></div>
         <label for="ng-cp">Campo</label><select id="ng-cp"><option value="casa">In casa (noi a sinistra)</option><option value="trasferta">In trasferta (avversari a sinistra)</option></select>`}</div>
       <div class="fs" data-fs="to" hidden><label for="ng-t" id="ng-tl">Nome del torneo</label><input id="ng-t" required disabled placeholder="es. 1° Memorial Luca Tamburini">
         <label for="ng-fa">Fase / giornata</label><input id="ng-fa" disabled placeholder="es. Batteria 1 (facoltativo)">
-        <label for="ng-gi">Gioco</label><select id="ng-gi" disabled><option value="Singolo">Singoli</option><option value="Coppia">Coppie</option></select>
-        <label>Partita</label>${fbHTML(FB_NUOVA, 0, false).replace(/<(select|input)/g, "<$1 disabled")}
+        <label for="ng-gi" data-gil>Gioco</label><select id="ng-gi" disabled><option value="Singolo">Singoli</option><option value="Coppia">Coppie</option></select>
+        <label>Partita</label>${fbHTML(FB_NUOVA, 0, false, "stecca").replace(/<(select|input)/g, "<$1 disabled")}
+        <p class="hint" id="ng-dist" style="grid-column:1/-1" hidden></p>
         <div class="fs" data-fs="sg" hidden><label>Primo incontro</label><div class="sgp">
           <div><input id="ng-h1" disabled placeholder="Giocatore" list="pl-dl" autocomplete="off"><input id="ng-h2" class="cp" disabled hidden placeholder="Compagno" list="pl-dl" autocomplete="off"></div>
           <span>contro</span>
           <div><input id="ng-a1" disabled placeholder="Avversario" list="pl-dl" autocomplete="off"><input id="ng-a2" class="cp" disabled hidden placeholder="Compagno" list="pl-dl" autocomplete="off"></div></div>
           <p class="hint">Facoltativo: altri incontri si aggiungono dopo con “Incontri…”.</p></div>
         <div class="fs" data-fs="tb" hidden><label for="ng-nb">Numero di batterie</label><input id="ng-nb" type="number" inputmode="numeric" min="1" max="32" value="4" disabled>
-          <label class="tbnf" style="grid-column:1/-1"><input id="ng-nf" type="checkbox" disabled> Senza finali: premi ai vincitori delle batterie (gironi)</label></div>
+          <label class="tbnf" style="grid-column:1/-1"><input id="ng-nf" type="checkbox" disabled> Senza finali: premi ai vincitori delle batterie (gironi), per esempio nelle gare sociali</label></div>
         <p class="hint">Vale per tutti gli incontri; per la finale o altri incontri si possono aggiungere altre formule nella finestra degli incontri.</p></div>
       <label for="ng-l">Luogo</label><input id="ng-l" placeholder="es. Modena">
       <div class="fs" data-fs="sq"><label for="ng-o">Squadra ${neu ? "ospite" : "avversaria"}</label><input id="ng-o" required placeholder="es. Tempio B" list="sq-dl" autocomplete="off">
         <label for="ng-c">Città ${neu ? "ospite" : "avversaria"}</label><input id="ng-c" placeholder="es. Modena · MO"></div>
       <label for="ng-vis">Visibilità</label><select id="ng-vis"><option value="pub">Pubblica: nell'elenco delle gare</option><option value="link">Solo con il link: non compare nell'elenco</option><option value="prova">Prova: solo in regia (per provare regia e OBS)</option></select>
       <button type="submit">Crea gara</button><p class="hint" id="ng-msg"></p>
-    </form><datalist id="sq-dl">${SQUADRE ? sqDatalist(campOf(Object.entries(FORMULE).find(([k,f])=>!f.vecchia)[0])) : ""}</datalist><datalist id="pl-dl">${ANAG ? Object.values(ANAG).map(p=>`<option value="${esc(tabName(p))}"></option>`).join("") : ""}</datalist>
+    </form><datalist id="sq-dl">${SQUADRE ? sqDatalist(campOf(c0.f)) : ""}</datalist><datalist id="pl-dl">${ANAG ? Object.values(ANAG).map(p=>`<option value="${esc(tabName(p))}"></option>`).join("") : ""}</datalist>
     <h2 class="lh">Gare</h2>${delMsg ? `<p class="${delErr ? "err" : "hint"}">${esc(delMsg)}</p>` : ""}${listHTML(idx, true)}</main>`;
 }
 
@@ -75,16 +79,15 @@ async function dupGara(id){
   if(!src){ delErr = true; delMsg = "Non riesco a leggere la gara da duplicare: controlla la connessione"; render(); return; }
   delMsg = ""; dupSrc = src; ngOpen = true; render(); ngSetOpen(true);
   const f = $("#newgara"); if(!f) return;
-  let fk = src.formula;
-  if(!FORMULE[fk] || FORMULE[fk].vecchia){ const nome = (FORMULE[fk] || {}).nome; fk = (Object.entries(FORMULE).find(([k,x])=>!x.vecchia && x.nome===nome) || Object.entries(FORMULE).find(([k,x])=>!x.vecchia))[0]; }
-  const sel = $("#ng-f"); sel.value = fk; sel.dispatchEvent(new Event("change", {bubbles:true}));
+  const cd = catDi(src); ngScegli(cd.disc, cd.c.k);   /* le gare vecchie "a incontri liberi" di stecca diventano "Torneo a eliminazione diretta" */
+  const fk = $("#ng-f").value;
   const parts = String(src.subtitle||"").split(" · "), tor = !!FORMULE[fk].torneo;
   if(tor){
     $("#ng-t").value = src.title || ""; $("#ng-fa").value = nextGiornata(parts.length>1 ? parts.slice(0,-1).join(" · ") : ""); $("#ng-gi").value = src.gioco || "Singolo";
     $("#ng-l").value = parts.length>1 ? parts.at(-1) : (parts[0] || "");
-    const fb = f.querySelector(".fb"); if(fb && src.formule && src.formule[0]) fb.outerHTML = fbHTML(src.formule[0], 0, false);
+    const fb = f.querySelector(".fb"); if(fb && src.formule && src.formule[0] && FORMULE[src.formula] && FORMULE[src.formula].torneo) fb.outerHTML = fbHTML(src.formule[0], 0, false, cd.disc);
     if($("#ng-nb") && src.tab) $("#ng-nb").value = src.tab.bat.length;
-    if($("#ng-nf") && src.tab) $("#ng-nf").checked = !!src.tab.nofin;
+    if($("#ng-nf") && src.tab && cd.c.nofin==="scelta") $("#ng-nf").checked = !!src.tab.nofin;
   } else {
     $("#ng-g").value = nextGiornata(parts[0] || ""); $("#ng-l").value = parts.slice(1).join(" · ");
     if($("#ng-hc")){   /* sito neutrale: casa e ospite come nella gara di partenza (a sinistra chi giocava in casa) */
@@ -164,7 +167,7 @@ function render(){
   else if(mode==="gioc") app.innerHTML = giocHTML();
   else if(mode==="giocs") app.innerHTML = giocsHTML();
   else if(mode==="login") app.innerHTML = loginHTML(flash);
-  else if(mode==="regiahome") app.innerHTML = regiaHomeHTML(INDEX);
+  else if(mode==="regiahome"){ app.innerHTML = regiaHomeHTML(INDEX); if(typeof ngCat==="function") ngCat(); }
   else if(mode==="anag") app.innerHTML = anagHTML();
   else if(mode==="missing") app.innerHTML = `<main class="wrap"><p class="empty">Questa gara non esiste o non è ancora stata pubblicata.</p><a class="back" href="${esc(pageURL("")||"?")}">← Tutte le gare</a></main>`;
   else if(mode==="error") app.innerHTML = `<main class="wrap"><p class="empty">Impossibile collegarsi al servizio dei risultati. Controlla la connessione e ricarica la pagina.</p></main>`;

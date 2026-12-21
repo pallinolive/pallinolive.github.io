@@ -15,6 +15,7 @@ app.addEventListener("focusout", e=>{
   const txt = el.textContent.replace(/\s+/g," ").trim();
   if(el.dataset.cancel){ setTimeout(render); return; }
   if(el.dataset.bil!=null){ const m = S.matches[+el.dataset.bil], v = txt.slice(0, 6); if(m && (m.bil||"")!==v){ snapshot(); m.bil = v; } setTimeout(commit); }   /* numero del biliardo */
+  else if(el.dataset.hk){ const [hi, hs] = el.dataset.hk.split("."), v = txt.match(/^\d+$/) ? +txt : null; setTimeout(()=>{ if(v!==null) setHk(+hi, hs, v); render(); }); }   /* handicap */
   else if(el.dataset.rr!=null){ const v = txt.match(/^\d+$/) ? +txt : null; setTimeout(()=>{ if(v!==null) setRip(+el.dataset.rr, v); render(); }); }   /* riprese (Carambola) */
   else if(el.dataset.ed){ if(getP(el.dataset.ed)!==txt){ snapshot(); setP(el.dataset.ed, txt); } setTimeout(commit); }
   else if(el.dataset.ss){
@@ -362,7 +363,7 @@ document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return; if(!$("#n
 function toggleAct(i){ snapshot(); const a = new Set(S.inCorso||[]); a.has(i) ? a.delete(i) : a.add(i); S.inCorso = [...a].sort(); commit(); }
 app.addEventListener("click", e=>{
   if(e.target.id==="logout"){ signOut(); return; }
-  if(e.target.closest("#ng-tog")){ e.preventDefault(); ngSetOpen(!ngOpen); if(ngOpen){ const x = $("#ng-f"); if(x) x.focus({preventScroll:true}); } return; }
+  if(e.target.closest("#ng-tog")){ e.preventDefault(); ngSetOpen(!ngOpen); if(ngOpen){ const x = $("#ng-sp"); if(x) x.focus({preventScroll:true}); } return; }
   if(e.target.closest("[data-campo]")){ e.preventDefault(); if(editor && S && !isTorneo()){ snapshot(); S.trasferta = !S.trasferta; commit(); } return; }
   const dp = e.target.closest("[data-dup]"); if(dp){ e.preventDefault(); if(mode==="regiahome") dupGara(dp.dataset.dup); return; }
   const dl = e.target.closest("[data-del]"); if(dl){ e.preventDefault(); if(mode==="regiahome" && !dl.disabled) delGara(dl.dataset.del); return; }
@@ -393,6 +394,36 @@ app.addEventListener("change", e=>{
   if(e.target.id==="ng-d" && okData(d.value)){ if(okData(fi.value) && okData(ngDataPrima)) fi.value = addDays(fi.value, dayDiff(ngDataPrima, d.value)); ngDataPrima = d.value; fi.min = d.value; }
   if(e.target.id==="ng-fi" && fi.value && fi.value<d.value) fi.value = d.value;
 });
+/* nuova gara: specialità → categorie; la categoria decide la formula (campo nascosto #ng-f) e i campi del modulo */
+function ngScegli(disc, k){
+  const sp = $("#ng-sp"), cs = $("#ng-cat"); if(!sp || !cs) return;
+  if(disc && sp.value!==disc){ sp.value = disc; cs.innerHTML = CATEGORIE[disc].cat.map(c=>`<option value="${c.k}">${esc(c.nome)}</option>`).join(""); }
+  if(k && catOf(sp.value, k)) cs.value = k;
+  ngCat();
+}
+function ngCat(){
+  const disc = $("#ng-sp").value, c = catOf(disc, $("#ng-cat").value) || CATEGORIE[disc].cat[0], car = disc==="carambola";
+  const f = $("#ng-f"), cambia = f.value!==c.f || f.dataset.disc!==disc; f.value = c.f; f.dataset.disc = disc;
+  if(cambia) f.dispatchEvent(new Event("change", {bubbles:true}));
+  const nf = $("#ng-nf"), nfl = nf && nf.closest("label");
+  if(nf){ if(c.nofin!=="scelta") nf.checked = !!c.nofin; if(nfl) nfl.hidden = c.nofin!=="scelta"; nf.disabled = !(FORMULE[c.f].tab && c.nofin==="scelta"); }
+  const fb = $("#newgara .fb");   /* partita proposta: specialità della disciplina (carambola: 3 sponde con la distanza della categoria) */
+  if(fb){   /* la distanza proposta cambia con la categoria, se non è stata modificata a mano */
+    const cur = readFB(fb, false).f, giusta = cur.sets.every(x=>x.scelta || !x.spec || isCar(x.spec)===car), s0 = cur.sets[0] || {};
+    const sig = x => JSON.stringify([x.spec||"", +x.target||0, +x.rip||0]), libera = !s0.spec || (fb.dataset.preset && sig(s0)===fb.dataset.preset);
+    const nf2 = car ? (giusta && !libera ? cur : {nome:"Normale", n:1, sets:[Object.assign({}, c.partita)]}) : (giusta ? cur : FB_NUOVA);
+    fb.outerHTML = fbHTML(nf2, 0, false, disc).replace(/<(select|input)/g, "<$1" + (FORMULE[c.f].torneo ? "" : " disabled"));
+    const nfb = $("#newgara .fb"); if(nfb && car && nf2.sets[0] && sig(nf2.sets[0])===sig(c.partita)) nfb.dataset.preset = sig(c.partita); }
+  const gi = $("#ng-gi"); if(gi){ if(car) gi.value = "Singolo"; gi.hidden = car; const gl = $("[data-gil]"); if(gl) gl.hidden = car; }
+  const ds = $("#ng-dist"); if(ds){ ds.textContent = c.dist || ""; ds.hidden = !c.dist; }
+  const t = $("#ng-t"); if(t && !FORMULE[c.f].singole) t.placeholder = car ? "es. 3ª prova Circuito Zonale 3 sponde" : c.k==="istituzionale" ? "es. 2ª Prova Istituzionale" : c.k==="libera" ? "es. Gran Premio Città di Modena" : "es. 1° Memorial Luca Tamburini";
+  const fa = $("#ng-fa"); if(fa && car) fa.placeholder = "es. Gironi di qualificazione (facoltativo)";
+  ngCoppia();
+}
+app.addEventListener("change", e=>{
+  if(e.target.id==="ng-sp"){ const d = e.target.value; $("#ng-cat").innerHTML = CATEGORIE[d].cat.map(c=>`<option value="${c.k}">${esc(c.nome)}</option>`).join(""); ngCat(); }
+  else if(e.target.id==="ng-cat") ngCat();
+});
 /* nuova gara: campi diversi per squadre e tornei */
 app.addEventListener("change", e=>{
   if(e.target.id!=="ng-f") return;
@@ -402,6 +433,8 @@ app.addEventListener("change", e=>{
   const tl = $("#ng-tl"), t = $("#ng-t"); if(tl) tl.textContent = sg ? "Evento" : "Nome del torneo"; if(t) t.placeholder = sg ? "es. Gran Premio di Modena" : "es. 1° Memorial Luca Tamburini";
   const fa = $("#ng-fa"); if(fa) fa.placeholder = sg ? "es. Quarti di finale (facoltativo)" : "es. Batteria 1 (facoltativo)";
   const vs = $("#ng-vis"); if(vs) vs.value = sg ? "link" : "pub";
+  const nf = $("#ng-nf"), c = catOf(($("#ng-sp") || {}).value, ($("#ng-cat") || {}).value);
+  if(nf && c && c.nofin!=="scelta"){ nf.checked = !!c.nofin; nf.disabled = true; }
   ngCoppia();
 });
 /* partite singole: il compagno compare solo per le coppie */
@@ -433,7 +466,8 @@ app.addEventListener("submit", async e=>{
       if(rd.errs.length){ $("#ng-msg").textContent = "Partita: " + rd.errs.join(" · "); return; }
       $("#ng-msg").textContent = "";
       Object.assign(o, {titolo:$("#ng-t").value.trim(), fase:$("#ng-fa").value.trim(), gioco:$("#ng-gi").value, formule:[rd.f]});
-      if(FORMULE[o.formula].tab){ o.nbat = Math.max(1, Math.min(32, Math.round(+$("#ng-nb").value) || 4)); o.nofin = !!($("#ng-nf") && $("#ng-nf").checked); } }
+      if(FORMULE[o.formula].tab){ const c = catOf(($("#ng-sp") || {}).value, ($("#ng-cat") || {}).value);
+        o.nbat = Math.max(1, Math.min(32, Math.round(+$("#ng-nb").value) || 4)); o.nofin = c && c.nofin!=="scelta" ? !!c.nofin : !!($("#ng-nf") && $("#ng-nf").checked); } }
     const sg = !!FORMULE[o.formula].singole, val = x => ($(x) && !$(x).disabled ? $(x).value.trim() : "");
     const hn = tor ? "" : val("#ng-hc");   /* sito neutrale: squadra di casa scritta nel modulo */
     const H = [val("#ng-h1"), val("#ng-h2")].slice(0, o.gioco==="Coppia" ? 2 : 1), A = [val("#ng-a1"), val("#ng-a2")].slice(0, o.gioco==="Coppia" ? 2 : 1);
@@ -442,6 +476,8 @@ app.addEventListener("submit", async e=>{
     if(INDEX && INDEX[id]){ location.search = "?regia&gara=" + id; return; }
     if(tor && dupSrc && dupSrc.formula===o.formula && dupSrc.formule) o.formule = [o.formule[0], ...dupSrc.formule.slice(1).filter(x=>x.nome.toLowerCase()!==o.formule[0].nome.toLowerCase())];
     const st = newState(o); st.vis = ($("#ng-vis") || {}).value || "pub"; if(st.vis==="pub") delete st.vis;
+    const cz = catOf(($("#ng-sp") || {}).value, ($("#ng-cat") || {}).value);   /* specialità e categoria (dal 21/12/2026) */
+    if(cz){ st.disc = $("#ng-sp").value; st.cat = cz.k; if(cz.hcap) st.hcap = true; }
     if(sg && (H.some(Boolean) || A.some(Boolean))){ st.matches = [{id:1, turno:o.fase || "", h:H, a:A}]; st.nextId = 2; Object.assign(st, normalize(st)); }
     if(dupSrc && !tor && (FORMULE[dupSrc.formula] || {}).nome===FORMULE[o.formula].nome){   /* duplicata: stessi titolo e squadra di casa; logo ospite se è la stessa squadra */
       st.title = dupSrc.title || st.title; st.home = clone(dupSrc.home);
