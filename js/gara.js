@@ -139,7 +139,7 @@ function fbHTML(f, idx, named){
     rows += `<div class="fbr${sc ? " fsc" : ""}" data-k="${k}"${copy ? ` data-copy="1"` : ""}><span class="fbl">${n>1 ? (k+1) + "° set" : "Set"}</span>
       <select data-f="spec" aria-label="Specialità del ${k+1}° set">${opt("", "— specialità —", !x.spec && !sc)}${SPECIALITA.map(([v, l])=>opt(v, l, x.spec===v)).join("")}${opt("__altro", "Altro…", altro)}${last ? opt("__scelta", "A scelta all'acchito", sc) : ""}</select>
       <input data-f="pt" type="number" inputmode="numeric" min="1" placeholder="punti" aria-label="Punti del ${k+1}° set" value="${sc || !x.target ? "" : x.target}"${sc ? " hidden" : ""}>
-      <input data-f="rip" type="number" inputmode="numeric" min="1" placeholder="riprese max" title="Massimo di riprese previsto dal regolamento (vuoto = nessun limite)" aria-label="Riprese massime del ${k+1}° set" value="${car && +x.rip ? +x.rip : ""}"${car ? "" : " hidden"}>
+      <input data-f="rip" type="number" inputmode="numeric" min="1" placeholder="riprese max (facoltative)" title="Massimo di riprese previsto dal regolamento (vuoto = nessun limite)" aria-label="Riprese massime del ${k+1}° set" value="${car && +x.rip ? +x.rip : ""}"${car ? "" : " hidden"}>
       <input data-f="altro" placeholder="Nome della specialità" value="${altro ? esc(x.spec) : ""}"${altro ? "" : " hidden"}></div>`;
   }
   return `<div class="fb" data-fb="${idx}" data-named="${named ? 1 : 0}"><div class="fbh">

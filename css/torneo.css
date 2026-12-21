@@ -117,3 +117,5 @@ details.dn .m{margin-bottom:10px}
 .fb .del{font:inherit;font-size:13px;padding:6px 10px;border-radius:6px;border:1px solid #6b3a3a;background:transparent;color:#ffb0b0;cursor:pointer}
 #edm .fbs{display:flex;flex-direction:column;gap:8px}
 #edm .addf{align-self:flex-start;font:inherit;font-weight:700;padding:7px 12px;border-radius:6px;border:1px dashed #4b6584;background:transparent;color:#cfe0f5;cursor:pointer}
+/* Carambola 3 sponde: riprese massime sulla riga sotto, allineata alla specialità (dal 21/12/2026) */
+.fbr [data-f="rip"]{grid-column:2 / 4;justify-self:start;width:190px}
